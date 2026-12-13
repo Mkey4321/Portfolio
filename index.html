@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta name="color-scheme" content="light only">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<meta name="theme-color" content="#EEF0F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#EEF0F4" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<title>Marko Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One scrolling page like a broker app: value + return on top, donut and monthly P/L side by side, then holdings, then buys. */
+:root{
+  --bg:#EEF0F4; --surface:#FFFFFF; --surface-2:#F4F6F9; --ink:#0B1220; --muted:#5C667A; --line:#DFE3EA;
+  --accent:#2448E0; --accent-ink:#FFFFFF;
+  --up:#0B8A5F; --up-soft:#DCF2E9; --down:#C93526; --down-soft:#FAE2DE; --warn:#9A6400; --warn-soft:#FBEFD6;
+  --p0:#2448E0; --p1:#E4572E; --p2:#10A37F; --p3:#D49A00; --p4:#8B5CF6; --p5:#DB2777; --p6:#0EA5C6; --p7:#6B8E23;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:18px; --shadow:0 1px 2px rgba(11,18,32,.05),0 12px 32px -14px rgba(11,18,32,.14);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.tab{font-variant-numeric:tabular-nums}
+
+.app{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;font-size:22px;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.status b{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.status.cloud b{background:var(--up)} .status.local b{background:var(--warn)}
+.top .grow{flex:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.btn svg{width:17px;height:17px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,var(--line))}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);height:32px;padding:0 8px}
+.btn:disabled{opacity:.5;cursor:default}
+
+.demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--warn-soft);color:var(--warn);font-size:14px;margin-bottom:14px}
+.demo .btn{height:34px}
+.banner{padding:11px 14px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font-size:13px;margin-bottom:14px}
+
+/* hero */
+.hero{padding:8px 2px 20px}
+.hero-label{font-size:13px;color:var(--muted);font-weight:500}
+.hero-num{font-family:var(--display);font-weight:800;font-stretch:68%;font-variation-settings:"wdth" 68;font-size:clamp(60px,17vw,124px);line-height:.88;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:6px 0 14px;display:flex;align-items:flex-start;gap:.08em;flex-wrap:wrap}
+.hero-num .cur{font-size:.27em;font-weight:600;color:var(--muted);margin-top:.24em;font-stretch:100%;font-variation-settings:"wdth" 100;letter-spacing:0}
+.hero-num .dec{font-size:.42em;color:var(--muted);margin-top:.08em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-width:0}
+.stat span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{font-size:12px;font-weight:600}
+.up{color:var(--up)} .down{color:var(--down)}
+@media (max-width:420px){.stat b{font-size:15px}.stat{padding:10px}}
+
+.grid{display:grid;gap:14px;margin-bottom:14px}
+@media (min-width:820px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card h2{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+
+/* donut */
+.donut-wrap{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:20px;align-items:center}
+@media (max-width:460px){.donut-wrap{grid-template-columns:1fr}.donut{max-width:220px;margin:0 auto}}
+.donut{position:relative;width:100%;aspect-ratio:1}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:22}
+.donut .arc{transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .mid b{font-family:var(--display);font-weight:800;font-stretch:72%;font-variation-settings:"wdth" 72;font-size:26px;font-variant-numeric:tabular-nums;line-height:1}
+.donut .mid span{font-size:12px;color:var(--muted);margin-top:4px}
+.legend{display:grid;gap:9px}
+.legend div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
+.legend em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* monthly bars */
+.bars{position:relative;height:190px;display:flex;align-items:stretch;gap:6px;padding-left:40px}
+.bars .zero{position:absolute;left:40px;right:0;border-top:1px solid var(--line)}
+.bars .gl{position:absolute;left:40px;right:0;border-top:1px dashed var(--line)}
+.bars .gl span,.bars .zero span{position:absolute;left:-40px;top:-8px;width:34px;text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bars .c{flex:1;position:relative;min-width:0}
+.bars .c i{position:absolute;left:12%;right:12%;border-radius:4px}
+.bars .c i.pos{background:var(--up)} .bars .c i.neg{background:var(--down)}
+.bars .c.cur i{opacity:.55;outline:2px dashed currentColor;outline-offset:1px}
+.bx{display:flex;gap:6px;padding-left:40px;margin-top:6px}
+.bx span{flex:1;text-align:center;font-size:11px;color:var(--muted);min-width:0;overflow:hidden}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+
+/* line chart */
+.legend-inline{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.legend-inline i{width:16px;height:3px;border-radius:2px;display:inline-block;background:var(--accent);margin-right:6px;vertical-align:middle}
+.legend-inline i.dash{background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)}
+.lc-sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:-4px 0 14px}
+.lc-sum b{font-family:var(--display);font-weight:800;font-stretch:72%;font-variation-settings:"wdth" 72;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.lc-sum span{font-size:13px;color:var(--muted)}
+.lc-plot{position:relative;height:210px;margin:8px 4px 0 52px;touch-action:pan-y;cursor:crosshair}
+@media (min-width:820px){.lc-plot{height:270px}}
+.lc-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc-gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line);pointer-events:none}
+.lc-gl span{position:absolute;right:calc(100% + 8px);top:-8px;font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lc-end{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--accent);pointer-events:none}
+.lc-cur{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--ink) 35%,transparent);pointer-events:none}
+.lc-cur i{position:absolute;left:-6px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent);transform:translateY(-50%)}
+.lc-tip{position:absolute;top:-4px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.4;padding:8px 11px;border-radius:11px;pointer-events:none;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+.lc-tip b{font-size:14px}
+.lc-x{position:relative;height:16px;margin:8px 4px 0 52px}
+.lc-x span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.lc-x span:first-child{transform:none}.lc-x span.last{transform:translateX(-100%)}
+.lc-path{animation:draw 1.1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* months list */
+.mlist{max-height:520px;overflow:auto;margin:0 -4px;padding:0 4px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .l{font-weight:600;min-width:0}
+.mrow .l small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mrow .r{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mrow .r small{display:inline-block;margin-top:2px;font-size:12px;padding:1px 7px;border-radius:6px}
+.mrow .r.up small{background:var(--up-soft)} .mrow .r.down small{background:var(--down-soft)}
+.due{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.due span{font-size:14px}
+.due .btn{height:36px}
+.res{font-family:var(--display);font-weight:800;font-stretch:68%;font-variation-settings:"wdth" 68;font-size:72px;line-height:.9;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.res small{font-size:20px;font-weight:600;font-stretch:100%;font-variation-settings:"wdth" 100;color:var(--muted)}
+
+/* interactivity */
+button.stat{font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;transition:border-color .15s,transform .15s}
+button.stat:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+button.stat:active{transform:scale(.98)}
+button.stat::after{content:"›";position:absolute;right:11px;top:8px;color:var(--muted);font-size:16px}
+.donut .arc{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.donut .arc.dim{opacity:.22}
+.donut .arc.on{stroke-width:30}
+.legend button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;width:100%;border:0;background:transparent;padding:6px 8px;margin:-2px -8px;border-radius:9px;cursor:pointer;text-align:left}
+.legend button:hover{background:var(--surface-2)}
+.legend button[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
+.legend em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.detail{margin-top:16px;padding:14px;border-radius:14px;background:var(--surface-2);animation:open .25s cubic-bezier(.2,.8,.2,1) both}
+.detail .kv{margin-bottom:12px}
+.detail .kv b{font-size:15px}
+.detail-hint{margin-top:14px;font-size:13px;color:var(--muted);text-align:center;padding:10px;border:1px dashed var(--line);border-radius:12px}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+.chips-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.chips-sum div{background:var(--surface-2);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--muted);min-width:0}
+.chips-sum b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow{width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:0}
+.mrow:hover{background:var(--surface-2)}
+.mrow .chev{display:inline-block;margin-left:6px;color:var(--muted);transition:transform .2s;font-weight:400}
+.mrow[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.mdet{padding:2px 0 12px;animation:open .25s cubic-bezier(.2,.8,.2,1) both}
+.mdet h4{margin:10px 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mline{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.mline .s{color:var(--muted);font-size:12px}
+.mline .r{text-align:right;font-weight:600}
+.mline .r small{display:block;font-weight:500;font-size:12px}
+.sheet{position:relative}
+.sheet .x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.sheet .x svg{width:18px;height:18px}
+.sheet h3{padding-right:44px}
+.bar2{display:block;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+.bar2 i{display:block;height:100%;border-radius:3px}
+
+/* toggles, year view, milestone */
+.seg-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg-toggle button{border:0;background:transparent;padding:5px 11px;border-radius:7px;font-size:13px;color:var(--muted);cursor:pointer;font-weight:500;font-family:inherit}
+.seg-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap}
+.heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+@media (min-width:640px){.heat{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:980px){.heat{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.heat .t{border-radius:11px;padding:8px 9px;min-height:58px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid transparent;font:inherit;color:var(--ink);text-align:left;background:var(--surface-2);min-width:0}
+.heat button.t{cursor:pointer;transition:transform .15s}
+.heat button.t:hover{transform:translateY(-2px)}
+.heat .t span{font-size:11px;color:var(--muted);font-weight:500}
+.heat .t b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .t.future{background:transparent;border:1px dashed var(--line)}
+.heat .t.future b,.heat .t.none b{color:var(--muted);font-weight:500}
+.ykpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media (min-width:820px){.ykpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ykpi div{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);min-width:0}
+.ykpi b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ykpi small{font-size:12px;font-weight:600}
+.bars .c.empty{pointer-events:none}
+.bars .c{cursor:pointer}
+.bars .c .bl{position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.bars .c .bl{display:none}}
+.mile{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.mile .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:0 0 7px;flex-wrap:wrap}
+.mile .top b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mile .track{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.mile .track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,transparent),var(--accent))}
+.period{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+
+/* notes */
+.mnote{display:block;margin-top:3px;font-size:12.5px;color:var(--ink);font-style:italic;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mnote::before{content:"“";color:var(--accent);font-style:normal;font-weight:700;margin-right:2px}
+.heat .t{position:relative}
+.heat .t .nd{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.55}
+.notebox{background:var(--surface-2);border-radius:14px;padding:12px;margin:4px 0 6px}
+.notebox textarea.inp{height:84px;font-family:var(--body);font-size:15px;background:var(--surface)}
+.notebox .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.notebox .row span{font-size:12px;color:var(--muted)}
+
+/* per-position performance */
+.chips-sum button{background:var(--surface-2);border-radius:12px;padding:9px 11px;font-size:12px;color:var(--muted);min-width:0;border:1px solid transparent;text-align:left;font-family:inherit;cursor:pointer;position:relative}
+.chips-sum button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.chips-sum button::after{content:"›";position:absolute;right:9px;top:7px;color:var(--muted);font-size:15px}
+.chips-sum button b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perf{display:grid;gap:6px;margin:6px 0 4px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;font-variant-numeric:tabular-nums}
+.prow .nm{font-weight:600;min-width:0;font-size:14px}
+.prow .nm small{display:block;font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .rv{text-align:right;font-weight:700;font-size:14.5px}
+.prow .rv small{display:block;font-weight:600;font-size:12px}
+.prow .bar2{margin-top:6px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.top-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:5px;margin-left:6px;vertical-align:1px;background:var(--up);color:var(--surface)}
+.top-badge.low{background:var(--down)}
+.buy .a small.pl{font-weight:600}
+.bestbuys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+
+.chips-sum b.up,.ykpi b.up,.buy .a small.pl.up{color:var(--up)}
+.chips-sum b.down,.ykpi b.down,.buy .a small.pl.down{color:var(--down)}
+.ykpi b{white-space:normal;overflow-wrap:anywhere}
+
+/* streak badges */
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:500}
+.badge i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+.badge.inv i{background:var(--accent)} .badge.plus i{background:var(--up)} .badge.rec i{background:var(--p3)} .badge.min i{background:var(--down)}
+.badge i svg{width:14px;height:14px}
+/* price gauges */
+.gauges{margin-top:18px}
+.gauges h4{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.g-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.g-leg span{display:inline-flex;align-items:center;gap:5px}
+.g-leg .t1{width:2px;height:11px;background:var(--ink)} .g-leg .t2{width:9px;height:9px;border-radius:50%;background:var(--muted)} .g-leg .t3{width:16px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 30%,transparent)}
+.g-row{padding:11px 0;border-top:1px solid var(--line)}
+.g-row:first-of-type{border-top:0}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.g-top .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.g-top .df{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-track{position:relative;height:10px;border-radius:5px;background:var(--surface-2);margin:12px 6px 7px}
+.g-band{position:absolute;top:0;bottom:0;border-radius:5px;opacity:.32}
+.g-avg{position:absolute;top:-5px;bottom:-5px;width:2.5px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.g-cur{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--surface)}
+.g-sub{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+
+/* yuh amount */
+.yuh{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:14px;padding:12px 12px 2px;margin-bottom:12px}
+.yuh .inp{background:var(--surface);font-weight:600}
+.yuh .hint{margin:-6px 0 10px}
+.est{color:var(--warn);font-weight:700;margin-right:2px}
+/* year review */
+.rv-btn{width:100%;margin-top:12px;height:52px;border:0;border-radius:14px;color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:linear-gradient(120deg,#2448E0,#0D1645);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px -12px #2448E0}
+.rv-btn svg{width:18px;height:18px}
+.rv-hero{margin:-10px -20px 16px;padding:26px 22px 22px;background:radial-gradient(120% 90% at 10% 0%,#3A62FF 0%,#1A2C8C 45%,#0B1238 100%);color:#fff;border-radius:22px 22px 0 0}
+@media (min-width:640px){.rv-hero{margin:-22px -26px 18px}}
+.rv-hero .k{font-size:13px;opacity:.75;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.rv-hero h3{color:#fff;font-size:34px;margin:2px 0 14px}
+.rv-hero .big{font-family:var(--display);font-weight:800;font-stretch:68%;font-variation-settings:"wdth" 68;font-size:70px;line-height:.9;font-variant-numeric:tabular-nums}
+.rv-hero .big small{font-size:20px;font-weight:600;opacity:.7;font-stretch:100%;font-variation-settings:"wdth" 100}
+.rv-hero p{margin:8px 0 0;opacity:.85;font-size:14px}
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.rv-t{border-radius:14px;padding:12px;background:var(--surface-2);min-width:0}
+.rv-t span{display:block;font-size:12px;color:var(--muted)}
+.rv-t b{display:block;font-size:18px;font-variant-numeric:tabular-nums;margin-top:2px;overflow-wrap:anywhere}
+.rv-t small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.rv-t.wide{grid-column:1 / -1}
+.rv-t small.up,.rv-t .up{color:var(--up);font-weight:600} .rv-t small.down,.rv-t .down{color:var(--down);font-weight:600}
+.rv-hero .big{white-space:nowrap;font-size:clamp(50px,15vw,70px)}
+.rv-t.g{background:color-mix(in srgb,var(--up) 16%,var(--surface))} .rv-t.r{background:color-mix(in srgb,var(--down) 14%,var(--surface))}
+.rv-banner{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:14px;color:#fff;background:linear-gradient(120deg,#2448E0,#0D1645);flex-wrap:wrap}
+.rv-banner .btn{height:36px;background:#fff;color:#0D1645;border-color:#fff}
+/* help */
+.help details{border-top:1px solid var(--line);padding:4px 0}
+.help details:first-of-type{border-top:0}
+.help summary{cursor:pointer;font-weight:600;padding:11px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"›";color:var(--muted);transition:transform .2s;font-size:18px}
+.help details[open] summary::after{transform:rotate(90deg)}
+.help ul,.help ol{margin:0 0 12px;padding-left:20px;color:var(--ink);font-size:14px;line-height:1.55}
+.help li{margin:3px 0}
+.help p{font-size:14px;margin:0 0 10px;color:var(--muted)}
+.icon-btn{width:40px;padding:0;font-weight:700;font-size:16px}
+
+/* holdings */
+.hold{display:grid}
+.h{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 4px;border-top:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;border-radius:0}
+.h:first-child{border-top:0}
+.h:hover{background:var(--surface-2)}
+.h .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:10.5px;color:#fff;letter-spacing:.02em}
+.h .n{min-width:0;font-weight:600}
+.h .n small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.h .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.h .v small{display:block;font-size:12.5px;font-weight:600}
+.cols{display:none}
+.h .x{display:none}
+@media (min-width:820px){
+  .h{grid-template-columns:auto 1.4fr 1fr 1fr 1fr 1.1fr}
+  .h .x{display:block;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+  .h .x small{display:block;color:var(--muted);font-size:12px}
+  .h .n small.m{display:none}
+  .cols{display:grid;grid-template-columns:auto 1.4fr 1fr 1fr 1fr 1.1fr;gap:12px;padding:0 4px 8px;font-size:12px;color:var(--muted)}
+  .cols span{text-align:right} .cols span:nth-child(2){text-align:left} .cols span:first-child{width:38px}
+}
+
+/* buys */
+.buy{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer}
+.buy:first-child{border-top:0}
+.buy:hover{background:var(--surface-2)}
+.buy .t{min-width:0;font-weight:500}
+.buy .t small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.buy .a{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.buy .a small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--down-soft);color:var(--down);margin-left:6px}
+.empty{text-align:center;padding:26px 10px;color:var(--muted)}
+
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;height:54px;padding:0 22px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--accent) 70%,transparent);cursor:pointer}
+.fab svg{width:20px;height:20px}
+
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,14,.48);animation:fade .18s ease both}
+.sheet{width:100%;max-width:540px;max-height:92%;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .24s cubic-bezier(.2,.8,.2,1) both}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-family:var(--display);font-stretch:80%;font-variation-settings:"wdth" 80;font-weight:750;font-size:26px;margin-bottom:14px}
+@media (min-width:640px){.sheet-wrap{align-items:center}.sheet{border-radius:22px;padding:22px 26px 24px}.grab{display:none}}
+@keyframes fade{from{opacity:0}} @keyframes up{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label,.lbl{font-size:13px;font-weight:500;color:var(--muted)}
+.inp{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);padding:0 13px;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.inp:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--surface)}
+textarea.inp{height:140px;padding:11px 13px;font-family:var(--mono);font-size:13px;resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;font-weight:500;background:var(--surface)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions .btn{flex:1;height:48px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:16px}
+.kv div{font-size:13px;color:var(--muted)}
+.kv b{display:block;color:var(--ink);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 16px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.preview{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+.preview table{border-collapse:collapse;width:100%;font-size:12px}
+.preview th,.preview td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preview th{color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--surface)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:calc(100% - 32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- live prices, sync, charts ---------- */
+button.status{font:inherit;font-size:12px;cursor:pointer;color:var(--muted)}
+.status.saving b{background:var(--accent);animation:pulse 1s infinite}.status.off b{background:var(--down)}
+@keyframes pulse{50%{opacity:.3}}
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-6px 0 14px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.today b{font-weight:600}.today .up{color:var(--up)}.today .down{color:var(--down)}
+.live-dot{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.live-dot i{width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px var(--up-soft)}
+.live-dot.stale i{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.live-dot.err i{background:var(--down);box-shadow:0 0 0 3px var(--down-soft)}
+.tk-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:10px 13px;margin-top:12px;font-size:13.5px}
+.lv{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up);margin-right:5px;vertical-align:middle}
+.dchg{font-size:11.5px;font-weight:600}
+.pc{margin:0 0 18px}
+.pc-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px}
+.pc-top .px{font-family:var(--display);font-weight:800;font-stretch:80%;font-variation-settings:"wdth" 80;font-size:30px;font-variant-numeric:tabular-nums}
+.pc-top .ch{font-size:14px;font-weight:600}
+.pc-top .meta{font-size:12px;color:var(--muted);width:100%}
+.pc-plot{position:relative;height:200px;border-radius:12px;background:var(--surface-2);overflow:hidden;touch-action:pan-y}
+.pc-plot svg{position:absolute;inset:0;width:100%;height:100%}
+.pc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:13.5px;color:var(--muted)}
+.pc-avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink);opacity:.55;pointer-events:none}
+.pc-avg span{position:absolute;right:6px;top:-18px;font-size:11px;font-weight:600;background:var(--surface);border-radius:6px;padding:1px 6px;opacity:1}
+.pc-buy{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--surface);border:2.5px solid var(--ink);pointer-events:none}
+.pc-cur{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--muted);pointer-events:none}
+.pc-cur i{position:absolute;left:-5px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+.pc-tip{position:absolute;top:8px;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.pc-ranges{display:flex;gap:4px;margin-top:10px}
+.pc-ranges button{flex:1;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.pc-ranges button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.pc-leg i{display:inline-block;vertical-align:middle;margin-right:5px}
+.pc-leg .l1{width:16px;border-top:1.5px dashed var(--ink)}.pc-leg .l2{width:9px;height:9px;border-radius:50%;border:2.5px solid var(--ink)}
+.pc-links{display:flex;gap:8px;margin-top:10px}
+.pc-links a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.tkr{display:flex;gap:8px;align-items:flex-end}
+.tkr .field{flex:1;margin-bottom:0}
+.sres{display:grid;gap:6px;margin:12px 0 4px}
+.sres button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:inherit}
+.sres button:hover,.sres button:focus-visible{border-color:var(--accent)}
+.sres b{font-weight:600}.sres small{color:var(--muted);font-size:12px}.sres .sy{font-family:var(--mono);font-size:13px;text-align:right}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><i></i>Portfolio</div>
+    <button class="status" id="status" type="button" data-act="account"><b></b><span>Lädt…</span></button>
+    <span class="grow"></span>
+    <button class="btn icon-btn" type="button" data-act="help" aria-label="Anleitung" title="Anleitung">?</button>
+    <button class="btn" type="button" data-act="backup" aria-label="Backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Backup</button>
+    <button class="btn primary" type="button" data-act="prices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Monats-Update</button>
+  </header>
+  <main id="view"></main>
+</div>
+<button class="fab" type="button" data-act="new-buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Kauf eintragen</button>
+<div id="sheet"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2 = new Intl.NumberFormat("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0 = new Intl.NumberFormat("de-CH",{maximumFractionDigits:0});
+const f4 = new Intl.NumberFormat("de-CH",{maximumFractionDigits:4});
+const f1 = new Intl.NumberFormat("de-CH",{minimumFractionDigits:1,maximumFractionDigits:1});
+const pad = n => String(n).padStart(2,"0");
+const todayISO = () => { const d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const monthKey = (d = new Date()) => d.getFullYear()+"-"+pad(d.getMonth()+1);
+const prevMonth = k => { let [y,m] = k.split("-").map(Number); m--; if(!m){ m = 12; y--; } return y+"-"+pad(m); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const pc = i => "var(--p" + (((+i||0)%8)+8)%8 + ")";
+const has = v => v !== null && v !== undefined && v !== "" && !isNaN(+v);
+const sign = v => v > 0 ? "+" : v < 0 ? "−" : "±";
+const money = v => sign(v) + f2.format(Math.abs(v));
+const cls = v => v > 0.04 ? "up" : v < -0.04 ? "down" : "";
+const fmtDate = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("de-CH",{day:"numeric",month:"short",year:"numeric"}); };
+const monthLong = k => { const [y,m] = k.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("de-CH",{month:"long",year:"numeric"}); };
+const monthShort = k => { const [y,m] = k.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("de-CH",{month:"short"}).replace(".",""); };
+function parseNum(v){
+  if(v === null || v === undefined) return NaN;
+  let s = String(v).trim().replace(/CHF|USD|EUR|Fr\.|\$|€|\s|'|’| /gi,""); if(!s) return NaN;
+  const lc = s.lastIndexOf(","), ld = s.lastIndexOf(".");
+  if(lc > -1 && ld > -1) s = lc > ld ? s.replace(/\./g,"").replace(",",".") : s.replace(/,/g,"");
+  else if(lc > -1) s = s.replace(",",".");
+  return parseFloat(s);
+}
+function parseDate(v){
+  const s = String(v||"").trim(); let m;
+  if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1]+"-"+pad(m[2])+"-"+pad(m[3]);
+  if((m = s.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/))){ let y = +m[3]; if(y < 100) y += 2000; return y+"-"+pad(m[2])+"-"+pad(m[1]); }
+  if(/^\d{5}$/.test(s)) return new Date(Date.UTC(1899,11,30) + (+s)*86400000).toISOString().slice(0,10);
+  return null;
+}
+
+/* ---------- example data (only shown until the user starts their own) ---------- */
+function demoData(){
+  const P = [
+    {id:"d-msci", name:"MSCI World", short:"MSCI", currency:"CHF", price:139.40, color:0},
+    {id:"d-aapl", name:"Apple", short:"AAPL", currency:"USD", price:241.10, color:1},
+    {id:"d-tsla", name:"Tesla", short:"TSLA", currency:"USD", price:318.50, color:2},
+    {id:"d-spcx", name:"SpaceX", short:"SPCX", currency:"USD", price:121.00, color:3},
+    {id:"d-nvda", name:"Nvidia", short:"NVDA", currency:"USD", price:152.30, color:4}
+  ];
+  const tx = []; let n = 0;
+  const msciP = [118,120,117,121,124,126,128,130,131,133,135,137], aaplP = [205,212,198,210,218,222,225,229,232,236,238,240], tslaP = [410,395,360,340,300,290,305,320,330,315,322,318];
+  const months = ["2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"];
+  months.forEach((m,i) => {
+    tx.push({id:"dt"+(n++), positionId:"d-msci", side:"buy", date:m+"-25", shares:+(800/msciP[i]).toFixed(4), price:msciP[i], amount:800});
+    tx.push({id:"dt"+(n++), positionId:"d-aapl", side:"buy", date:m+"-25", shares:+(100/(aaplP[i]*0.8)).toFixed(4), price:aaplP[i], amount:100});
+    tx.push({id:"dt"+(n++), positionId:"d-tsla", side:"buy", date:m+"-25", shares:+(100/(tslaP[i]*0.8)).toFixed(4), price:tslaP[i], amount:100});
+  });
+  tx.push({id:"dt"+(n++), positionId:"d-spcx", side:"buy", date:"2026-11-20", shares:+(500/(118*0.8)).toFixed(4), price:118, amount:500});
+  tx.push({id:"dt"+(n++), positionId:"d-nvda", side:"buy", date:"2026-11-20", shares:+(500/(145*0.8)).toFixed(4), price:145, amount:500});
+  tx.forEach((t,i) => t.createdAt = i);
+  const snaps = [["2025-12",1000,1012],["2026-01",2000,2041],["2026-02",3000,2968],["2026-03",4000,4044],["2026-04",5000,5071],["2026-05",6000,6152],["2026-06",7000,7210],["2026-07",8000,8337],["2026-08",9000,9361],["2026-09",10000,10520],["2026-10",11000,11945]].map(([month,invested,value]) => ({month, invested, value}));
+  return {positions:P, tx, settings:{fx:{USD:0.80, EUR:0.93}, snapshots:snaps}};
+}
+
+/* ---------- state & storage ---------- */
+// Every change is saved on this device first (localStorage) and then mirrored to your
+// Supabase project (table "portfolio"), so phone and computer show the same portfolio.
+const S = {positions:[], tx:[], settings:{fx:{USD:0.80, EUR:0.93}, snapshots:[]}, mode:"loading", demo:false, showAll:false, sync:"idle"};
+const LS = "marko-portfolio-v2", DIRTY = LS + "-dirty", LIVE_LS = LS + "-live", DEV_LS = LS + "-device";
+const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+const lsDel = k => { try{ localStorage.removeItem(k); }catch(e){} };
+const dataJSON = () => JSON.stringify({positions:S.positions, tx:S.tx, settings:S.settings});
+function saveLocal(){ if(S.demo) return; const str = dataJSON(); lsSet(LS, str); Cloud.queue(str); }
+function loadLocal(){ try{ const raw = lsGet(LS); if(raw){ const d = JSON.parse(raw); S.positions = d.positions||[]; S.tx = d.tx||[]; S.settings = {...S.settings, ...(d.settings||{})}; return true; } }catch(e){} return false; }
+function applyData(d){
+  S.demo = false; S.positions = d.positions || []; S.tx = d.tx || [];
+  S.settings = {fx:{USD:0.80, EUR:0.93}, snapshots:[], ...(d.settings||{})};
+  lsSet(LS, dataJSON());
+}
+const hasData = () => S.positions.length > 0 || S.tx.length > 0 || (S.settings.snapshots||[]).length > 0;
+function writeErr(){ toast("Speichern hat nicht geklappt. Versuch es nochmals."); }
+async function put(coll, obj){
+  const arr = coll === "positions" ? S.positions : S.tx; const i = arr.findIndex(x => x.id === obj.id);
+  if(i >= 0) arr[i] = {...obj}; else arr.push({...obj}); saveLocal(); schedule();
+}
+async function del(coll, id){
+  if(coll === "positions") S.positions = S.positions.filter(x => x.id !== id); else S.tx = S.tx.filter(x => x.id !== id);
+  saveLocal(); schedule();
+}
+async function saveSettings(patch){ S.settings = {...S.settings, ...patch}; saveLocal(); schedule(); }
+async function inBatches(items, fn, size){ for(let i = 0; i < items.length; i += size) await Promise.all(items.slice(i,i+size).map(fn)); }
+
+function startDemo(){ const d = demoData(); S.positions = d.positions; S.tx = d.tx; S.settings = d.settings; S.demo = true; }
+function endDemo(){
+  S.demo = false; S.positions = []; S.tx = []; S.settings = {fx:{USD:0.80, EUR:0.93}, snapshots:[]};
+  saveLocal(); schedule(); toast("Bereit für deine eigenen Daten");
+}
+
+/* ---------- cloud (Supabase) ---------- */
+const Cloud = (() => {
+  const C = window.TRADEOS_SUPABASE || {};
+  const ready = !!(C.url && C.key && !/PASTE_/.test(C.url + C.key) && window.supabase && window.supabase.createClient);
+  // Same storage key as Trade OS: both apps live on the same address, so one login covers both.
+  const sb = ready ? window.supabase.createClient(C.url, C.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:false, storageKey:"tradeos-auth"}}) : null;
+  let dev = lsGet(DEV_LS); if(!dev){ dev = Math.random().toString(36).slice(2,10); lsSet(DEV_LS, dev); }
+  let user = null, rev = null, synced = null, latest = null, timer = 0, pushing = false, again = false, tries = 0, lastCheck = 0;
+  const TABLE = "portfolio";
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("timeout")), ms))]);
+  if(sb) sb.auth.onAuthStateChange((ev, session) => { user = session && session.user ? session.user : (ev === "SIGNED_OUT" ? null : user); });
+
+  async function pullRow(){ const r = await sb.from(TABLE).select("data,rev").eq("user_id", user.id).maybeSingle(); if(r.error) throw r.error; return r.data || null; }
+  // Bring this device and the cloud together. Returns "ok" or "offline".
+  async function connect(){
+    let row;
+    try{ row = await withTimeout(pullRow(), 12000); }catch(e){ console.warn("[Portfolio] cloud", e); return "offline"; }
+    const local = lsGet(LS), dirty = lsGet(DIRTY) === "1";
+    if(row){
+      synced = JSON.stringify(row.data); rev = row.rev;
+      if(dirty && local){ latest = local; push(); }
+      else if(row.data && (row.data.positions || row.data.tx)) applyData(row.data);
+    } else if(local && !S.demo){ latest = local; push(); }
+    return "ok";
+  }
+  async function start(){
+    if(!sb) return "off";
+    let sess = null;
+    try{ const r = await withTimeout(sb.auth.getSession(), 8000); sess = r.data && r.data.session; }catch(e){}
+    if(!sess) return "signedout";
+    user = sess.user;
+    return connect();
+  }
+  function queue(str){
+    latest = str;
+    if(!sb || !user){ return; }
+    lsSet(DIRTY, "1");
+    clearTimeout(timer); timer = setTimeout(push, 800);
+  }
+  async function push(){
+    if(!sb || !user || latest === null) return;
+    if(pushing){ again = true; return; }
+    pushing = true; setSync("saving");
+    let str;
+    try{
+      do{
+        again = false; str = latest;
+        if(str !== synced){
+          const r = "" + Date.now().toString(36) + ":" + dev;
+          const res = await sb.from(TABLE).upsert({user_id:user.id, data:JSON.parse(str), rev:r, updated_at:new Date().toISOString()}, {onConflict:"user_id"});
+          if(res.error) throw res.error;
+          synced = str; rev = r;
+        }
+      } while(again);
+      if(latest === str) lsDel(DIRTY);
+      tries = 0; setSync("ok");
+    }catch(e){
+      console.warn("[Portfolio] save", e);
+      const st = e && (e.status || e.code);
+      if(st == 401 || st == 403 || /jwt|auth/i.test(String(e && e.message))){ setSync("signedout"); }
+      else { setSync("error"); tries = Math.min(tries + 1, 6); setTimeout(push, 2000 * Math.pow(2, tries)); }
+    }finally{ pushing = false; }
+  }
+  // Changes made on the other device: load them when nothing is being edited here.
+  async function check(force){
+    if(!sb || !user || pushing || lsGet(DIRTY) === "1" || S.mode !== "cloud") return;
+    if(!force && Date.now() - lastCheck < 15000) return;
+    lastCheck = Date.now();
+    try{
+      const r = await sb.from(TABLE).select("rev").eq("user_id", user.id).maybeSingle();
+      const rv = r.data && r.data.rev;
+      if(!rv || rv === rev || String(rv).split(":")[1] === dev) return;
+      if($("#sheet").innerHTML){ lastCheck = 0; return; }
+      const row = await pullRow(); if(!row) return;
+      synced = JSON.stringify(row.data); rev = row.rev; applyData(row.data); schedule(); Live.refresh(); toast("Auf dem anderen Gerät aktualisiert");
+    }catch(e){}
+  }
+  async function signIn(email, password){
+    const r = await sb.auth.signInWithPassword({email, password});
+    if(r.error) throw r.error;
+    user = r.data.user;
+    const res = await connect();
+    S.mode = res === "ok" ? "cloud" : "local";
+    setSync(res === "ok" ? (pushing ? "saving" : "ok") : "error");
+    if(!hasData() && !S.demo) startDemo();
+    schedule(); Live.refresh(true);
+    return res;
+  }
+  async function signOut(){ try{ await sb.auth.signOut(); }catch(e){} user = null; lsDel(DIRTY); S.mode = "local"; setSync("idle"); schedule(); }
+  async function invoke(name, body){
+    if(!sb || !user) throw Object.assign(new Error("signedout"), {code:"signedout"});
+    const r = await withTimeout(sb.functions.invoke(name, {body}), 15000);
+    if(r.error){ const e = r.error; let st = e.context && e.context.status; throw Object.assign(new Error(e.message || "function"), {code: st == 401 ? "signedout" : st == 404 ? "missing" : "failed"}); }
+    return r.data;
+  }
+  document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") check(); });
+  window.addEventListener("focus", () => check());
+  setInterval(() => { if(document.visibilityState === "visible") check(); }, 60000);
+  return {start, queue, push, check, signIn, signOut, invoke, ready, user: () => user, email: () => user && user.email, dirty: () => lsGet(DIRTY) === "1"};
+})();
+function setSync(v){ S.sync = v; paintStatus(); }
+
+/* ---------- live prices (via the "quotes" function in your Supabase project) ---------- */
+const Live = (() => {
+  let q = {}, at = 0, state = "idle", busy = false, missing = {};
+  try{ const c = JSON.parse(lsGet(LIVE_LS) || "null"); if(c && c.q){ q = c.q; at = c.at || 0; } }catch(e){}
+  const norm = (cur, v) => cur === "GBp" || cur === "GBX" ? ["GBP", v / 100] : cur === "ZAc" ? ["ZAR", v / 100] : cur === "ILA" ? ["ILS", v / 100] : [cur, v];
+  const fxSym = cur => cur + "CHF=X";
+  function fxRate(cur){ if(!cur || cur === "CHF") return 1; const x = q[fxSym(cur)]; return x && x.price > 0 ? x.price : null; }
+  function fxPrev(cur){ if(!cur || cur === "CHF") return 1; const x = q[fxSym(cur)]; return x && x.prev > 0 ? x.prev : fxRate(cur); }
+  // price of a position in the position's own currency (the currency of your buy prices)
+  function conv(p, field){
+    if(!p || !p.symbol) return null; const x = q[p.symbol]; if(!x || !(x[field] > 0)) return null;
+    const [cur, v] = norm(x.currency || p.currency, x[field]);
+    if(cur === p.currency) return v;
+    const a = field === "prev" ? fxPrev(cur) : fxRate(cur), b = field === "prev" ? fxPrev(p.currency) : fxRate(p.currency);
+    return a && b ? v * a / b : null;
+  }
+  function symbols(){
+    const set = new Set(), curs = new Set();
+    S.positions.forEach(p => { if(p.symbol) set.add(p.symbol); if(p.currency && p.currency !== "CHF") curs.add(p.currency); const x = p.symbol && q[p.symbol]; if(x && x.currency){ const c = norm(x.currency, 0)[0]; if(c !== "CHF") curs.add(c); } });
+    curs.forEach(c => set.add(fxSym(c)));
+    return [...set];
+  }
+  async function refresh(force){
+    if(busy || S.demo) return;
+    if(!Cloud.user()){ state = "signedout"; paintToday(); return; }
+    const syms = symbols(); if(!syms.length){ state = "none"; paintToday(); return; }
+    if(!force && Date.now() - at < 20000) return;
+    busy = true;
+    try{
+      const d = await Cloud.invoke("quotes", {action:"quotes", symbols:syms});
+      Object.assign(q, d.quotes || {}); missing = d.errors || {}; at = d.at || Date.now(); state = "ok";
+      // currencies of newly seen listings may need an extra exchange rate
+      if(symbols().some(s => !q[s] && !missing[s])){ busy = false; return refresh(true); }
+      lsSet(LIVE_LS, JSON.stringify({q, at}));
+    }catch(e){ state = e.code === "missing" ? "missing" : e.code === "signedout" ? "signedout" : "error"; console.warn("[Portfolio] live", e); }
+    finally{ busy = false; schedule(); }
+  }
+  async function search(text){ const d = await Cloud.invoke("quotes", {action:"search", q:text}); return d.results || []; }
+  async function chart(symbol, range){ return Cloud.invoke("quotes", {action:"chart", symbol, range}); }
+  async function quoteOf(symbol){ const d = await Cloud.invoke("quotes", {action:"quotes", symbols:[symbol]}); const x = d.quotes && d.quotes[symbol]; if(x){ q[symbol] = x; } return x || null; }
+  let iv = 0;
+  function start(){
+    refresh(true);
+    clearInterval(iv); iv = setInterval(() => { if(document.visibilityState === "visible") refresh(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") refresh(); });
+  }
+  return {start, refresh, search, chart, quoteOf, fxRate, fxPrev, price: p => conv(p, "price"), prev: p => conv(p, "prev"),
+    quote: s => q[s] || null, at: () => at, state: () => state, failed: s => !!missing[s], norm};
+})();
+
+async function boot(){
+  const had = loadLocal();
+  S.mode = "loading"; render();
+  const st = await Cloud.start();
+  S.mode = st === "ok" ? "cloud" : "local";
+  if(st === "ok") setSync(Cloud.dirty() ? "saving" : "ok"); else setSync(st === "signedout" ? "signedout" : st === "off" ? "idle" : "error");
+  if(!hasData()) startDemo();
+  schedule();
+  Live.start();
+  if(st === "signedout") setTimeout(() => accountSheet(), 400);
+  if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  void had;
+}
+
+/* ---------- calculations ---------- */
+// exchange rate to CHF: live rate if available, otherwise the one from your last Monats-Update
+const fxManual = cur => cur === "CHF" ? 1 : (+((S.settings.fx||{})[cur]) || 1);
+const fx = cur => cur === "CHF" ? 1 : (S.demo ? null : Live.fxRate(cur)) || fxManual(cur);
+// current price of a position in its own currency: live if available, otherwise the last one you entered
+const px = p => { const l = S.demo ? null : Live.price(p); return l !== null ? l : (has(p.price) ? +p.price : null); };
+const isLive = p => !S.demo && Live.price(p) !== null;
+function calc(until, manual){
+  const P = manual ? (p => has(p.price) ? +p.price : null) : px, F = manual ? fxManual : fx;
+  const rows = S.positions.map(p => ({p, shares:0, buyShares:0, buyCost:0, bought:0, sold:0, net:0, value:0, priced:false, pl:0, plPct:0, count:0, day:null}));
+  const by = Object.fromEntries(rows.map(r => [r.p.id, r]));
+  let first = null;
+  for(const t of S.tx){
+    if(until && String(t.date) > until) continue;
+    const r = by[t.positionId]; if(!r) continue;
+    const sh = +t.shares || 0, amt = +t.amount || 0;
+    if(t.side === "sell"){ r.shares -= sh; r.sold += amt; }
+    else { r.shares += sh; r.bought += amt; if(sh > 0 && +t.price > 0){ r.buyShares += sh; r.buyCost += sh * (+t.price); } }
+    r.count++; if(t.date && (!first || t.date < first)) first = t.date;
+  }
+  let invested = 0, value = 0, unpriced = 0;
+  for(const r of rows){
+    r.net = r.bought - r.sold;
+    r.avg = r.buyShares > 0 ? r.buyCost / r.buyShares : null;
+    const price = P(r.p); r.price = price;
+    r.priced = price !== null && r.shares > 0;
+    r.value = r.priced ? r.shares * price * F(r.p.currency) : Math.max(0, r.net);
+    if(!manual && !until && r.priced && isLive(r.p)){ const pv = Live.prev(r.p); if(pv !== null){ r.day = r.value - r.shares * pv * (Live.fxPrev(r.p.currency) || F(r.p.currency)); r.dayPct = r.value - r.day > 0 ? r.day / (r.value - r.day) * 100 : 0; } }
+    if(!r.priced && r.net > 0) unpriced++;
+    r.pl = r.priced ? r.value - r.net : 0;
+    r.plPct = r.priced && r.net > 0 ? r.pl / r.net * 100 : 0;
+    invested += r.net; value += r.value;
+  }
+  rows.sort((a,b) => b.value - a.value);
+  rows.forEach(r => r.weight = value > 0 ? r.value / value * 100 : 0);
+  const pl = value - invested, plPct = invested > 0 ? pl / invested * 100 : 0;
+  const dayRows = rows.filter(r => r.day !== null), day = dayRows.length ? dayRows.reduce((a,r) => a + r.day, 0) : null;
+  const dayPct = day !== null && value - day > 0 ? day / (value - day) * 100 : 0;
+  const liveN = rows.filter(r => r.shares > 0 && isLive(r.p)).length, needTicker = rows.filter(r => r.shares > 0 && !r.p.symbol).length;
+  const snaps = [...(S.settings.snapshots||[])].sort((a,b) => a.month.localeCompare(b.month));
+  const months = snaps.map((s,i) => {
+    const prev = snaps[i-1]; const pv = prev ? +prev.value : 0, pi = prev ? +prev.invested : 0;
+    const dep = +s.invested - pi, gain = +s.value - pv - dep, base = pv + dep;
+    return {month:s.month, value:+s.value, invested:+s.invested, dep, gain, pct: base > 0 ? gain / base * 100 : 0, date:s.date || null, from: prev ? (prev.date || null) : null};
+  });
+  const last = months[months.length-1] || null;
+  const cur = monthKey();
+  const pending = !snaps.some(x => x.month === cur) && S.positions.length > 0;
+  const pts = months.map(m => ({key:m.month, label:monthShort(m.month), long:monthLong(m.month), value:m.value, invested:m.invested}));
+  if(!last || Math.abs(value - last.value) > 0.005 || Math.abs(invested - last.invested) > 0.005)
+    pts.push({key:"now", label:"Jetzt", long:"Jetzt (noch nicht abgeschlossen)", value, invested, live:true});
+  return {rows, invested, value, pl, plPct, unpriced, first, months, last, pending, pts, day, dayPct, liveN, needTicker};
+}
+
+/* ---------- render ---------- */
+let raf = 0;
+function schedule(){ if(raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+function render(){
+  paintStatus();
+  if(S.mode === "loading"){ $("#view").innerHTML = ""; return; }
+  const c = calc();
+  let html = "";
+  if(S.demo) html += `<div class="demo"><span><b>Beispieldaten.</b> So sieht die App mit einem Jahr Käufen aus.</span><button class="btn" type="button" data-act="end-demo">Mit eigenen Daten starten</button></div>`;
+  if(!S.positions.length && !S.tx.length){
+    html += `<div class="card empty"><h3 style="font-family:var(--display);font-stretch:80%;font-variation-settings:'wdth' 80;font-size:26px;color:var(--ink);margin-bottom:6px">Trag deinen ersten Kauf ein</h3>
+      <p style="max-width:44ch;margin:0 auto 16px">Position, Datum, wie viele Aktien und zu welchem Preis. Oder kopier deine Zeilen direkt aus Excel.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" data-act="new-buy">Kauf eintragen</button><button class="btn" type="button" data-act="import">Aus Excel einfügen</button></div></div>`;
+    $("#view").innerHTML = html; return;
+  }
+  html += hero(c);
+  html += lineCard(c);
+  html += yearCard(c);
+  html += `<div class="grid two">${donutCard(c)}${monthsCard(c)}</div>`;
+  html += holdingsCard(c);
+  html += buysCard();
+  $("#view").innerHTML = html;
+  if(!S.anim) setTimeout(() => { S.anim = true; }, 1300);
+}
+
+function paintStatus(){
+  const st = $("#status"); if(!st) return;
+  let k = "", t = "Lädt…";
+  if(S.mode === "cloud"){ if(S.sync === "saving"){ k = "saving"; t = "Speichert…"; } else if(S.sync === "error"){ k = "local"; t = "Nicht synchronisiert"; } else if(S.sync === "signedout"){ k = "off"; t = "Neu anmelden"; } else { k = "cloud"; t = "Synchronisiert"; } }
+  else if(S.mode === "local"){ if(S.sync === "signedout"){ k = "off"; t = "Nicht angemeldet"; } else if(!Cloud.ready){ k = "local"; t = "Auf diesem Gerät gespeichert"; } else { k = "local"; t = "Offline · auf diesem Gerät"; } }
+  st.className = "status " + k; st.innerHTML = `<b></b><span>${t}</span>`;
+}
+function paintToday(){ schedule(); }
+const hhmm = ms => { const d = new Date(ms); const same = d.toDateString() === new Date().toDateString(); return same ? d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}) : d.toLocaleDateString("de-CH",{day:"numeric",month:"short"}) + " " + d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); };
+function todayLine(c){
+  if(S.demo) return "";
+  const st = Live.state(), at = Live.at();
+  if(c.day !== null){
+    const stale = Date.now() - at > 30 * 60000;
+    const qt = Math.max(0, ...S.positions.map(p => { const x = p.symbol && Live.quote(p.symbol); return x && x.time ? x.time : 0; }));
+    const label = qt && new Date(qt).toDateString() !== new Date().toDateString() ? "Letzter Handelstag" : "Heute";
+    return `<div class="today"><span>${label}</span><b class="${cls(c.day)}">${esc(money(c.day))} CHF</b><b class="${cls(c.day)}">${sign(c.dayPct)}${f1.format(Math.abs(c.dayPct))} %</b>
+      <span class="live-dot ${st === "error" ? "err" : stale ? "stale" : ""}" title="Live-Kurse, an manchen Börsen ca. 15 Min. verzögert"><i></i>${st === "error" ? "Offline · Stand " : stale ? "Stand " : "Live · "}${esc(hhmm(at))}</span></div>`;
+  }
+  if(st === "signedout" && Cloud.ready) return `<div class="today"><button class="btn" type="button" data-act="account">Anmelden für Live-Kurse</button></div>`;
+  if(st === "missing") return `<div class="today"><span class="live-dot err"><i></i>Live-Kurse: Kurs-Funktion in Supabase fehlt noch</span></div>`;
+  if(st === "error" && c.liveN === 0 && !c.needTicker) return `<div class="today"><span class="live-dot err"><i></i>Live-Kurse gerade nicht erreichbar</span></div>`;
+  return "";
+}
+function tickerHint(c){
+  if(S.demo || !c.needTicker) return "";
+  const first = c.rows.find(r => r.shares > 0 && !r.p.symbol);
+  return `<div class="tk-hint"><span>Bei <b>${c.needTicker} ${c.needTicker === 1 ? "Position" : "Positionen"}</b> fehlt der Ticker für Live-Kurse und Chart.</span><button class="btn primary" type="button" data-act="pos" data-id="${esc(first.p.id)}" data-focus="ticker">Ticker setzen</button></div>`;
+}
+function hero(c){
+  const s = f2.format(c.value); const [i,d] = s.split(".");
+  const L = c.last;
+  return `<section class="hero">
+    <div class="hero-label">Portfoliowert</div>
+    <div class="hero-num" aria-label="CHF ${esc(s)}"><span class="cur">CHF</span><span>${esc(i)}</span><span class="dec">.${esc(d||"00")}</span></div>
+    ${todayLine(c)}
+    <div class="stats">
+      <button class="stat" type="button" data-act="ret-sheet"><span>Rendite total</span><b class="${cls(c.pl)}">${esc(money(c.pl))}</b><small class="${cls(c.pl)}">${sign(c.plPct)}${f1.format(Math.abs(c.plPct))} %</small></button>
+      <button class="stat" type="button" data-act="month-sheet" data-m="${L ? esc(L.month) : ""}"><span>${L ? esc(monthLong(L.month).split(" ")[0]) : "Letzter Monat"}</span>${L ? `<b class="${cls(L.gain)}">${esc(money(L.gain))}</b><small class="${cls(L.gain)}">${sign(L.pct)}${f1.format(Math.abs(L.pct))} % · ${L.gain >= 0 ? "Gewinn" : "Verlust"}</small>` : `<b style="color:var(--muted)">–</b><small style="color:var(--muted);font-weight:500">noch kein Update</small>`}</button>
+      <button class="stat" type="button" data-act="go-buys"><span>Einbezahlt</span><b>${esc(f2.format(c.invested))}</b><small style="color:var(--muted);font-weight:500">${S.tx.length} ${S.tx.length === 1 ? "Kauf" : "Käufe"}</small></button>
+    </div>
+    ${(() => { const n = new Date(); const ry = n.getMonth() === 11 ? n.getFullYear() : n.getMonth() === 0 ? n.getFullYear() - 1 : null; return ry && c.months.some(m => m.month.startsWith(ry + "-")) ? `<div class="rv-banner"><span><b>Dein Jahresrückblick ${ry}</b> ist bereit.</span><button class="btn" type="button" data-act="review" data-y="${ry}">Ansehen</button></div>` : ""; })()}
+    ${c.pending ? `<div class="due"><span><b>${esc(monthLong(monthKey()))}</b> ist noch nicht aktualisiert. Trag die Kurse ein, dann siehst du dein Plus oder Minus.</span><button class="btn primary" type="button" data-act="prices">Monats-Update</button></div>` : ""}
+    ${milestone(c.value)}
+    ${badges(c)}
+    ${c.unpriced && !c.pending ? `<p class="note">Bei ${c.unpriced} Position${c.unpriced>1?"en":""} fehlt der aktuelle Kurs, dort zählt der Kaufbetrag.</p>` : ""}
+    ${tickerHint(c)}
+  </section>`;
+}
+
+function badges(c){
+  const set = new Set(S.tx.filter(t => t.side !== "sell").map(t => String(t.date).slice(0,7)));
+  let k = set.has(monthKey()) ? monthKey() : prevMonth(monthKey()), inv = 0;
+  while(set.has(k)){ inv++; k = prevMonth(k); }
+  let plus = 0, minus = 0;
+  for(let i = c.months.length - 1; i >= 0 && c.months[i].gain > 0.04; i--) plus++;
+  if(!plus) for(let i = c.months.length - 1; i >= 0 && c.months[i].gain < -0.04; i--) minus++;
+  const maxSnap = c.months.length ? Math.max(...c.months.map(m => m.value)) : 0;
+  const rec = c.months.length > 1 && c.value >= maxSnap && c.value > 0;
+  const out = [];
+  if(inv >= 2) out.push(`<span class="badge inv" title="Monate hintereinander mit mindestens einem Kauf"><i>${inv}</i>Monate in Folge investiert</span>`);
+  if(plus >= 1) out.push(`<span class="badge plus" title="Abgeschlossene Monate hintereinander im Plus"><i>${plus}</i>${plus === 1 ? "Monat" : "Monate"} in Folge im Plus</span>`);
+  if(minus >= 2) out.push(`<span class="badge min" title="Abgeschlossene Monate hintereinander im Minus"><i>${minus}</i>Monate im Minus. Dranbleiben.</span>`);
+  if(rec) out.push(`<span class="badge rec" title="Höher als jeder bisherige Monatsabschluss"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l6-6 4 4 6-7"/></svg></i>Rekordwert</span>`);
+  return out.length ? `<div class="badges">${out.join("")}</div>` : "";
+}
+// where today's price sits against your average buy price and the range of your buys
+function priceGauges(c){
+  const rows = c.rows.filter(r => r.avg !== null);
+  if(!rows.length) return "";
+  const items = rows.map(r => {
+    const p = r.p, cur = px(p);
+    const prices = S.tx.filter(t => t.positionId === p.id && t.side !== "sell" && +t.price > 0).map(t => +t.price);
+    const minB = Math.min(...prices), maxB = Math.max(...prices);
+    let lo = Math.min(minB, cur ?? minB, r.avg), hi = Math.max(maxB, cur ?? maxB, r.avg);
+    const padv = (hi - lo) * 0.1 || hi * 0.05 || 1; lo -= padv; hi += padv;
+    const at = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+    const diff = cur !== null ? (cur / r.avg - 1) * 100 : null;
+    const col = diff === null ? "var(--muted)" : diff >= 0 ? "var(--up)" : "var(--down)";
+    const txt = diff === null ? `<span style="color:var(--muted)">Kurs fehlt</span>` : `<span class="${cls(diff)}">${sign(diff)}${f1.format(Math.abs(diff))} % ${diff >= 0 ? "über" : "unter"} Ø</span>`;
+    return `<div class="g-row">
+      <div class="g-top"><span class="nm"><span class="dot" style="background:${pc(p.color)}"></span>${esc(p.name)}</span><span class="df">${txt}</span></div>
+      <div class="g-track" role="img" aria-label="${esc(p.name)}: Ø ${esc(f2.format(r.avg))}${cur !== null ? ", Kurs " + esc(f2.format(cur)) : ""}">
+        <span class="g-band" style="left:${at(minB)}%;width:${(at(maxB) - at(minB)).toFixed(2)}%;background:${pc(p.color)}"></span>
+        <span class="g-avg" style="left:${at(r.avg)}%"></span>
+        ${cur !== null ? `<span class="g-cur" style="left:${at(cur)}%;background:${col};box-shadow:0 0 0 1.5px ${col}"></span>` : ""}
+      </div>
+      <div class="g-sub"><span>Ø ${esc(f2.format(r.avg))} · Kurs ${cur !== null ? esc(f2.format(cur)) : "–"} ${esc(p.currency)}</span><span>Käufe ${esc(f2.format(minB))}–${esc(f2.format(maxB))}</span></div>
+    </div>`;
+  }).join("");
+  return `<div class="gauges"><h4>Kurs vs. dein Ø-Kaufpreis</h4>
+    <div class="g-leg"><span><i class="t1"></i>Ø-Kaufpreis</span><span><i class="t2"></i>aktueller Kurs</span><span><i class="t3"></i>Spanne deiner Käufe</span></div>
+    ${items}
+    <p class="note" style="margin-top:6px">Grün: Kurs über deinem Ø, du bist im Plus. Rot: Kurs unter deinem Ø, ein Nachkauf senkt deinen Ø-Kaufpreis.</p></div>`;
+}
+
+function milestone(v){
+  const steps = [1000,2500,5000,7500,10000,15000,20000,25000,30000,40000,50000,60000,75000,100000,125000,150000,200000,250000,300000,400000,500000,750000,1000000];
+  const next = steps.find(x => x > v); if(!next || v <= 0) return "";
+  const prev = [...steps].reverse().find(x => x <= v) || 0;
+  const pct = (v - prev) / (next - prev) * 100;
+  return `<div class="mile"><p class="top"><span>Nächstes Ziel <b>CHF ${esc(f0.format(next))}</b></span><span>noch <b>${esc(f0.format(next - v))}</b> · ${f0.format(pct)} %</span></p><div class="track"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+}
+const shiftMonth = (k, n) => { let [y,m] = k.split("-").map(Number); m += n; while(m < 1){ m += 12; y--; } while(m > 12){ m -= 12; y++; } return y + "-" + pad(m); };
+const noteOf = k => ((S.settings.notes || {})[k] || "").trim();
+const periodText = m => m.from ? `${fmtDate(m.from).replace(/ \d{4}$/,"")} – ${fmtDate(m.date)}` : (m.date ? `bis ${fmtDate(m.date)}` : "");
+
+let LINE = null;
+function lineCard(c){
+  const mode = S.lineMode === "gain" ? "gain" : "value";
+  const range = S.range === "1y" ? "1y" : "all";
+  let pts = c.pts;
+  if(range === "1y"){ const from = shiftMonth(monthKey(), -11); const f = pts.filter(p => p.key === "now" || p.key >= from); if(f.length >= 2) pts = f; }
+  const tg = `<div class="toggles"><div class="seg-toggle" role="group" aria-label="Ansicht"><button type="button" data-act="lmode" data-v="value" aria-pressed="${mode==="value"}">Wert</button><button type="button" data-act="lmode" data-v="gain" aria-pressed="${mode==="gain"}">Gewinn</button></div>
+    <div class="seg-toggle" role="group" aria-label="Zeitraum"><button type="button" data-act="range" data-v="1y" aria-pressed="${range==="1y"}">1 Jahr</button><button type="button" data-act="range" data-v="all" aria-pressed="${range==="all"}">Alles</button></div></div>`;
+  const head = `<div class="card-head"><h2>Wertentwicklung</h2>${tg}</div>`;
+  if(pts.length < 2){
+    LINE = null;
+    return `<section class="card" style="margin-bottom:14px">${head}<p class="note" style="margin:0">Mach jeden Monat nach deiner Investition ein <b>Monats-Update</b>. Ab dem zweiten Update wächst hier die Linie.</p></section>`;
+  }
+  const g = p => p.value - p.invested;
+  const vals = mode === "value" ? pts.flatMap(p => [p.value, p.invested]) : pts.map(g).concat([0]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const padv = (hi - lo) * 0.08 || Math.abs(hi) * 0.1 || 1;
+  lo = mode === "value" ? Math.max(0, lo - padv) : lo - padv; hi = hi + padv;
+  const step = nice(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const n = pts.length, W = 1000, H = 300;
+  const X = i => i / (n - 1) * W, Y = v => H - (v - lo) / (hi - lo) * H;
+  const yv = p => mode === "value" ? p.value : g(p);
+  const path = f => pts.map((p,i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(f(p)).toFixed(1)).join(" ");
+  const main = path(yv);
+  const grid = [];
+  for(let v = lo; v <= hi + 1e-6; v += step) grid.push(`<div class="lc-gl" style="top:${(Y(v)/H*100).toFixed(2)}%${Math.abs(v) < 1e-6 && mode === "gain" ? ";border-top-style:solid;border-top-color:var(--muted)" : ""}"><span>${v < -1e-6 ? "−" : ""}${esc(f0.format(Math.abs(v)))}</span></div>`);
+  const gl = grid.length > 5 ? grid.filter((_,i) => i % 2 === 0 || i === grid.length - 1) : grid;
+  const every = Math.max(1, Math.ceil(n / (window.innerWidth < 600 ? 5 : 9)));
+  const xl = pts.map((p,i) => (i % every === 0 || i === n - 1) && !(i !== n - 1 && n - 1 - i < every / 2) ? `<span class="${i === n - 1 ? "last" : ""}" style="left:${X(i)/W*100}%">${esc(p.label)}</span>` : "").join("");
+  const lastP = pts[n-1], first = pts[0];
+  const gainNow = g(lastP), pct = lastP.invested > 0 ? gainNow / lastP.invested * 100 : 0;
+  const zy = Y(0);
+  let svgInner;
+  if(mode === "value"){
+    svgInner = `<defs><linearGradient id="lcg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>
+      <path d="${main} L ${W} ${H} L 0 ${H} Z" fill="url(#lcg)"/>
+      <path d="${path(p => p.invested)}" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+      <path d="${main}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  } else {
+    const area = `${main} L ${W} ${zy} L 0 ${zy} Z`;
+    svgInner = `<defs><clipPath id="cu"><rect x="0" y="-10" width="${W}" height="${zy + 10}"/></clipPath><clipPath id="cd"><rect x="0" y="${zy}" width="${W}" height="${H - zy + 10}"/></clipPath></defs>
+      <path d="${area}" fill="var(--up)" fill-opacity=".16" clip-path="url(#cu)"/>
+      <path d="${area}" fill="var(--down)" fill-opacity=".16" clip-path="url(#cd)"/>
+      <path d="${main}" fill="none" stroke="var(--up)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" clip-path="url(#cu)"/>
+      <path d="${main}" fill="none" stroke="var(--down)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" clip-path="url(#cd)"/>`;
+  }
+  const legend = mode === "value" ? `<div class="legend-inline" style="margin-top:10px"><span><i></i>Wert</span><span><i class="dash"></i>Einbezahlt</span><span>Blau über Grau = im Plus</span></div>`
+    : `<div class="legend-inline" style="margin-top:10px"><span>Gewinn = Wert minus Einbezahlt. Über der Nulllinie bist du im Plus.</span></div>`;
+  const endCol = mode === "value" ? "var(--accent)" : (gainNow >= 0 ? "var(--up)" : "var(--down)");
+  LINE = {pts, mode, X: i => X(i)/W*100, Y: p => Y(yv(p))/H*100};
+  return `<section class="card" style="margin-bottom:14px">${head}
+    <div class="lc-sum"><b class="${cls(gainNow)}">${esc(money(gainNow))}</b><span>CHF · ${sign(pct)}${f1.format(Math.abs(pct))} % · ${range === "1y" ? "Gesamtgewinn, Ansicht 1 Jahr" : "seit " + esc(monthLong(first.key === "now" ? monthKey() : first.key))}</span></div>
+    <div class="lc-plot" id="lc">
+      ${gl.join("")}
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g class="${S.anim ? "" : "lc-path"}">${svgInner}</g></svg>
+      <span class="lc-end" style="left:100%;top:${(Y(yv(lastP))/H*100).toFixed(2)}%;background:${endCol};box-shadow:0 0 0 1px ${endCol}"></span>
+      <div class="lc-cur" id="lc-cur" hidden><i></i></div>
+      <div class="lc-tip" id="lc-tip" hidden></div>
+    </div>
+    <div class="lc-x">${xl}</div>
+    ${legend}
+  </section>`;
+}
+function lineHover(e){
+  const pl = document.getElementById("lc"); if(!pl || !LINE) return;
+  const r = pl.getBoundingClientRect(); const n = LINE.pts.length;
+  const i = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (n - 1));
+  const p = LINE.pts[i], x = LINE.X(i), g = p.value - p.invested, pct = p.invested > 0 ? g / p.invested * 100 : 0;
+  const cur = document.getElementById("lc-cur"), tip = document.getElementById("lc-tip");
+  cur.hidden = false; cur.style.left = x + "%"; const dot = cur.querySelector("i"); dot.style.top = LINE.Y(p) + "%";
+  dot.style.borderColor = LINE.mode === "gain" ? (g >= 0 ? "var(--up)" : "var(--down)") : "var(--accent)";
+  tip.hidden = false;
+  tip.innerHTML = `${esc(p.long)}<br><b>CHF ${esc(f2.format(p.value))}</b><br>einbezahlt ${esc(f0.format(p.invested))} · <span style="color:${g >= 0 ? "var(--up)" : "var(--down)"}">${esc(money(g))} (${sign(pct)}${f1.format(Math.abs(pct))} %)</span>${p.key !== "now" && noteOf(p.key) ? `<br><i style="opacity:.85">„${esc(noteOf(p.key).slice(0,60))}${noteOf(p.key).length > 60 ? "…" : ""}“</i>` : ""}`;
+  if(x > 55){ tip.style.left = "auto"; tip.style.right = (100 - x) + "%"; tip.style.marginRight = "10px"; tip.style.marginLeft = "0"; }
+  else { tip.style.right = "auto"; tip.style.left = x + "%"; tip.style.marginLeft = "10px"; tip.style.marginRight = "0"; }
+  tip.style.whiteSpace = noteOf(p.key) ? "normal" : "nowrap"; tip.style.maxWidth = "240px";
+}
+function lineLeave(){ const a = document.getElementById("lc-cur"), b = document.getElementById("lc-tip"); if(a) a.hidden = true; if(b) b.hidden = true; }
+
+function yearCard(c){
+  const years = [...new Set(c.months.map(m => m.month.slice(0,4)))].sort();
+  if(!years.length) return "";
+  const y = years.includes(S.year) ? S.year : years[years.length - 1];
+  const ms = c.months.filter(m => m.month.startsWith(y + "-"));
+  const before = c.months.filter(m => m.month < y + "-01").slice(-1)[0];
+  const startV = before ? before.value : 0;
+  const gain = ms.reduce((a,m) => a + m.gain, 0), dep = ms.reduce((a,m) => a + m.dep, 0);
+  const endV = ms.length ? ms[ms.length-1].value : startV;
+  const base = startV + dep, pct = base > 0 ? gain / base * 100 : 0;
+  const plus = ms.filter(m => m.gain > 0).length;
+  const maxAbs = Math.max(1, ...ms.map(m => Math.abs(m.gain)));
+  const cur = monthKey();
+  const tiles = [];
+  for(let i = 1; i <= 12; i++){
+    const k = y + "-" + pad(i), m = ms.find(x => x.month === k), name = monthShort(k);
+    if(m){
+      const t = Math.abs(m.gain) / maxAbs, mix = Math.round(14 + 40 * t);
+      const bg = m.gain >= 0 ? `color-mix(in srgb,var(--up) ${mix}%,var(--surface))` : `color-mix(in srgb,var(--down) ${mix}%,var(--surface))`;
+      tiles.push(`<button class="t" type="button" data-act="month-sheet" data-m="${k}" style="background:${bg}" title="${esc(monthLong(k))}: ${esc(money(m.gain))} CHF${noteOf(k) ? " · " + esc(noteOf(k)) : ""}">${noteOf(k) ? '<i class="nd"></i>' : ""}<span>${esc(name)}</span><b>${esc(money(Math.round(m.gain)).replace(/\.00$/,""))}</b></button>`);
+    } else tiles.push(`<div class="t ${k > cur ? "future" : "none"}"><span>${esc(name)}</span><b>–</b></div>`);
+  }
+  const mA = Math.max(maxAbs, 50); const top = Math.ceil(mA / nice(mA)) * nice(mA);
+  const hasNeg = ms.some(m => m.gain < 0), lo = hasNeg ? -top : 0, span = top - lo;
+  const yy = v => (top - v) / span * 100;
+  const cols = [];
+  for(let i = 1; i <= 12; i++){
+    const k = y + "-" + pad(i), m = ms.find(x => x.month === k);
+    if(!m){ cols.push(`<div class="c empty"></div>`); continue; }
+    const a = yy(Math.max(0,m.gain)), b = yy(Math.min(0,m.gain));
+    cols.push(`<div class="c" data-act="month-sheet" data-m="${k}" title="${esc(monthLong(k))}: ${esc(money(m.gain))} CHF"><i class="${m.gain >= 0 ? "pos" : "neg"}" style="top:${a}%;height:${Math.max(.8, b - a)}%"></i><span class="bl" style="${m.gain >= 0 ? `top:calc(${a}% - 16px)` : `top:calc(${b}% + 3px)`};color:${m.gain >= 0 ? "var(--up)" : "var(--down)"}">${esc(f0.format(Math.round(m.gain)))}</span></div>`);
+  }
+  const lines = `<div class="gl" style="top:0"><span>${esc(f0.format(top))}</span></div><div class="zero" style="top:${yy(0)}%"><span>0</span></div>${hasNeg ? `<div class="gl" style="top:100%"><span>−${esc(f0.format(top))}</span></div>` : ""}`;
+  const yt = years.length > 1 ? `<div class="seg-toggle" role="group" aria-label="Jahr">${years.map(x => `<button type="button" data-act="year" data-v="${x}" aria-pressed="${x === y}">${x}</button>`).join("")}</div>` : `<span class="note" style="margin:0">${y}</span>`;
+  return `<section class="card" style="margin-bottom:14px"><div class="card-head"><h2>Jahr ${y}</h2>${yt}</div>
+    <div class="ykpi">
+      <div>Gewinn im Jahr<b class="${cls(gain)}">${esc(money(gain))}</b><small class="${cls(gain)}">${sign(pct)}${f1.format(Math.abs(pct))} %</small></div>
+      <div>Einbezahlt im Jahr<b>${esc(f2.format(dep))}</b><small style="color:var(--muted);font-weight:500">${ms.length} ${ms.length === 1 ? "Monat" : "Monate"}</small></div>
+      <div>${+y < new Date().getFullYear() ? "Wert Anfang → Ende Jahr" : "Wert Jahresanfang → heute"}<b>${esc(f0.format(startV))} → ${esc(f0.format(endV))}</b><small style="color:var(--muted);font-weight:500">CHF</small></div>
+      <div>Monate im Plus<b>${plus} von ${ms.length}</b><small style="color:var(--muted);font-weight:500">${ms.length ? f0.format(plus / ms.length * 100) + " %" : ""}</small></div>
+    </div>
+    <button class="rv-btn" type="button" data-act="review" data-y="${y}" style="margin:0 0 14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Jahresrückblick ${y} ansehen</button>
+    <div class="bars" style="height:170px">${lines}${cols.join("")}</div>
+    <div class="bx">${Array.from({length:12}, (_,i) => `<span>${esc(window.innerWidth < 600 ? monthShort(y + "-" + pad(i+1)).charAt(0) : monthShort(y + "-" + pad(i+1)).slice(0,3))}</span>`).join("")}</div>
+    <div class="heat">${tiles.join("")}</div>
+    ${(() => { const acc = {}; ms.forEach(mm => posPerf(mm.month).forEach(x => { if(x.gain === null) return; const a = acc[x.p.id] ||= {p:x.p, gain:0, dep:0, vE:null}; a.gain += x.gain; a.dep += x.dep; a.vE = x.vE; })); const L = Object.values(acc).sort((a,b) => b.gain - a.gain);
+      L.forEach(a => { const base = a.vE !== null ? a.vE - a.gain : 0; a.pct = base > 0 ? a.gain / base * 100 : 0; });
+      return L.length ? `<div style="margin-top:6px">${perfList(L, "Positionen im Jahr " + y).replace('<h4>', '<h4 style="margin:14px 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">')}</div>` : ""; })()}
+    <p class="note">Grün = Gewinn, rot = Verlust. Je kräftiger die Farbe, desto grösser der Betrag. Tipp auf einen Monat für Details.</p>
+  </section>`;
+}
+
+function snapEnd(sn){ if(sn.date) return sn.date; const [y,mo] = sn.month.split("-").map(Number); return sn.month + "-" + pad(new Date(y, mo, 0).getDate()); }
+function sharesAt(pid, until){ let sh = 0; for(const t of S.tx){ if(t.positionId === pid && String(t.date) <= until) sh += (t.side === "sell" ? -1 : 1) * (+t.shares||0); } return sh; }
+function priceAt(sn, p){
+  if(sn.prices && has(sn.prices[p.id])) return +sn.prices[p.id];
+  const end = snapEnd(sn);
+  const b = S.tx.filter(t => t.positionId === p.id && +t.price > 0 && String(t.date).slice(0,7) === sn.month && String(t.date) <= end).sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
+  return b ? +b.price : null;
+}
+const fxAt = (sn, cur) => cur === "CHF" ? 1 : (+((sn && sn.fx || S.settings.fx || {})[cur]) || fx(cur));
+// gain of each position between the previous close and this one (deposits removed)
+function posPerf(m){
+  const snaps = [...(S.settings.snapshots||[])].sort((a,b) => a.month.localeCompare(b.month));
+  const i = snaps.findIndex(x => x.month === m); if(i < 0) return [];
+  const sn = snaps[i], pv = snaps[i-1] || null;
+  const end = snapEnd(sn), start = pv ? snapEnd(pv) : null;
+  return S.positions.map(p => {
+    const shE = sharesAt(p.id, end), shS = start ? sharesAt(p.id, start) : 0;
+    if(shE <= 0 && shS <= 0) return null;
+    const dep = S.tx.filter(t => t.positionId === p.id && String(t.date) <= end && (!start || String(t.date) > start)).reduce((a,t) => a + (t.side === "sell" ? -1 : 1) * (+t.amount||0), 0);
+    const prE = priceAt(sn, p), prS = shS > 0 ? priceAt(pv, p) : 0;
+    const vE = prE !== null ? shE * prE * fxAt(sn, p.currency) : null;
+    const vS = shS > 0 ? (prS !== null ? shS * prS * fxAt(pv, p.currency) : null) : 0;
+    if(vE === null || vS === null) return {p, vE, gain:null, pct:null, dep};
+    const gain = vE - vS - dep, base = vS + dep;
+    return {p, vE, gain, pct: base > 0 ? gain / base * 100 : 0, dep};
+  }).filter(Boolean).sort((a,b) => (b.gain ?? -1e12) - (a.gain ?? -1e12));
+}
+function perfList(list, label){
+  const known = list.filter(x => x.gain !== null);
+  if(!known.length) return "";
+  const max = Math.max(1, ...known.map(x => Math.abs(x.gain)));
+  const best = known[0], worst = known[known.length - 1];
+  return `<h4>${label}</h4><div class="perf">${list.map(x => {
+    if(x.gain === null) return `<div class="prow" style="background:var(--surface-2)"><span class="dot" style="background:${pc(x.p.color)}"></span><span class="nm">${esc(x.p.name)}<small>Kurs von damals fehlt</small></span><span class="rv" style="color:var(--muted)">–</span></div>`;
+    const t = Math.abs(x.gain) / max, mix = Math.round(8 + 22 * t);
+    const bg = x.gain >= 0 ? `color-mix(in srgb,var(--up) ${mix}%,var(--surface))` : `color-mix(in srgb,var(--down) ${mix}%,var(--surface))`;
+    const badge = known.length > 1 && x === best && x.gain > 0 ? '<span class="top-badge">TOP</span>' : known.length > 1 && x === worst && x.gain < 0 ? '<span class="top-badge low">FLOP</span>' : "";
+    return `<div class="prow" style="background:${bg}"><span class="dot" style="background:${pc(x.p.color)}"></span>
+      <span class="nm">${esc(x.p.name)}${badge}<small>${x.vE !== null ? "Wert " + esc(f0.format(x.vE)) : ""}${x.dep ? " · einbezahlt " + esc(f0.format(x.dep)) : ""}</small><span class="bar2"><i style="width:${(t*100).toFixed(1)}%;background:${x.gain >= 0 ? "var(--up)" : "var(--down)"}"></i></span></span>
+      <span class="rv ${cls(x.gain)}">${esc(money(x.gain))}<small>${sign(x.pct)}${f1.format(Math.abs(x.pct))} %</small></span></div>`;
+  }).join("")}</div>`;
+}
+
+function monthDetail(m, c){
+  const snap = (S.settings.snapshots||[]).find(x => x.month === m);
+  const info = c.months.find(x => x.month === m);
+  if(!snap || !info) return "";
+  const until = snap.date || (m + "-31");
+  const buys = S.tx.filter(t => String(t.date).slice(0,7) === m).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+  const pos = Object.fromEntries(S.positions.map(p => [p.id, p]));
+  const fxm = cur => cur === "CHF" ? 1 : (+((snap.fx||S.settings.fx||{})[cur]) || fx(cur));
+  const lines = S.positions.map(p => {
+    let sh = 0; for(const t of S.tx){ if(t.positionId === p.id && String(t.date) <= until) sh += (t.side === "sell" ? -1 : 1) * (+t.shares||0); }
+    if(sh <= 0) return null;
+    let pr = snap.prices && has(snap.prices[p.id]) ? +snap.prices[p.id] : null;
+    if(pr === null){ const b = S.tx.filter(t => t.positionId === p.id && String(t.date).slice(0,7) === m && +t.price > 0).sort((a,b) => String(b.date).localeCompare(String(a.date)))[0]; if(b) pr = +b.price; }
+    return {p, sh, pr, v: pr !== null ? sh * pr * fxm(p.currency) : null};
+  }).filter(Boolean).sort((a,b) => (b.v||0) - (a.v||0));
+  const tot = c.months.find(x => x.month === m);
+  return `<div class="mdet">${noteOf(m) ? `<p style="margin:4px 0 10px;font-style:italic;white-space:pre-wrap">„${esc(noteOf(m))}“</p>` : ""}
+    <div class="chips-sum">
+      <div>Wert Monatsende<b>CHF ${esc(f2.format(info.value))}</b></div>
+      <div>Rendite total bis dahin<b class="${cls(info.value - info.invested)}">${esc(money(info.value - info.invested))}</b></div>
+    </div>
+    ${perfList(posPerf(m), "Wer hat im " + esc(monthLong(m).split(" ")[0]) + " performt") || (lines.length ? `<h4>Positionen Ende ${esc(monthShort(m))}</h4>` + lines.map(l => `<div class="mline"><span class="dot" style="background:${pc(l.p.color)}"></span><span>${esc(l.p.name)}</span><span class="r">${l.v !== null ? esc(f2.format(l.v)) : "–"}</span></div>`).join("") : "")}
+    ${buys.length ? `<h4>Käufe im ${esc(monthShort(m))} · CHF ${esc(f2.format(tot.dep))}</h4>` + buys.map(t => { const p = pos[t.positionId] || {name:"?", currency:""}; return `<div class="mline"><span class="dot" style="background:${pc(p.color)}"></span><span>${esc(p.name)} <span class="s">${esc(fmtDate(t.date))}${+t.shares ? " · " + esc(f4.format(+t.shares)) + " Stk." : ""}</span></span><span class="r">${t.side === "sell" ? "−" : ""}${esc(f2.format(+t.amount||0))}</span></div>`; }).join("") : ""}
+  </div>`;
+}
+function monthsCard(c){
+  const ms = [...c.months].reverse();
+  if(!ms.length) return `<section class="card"><div class="card-head"><h2>Monate</h2></div><p class="note" style="margin:0">Nach deinem ersten Monats-Update siehst du hier für jeden Monat, ob du im Plus oder Minus warst.</p></section>`;
+  const real = c.months.slice(1).length ? c.months.slice(1) : c.months;
+  const best = real.reduce((a,b) => b.gain > a.gain ? b : a), worst = real.reduce((a,b) => b.gain < a.gain ? b : a);
+  const plus = real.filter(m => m.gain > 0).length, avg = real.reduce((s,m) => s + m.gain, 0) / real.length;
+  const sum = `<div class="chips-sum">
+    <button type="button" data-act="month-sheet" data-m="${esc(best.month)}">Bester Monat<b class="up">${esc(monthShort(best.month))} ${esc(money(best.gain))}</b></button>
+    <button type="button" data-act="month-sheet" data-m="${esc(worst.month)}">Schwächster Monat<b class="${cls(worst.gain)}">${esc(monthShort(worst.month))} ${esc(money(worst.gain))}</b></button>
+    <div>Im Plus<b>${plus} von ${real.length} Monaten</b></div>
+    <div>Ø pro Monat<b class="${cls(avg)}">${esc(money(avg))}</b></div></div>`;
+  const body = ms.map(m => { const open = S.openMonth === m.month; return `<button class="mrow" type="button" data-act="month" data-m="${esc(m.month)}" aria-expanded="${open}">
+      <span class="l">${esc(monthLong(m.month))}<span class="chev">›</span><small>${esc(periodText(m))} · einbezahlt +${esc(f0.format(m.dep))}</small>${noteOf(m.month) ? `<span class="mnote">${esc(noteOf(m.month))}</span>` : ""}</span>
+      <span class="r ${cls(m.gain)}">${esc(money(m.gain))}<br><small>${sign(m.pct)}${f1.format(Math.abs(m.pct))} %</small></span></button>${open ? monthDetail(m.month, c) : ""}`; }).join("");
+  return `<section class="card"><div class="card-head"><h2>Monate</h2><span class="note" style="margin:0">Gewinn ohne Einzahlungen</span></div>${sum}<div class="mlist">${body}</div><p class="note">Tipp auf einen Monat für Details.</p></section>`;
+}
+function nice(max){ const raw = max/2, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+
+function donutCard(c){
+  const R = 70, C = 2 * Math.PI * R, list = c.rows.filter(r => r.value > 0), gap = list.length > 1 ? 2.5 : 0;
+  const sel = c.rows.find(r => r.p.id === S.selPos) || null;
+  let off = 0;
+  const arcs = list.map(r => {
+    const len = r.weight / 100 * C; const seg = Math.max(0, len - gap);
+    const st = sel ? (sel === r ? "on" : "dim") : "";
+    const a = `<circle class="arc ${st}" data-act="sel" data-id="${esc(r.p.id)}" cx="90" cy="90" r="${R}" stroke="${pc(r.p.color)}" stroke-dasharray="${seg} ${C - seg}" stroke-dashoffset="${-off}"><title>${esc(r.p.name)} ${f1.format(r.weight)} %</title></circle>`;
+    off += len; return a;
+  }).join("");
+  const legend = c.rows.map(r => `<button type="button" data-act="sel" data-id="${esc(r.p.id)}" aria-pressed="${sel === r}"><span class="dot" style="background:${pc(r.p.color)}"></span><span>${esc(r.p.name)}</span><em>${f1.format(r.weight)} %</em></button>`).join("");
+  const mid = sel ? `<b>${esc(f0.format(sel.value))}</b><span>${esc(sel.p.name)} · ${f1.format(sel.weight)} %</span>` : `<b>${esc(f0.format(c.value))}</b><span>CHF · ${c.rows.length} Positionen</span>`;
+  const det = sel ? `<div class="detail">
+      <div class="kv">
+        <div>Wert<b>CHF ${esc(f2.format(sel.value))}</b></div>
+        <div>Rendite<b class="${cls(sel.pl)}">${sel.priced ? esc(money(sel.pl)) + " (" + sign(sel.plPct) + f1.format(Math.abs(sel.plPct)) + " %)" : "Kurs fehlt"}</b></div>
+        <div>Stück<b>${esc(f4.format(sel.shares))}</b></div>
+        <div>Ø Kaufpreis<b>${sel.avg !== null ? esc(f2.format(sel.avg) + " " + sel.p.currency) : "–"}</b></div>
+        <div>Aktueller Kurs<b>${px(sel.p) !== null ? (isLive(sel.p) ? '<span class="lv"></span>' : "") + esc(f2.format(px(sel.p)) + " " + sel.p.currency) : "–"}</b></div>
+        <div>Einbezahlt<b>CHF ${esc(f2.format(sel.net))}</b></div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn primary" style="flex:1" type="button" data-act="pos" data-id="${esc(sel.p.id)}">Alle Käufe & bearbeiten</button><button class="btn" type="button" data-act="sel" data-id="${esc(sel.p.id)}">Zu</button></div>
+    </div>` : `<div class="detail-hint">Tipp auf ein Stück im Kreis oder eine Position für Details.</div>`;
+  return `<section class="card"><div class="card-head"><h2>Aufteilung</h2><span class="note" style="margin:0">nach Wert</span></div>
+    <div class="donut-wrap">
+      <div class="donut"><svg viewBox="0 0 180 180" role="img" aria-label="Kreisdiagramm der Aufteilung"><circle cx="90" cy="90" r="${R}" stroke="var(--surface-2)"/>${arcs}</svg>
+        <div class="mid">${mid}</div></div>
+      <div class="legend">${legend}</div>
+    </div>${det}${priceGauges(c)}</section>`;
+}
+
+function initials(p){ return esc((p.short || p.name || "?").replace(/[^A-Za-z0-9]/g,"").slice(0,4).toUpperCase()); }
+function holdingsCard(c){
+  const rows = c.rows.map(r => {
+    const p = r.p;
+    const sub = `${f4.format(r.shares)} Stk. · Ø ${r.avg !== null ? f2.format(r.avg) + " " + esc(p.currency) : "–"}`;
+    return `<button class="h" type="button" data-act="pos" data-id="${esc(p.id)}">
+      <span class="ic" style="background:${pc(p.color)}">${initials(p)}</span>
+      <span class="n">${esc(p.name)}<small class="m">${sub}</small><small style="display:none" class="d"></small></span>
+      <span class="x">${esc(f4.format(r.shares))}<small>Stück</small></span>
+      <span class="x">${r.avg !== null ? esc(f2.format(r.avg)) : "–"}<small>Ø Kauf ${esc(p.currency)}</small></span>
+      <span class="x">${px(p) !== null ? (isLive(p) ? '<span class="lv" title="Live-Kurs"></span>' : "") + esc(f2.format(px(p))) : "–"}<small>${r.day !== null ? `<span class="dchg ${cls(r.dayPct)}">${sign(r.dayPct)}${f1.format(Math.abs(r.dayPct))} % Tag</span>` : "Kurs " + esc(p.currency)}</small></span>
+      <span class="v">${esc(f2.format(r.value))}<small class="${cls(r.pl)}">${r.priced ? esc(money(r.pl)) + " · " + sign(r.plPct) + f1.format(Math.abs(r.plPct)) + " %" : '<span style="color:var(--muted);font-weight:500">Kurs fehlt</span>'}</small></span>
+    </button>`;
+  }).join("");
+  return `<section class="card" style="margin-bottom:14px"><div class="card-head"><h2>Positionen</h2><button class="btn ghost" type="button" data-act="new-pos">+ Position</button></div>
+    <div class="cols"><span></span><span>Name</span><span>Stück</span><span>Ø Kaufpreis</span><span>Kurs</span><span>Wert CHF · Rendite</span></div>
+    <div class="hold">${rows}</div></section>`;
+}
+
+function buyRow(t, pos){
+  const p = pos[t.positionId] || {name:"?", currency:""};
+  const sub = [fmtDate(t.date)];
+  if(+t.shares) sub.push(f4.format(+t.shares) + " Stk.");
+  if(+t.price) sub.push("à " + f2.format(+t.price) + " " + (p.currency||""));
+  return `<button class="buy" type="button" data-act="edit-buy" data-id="${esc(t.id)}">
+    <span class="dot" style="background:${pc(p.color)}"></span>
+    <span class="t">${esc(p.name)}${t.side === "sell" ? '<span class="tag">Verkauf</span>' : ""}<small>${esc(sub.join(" · "))}</small></span>
+    <span class="a" ${t.side === "sell" ? 'style="color:var(--down)"' : ""}>${t.est ? '<span class="est" title="Geschätzt, Betrag aus Yuh fehlt">≈</span>' : ""}${t.side === "sell" ? "−" : ""}${esc(f2.format(+t.amount||0))}${(() => { const r = buyPL(t, p); return r ? `<small class="pl ${cls(r.pl)}">${esc(money(r.pl))} · ${sign(r.pct)}${f1.format(Math.abs(r.pct))} %</small>` : "<small>CHF</small>"; })()}</span></button>`;
+}
+// what a single buy is worth today vs. what it cost
+function buyPL(t, p){
+  if(t.side === "sell" || !(+t.shares > 0) || !(+t.amount > 0) || !p || px(p) === null) return null;
+  const now = +t.shares * px(p) * fx(p.currency), pl = now - (+t.amount);
+  return {now, pl, pct: pl / (+t.amount) * 100};
+}
+function buysCard(){
+  const pos = Object.fromEntries(S.positions.map(p => [p.id, p]));
+  const all = [...S.tx].sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt||0) - (a.createdAt||0));
+  const list = S.showAll ? all : all.slice(0,6);
+  return `<section class="card" id="buys"><div class="card-head"><h2>Käufe</h2>
+      <div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn ghost" type="button" data-act="import">Aus Excel einfügen</button><button class="btn ghost" type="button" data-act="export" ${all.length ? "" : "disabled"}>Für Excel kopieren</button></div></div>
+    ${(() => { const r = all.map(t => ({t, r: buyPL(t, pos[t.positionId])})).filter(x => x.r).sort((a,b) => b.r.pct - a.r.pct);
+      if(r.length < 2) return "";
+      const card = (x, lbl) => { const p = pos[x.t.positionId]; return `<button type="button" data-act="edit-buy" data-id="${esc(x.t.id)}">${lbl}<b class="${cls(x.r.pct)}">${esc(p.name)} ${sign(x.r.pct)}${f1.format(Math.abs(x.r.pct))} %</b><span style="font-size:11.5px">${esc(fmtDate(x.t.date))} · ${esc(money(x.r.pl))} CHF</span></button>`; };
+      return `<div class="chips-sum bestbuys">${card(r[0], "Bester Kauf")}${card(r[r.length-1], "Schlechtester Kauf")}</div>`; })()}
+    ${(() => { const n = all.filter(t => t.est).length; return n ? `<p class="note" style="margin:0 0 8px"><span class="est">≈</span> ${n} ${n === 1 ? "Betrag ist" : "Beträge sind"} geschätzt. Tipp drauf und trag ein, was Yuh abgebucht hat.</p>` : ""; })()}
+    ${list.length ? list.map(t => buyRow(t,pos)).join("") : `<p class="empty">Noch keine Käufe.</p>`}
+    ${all.length > 6 ? `<div style="text-align:center;margin-top:8px"><button class="btn" type="button" data-act="toggle-all">${S.showAll ? "Weniger anzeigen" : `Alle ${all.length} anzeigen`}</button></div>` : ""}
+  </section>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html, mount){
+  $("#sheet").innerHTML = `<div class="sheet-wrap" data-act="bg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" type="button" data-act="close" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${html}</div></div>`;
+  swipeClose($("#sheet .sheet"));
+  document.body.style.overflow = "hidden";
+  const sh = $("#sheet .sheet"); if(mount) mount(sh);
+}
+function swipeClose(el){
+  if(!el) return; let y0 = null, dy = 0;
+  el.addEventListener("touchstart", e => { if(el.scrollTop > 0 || e.target.closest("input,textarea,select")) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; }, {passive:true});
+  el.addEventListener("touchmove", e => { if(y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); if(dy > 0){ el.style.transform = `translateY(${dy}px)`; el.style.transition = "none"; } }, {passive:true});
+  el.addEventListener("touchend", () => { if(y0 === null) return; el.style.transition = "transform .2s"; if(dy > 110) closeSheet(); else el.style.transform = ""; y0 = null; });
+}
+function closeSheet(){ $("#sheet").innerHTML = ""; document.body.style.overflow = ""; }
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#sheet").innerHTML) closeSheet(); });
+function demoGuard(){ if(S.demo){ endDemoAsk(); return true; } return false; }
+function endDemoAsk(){
+  openSheet(`<h3>Eigene Daten starten?</h3><p style="margin:0 0 18px;color:var(--muted)">Gerade siehst du Beispieldaten. Die werden entfernt, danach trägst du deine echten Käufe ein.</p>
+    <div class="actions"><button class="btn" type="button" id="n">Noch anschauen</button><button class="btn primary" type="button" id="y">Starten</button></div>`, sh => {
+    sh.querySelector("#n").onclick = closeSheet; sh.querySelector("#y").onclick = () => { closeSheet(); endDemo(); };
+  });
+}
+
+function buySheet(t){
+  if(demoGuard()) return;
+  const isNew = !t;
+  const ps = [...S.positions].sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  t = t || {id:uid(), side:"buy", date:todayISO(), positionId:(ps[0]||{}).id};
+  const newOnly = !ps.length;
+  openSheet(`<h3>${isNew ? "Kauf eintragen" : "Kauf bearbeiten"}</h3>
+  <form id="f" novalidate>
+    <div class="field"><span class="lbl">Position</span><div class="pick" id="pp">
+      ${ps.map(p => `<label><input type="radio" name="pos" value="${esc(p.id)}" ${p.id===t.positionId?"checked":""}><span class="dot" style="background:${pc(p.color)}"></span>${esc(p.name)}</label>`).join("")}
+      <label><input type="radio" name="pos" value="__new" ${newOnly?"checked":""}>+ Neue</label></div></div>
+    <div id="newpos" ${newOnly ? "" : "hidden"}><div class="pair">
+      <div class="field"><label for="np-name">Name</label><input class="inp" id="np-name" placeholder="z. B. MSCI World"></div>
+      <div class="field"><label for="np-cur">Währung der Aktie</label><select class="inp" id="np-cur"><option>CHF</option><option selected>USD</option><option>EUR</option></select></div></div></div>
+    <div class="field"><span class="lbl">Art</span><div class="pick"><label><input type="radio" name="side" value="buy" ${t.side!=="sell"?"checked":""}>Kauf</label><label><input type="radio" name="side" value="sell" ${t.side==="sell"?"checked":""}>Verkauf</label></div></div>
+    <div class="pair">
+      <div class="field"><label for="sh">Anzahl Aktien</label><input class="inp" id="sh" inputmode="decimal" placeholder="z. B. 0.4213" value="${esc(has(t.shares)?t.shares:"")}"></div>
+      <div class="field"><label for="pr">Preis pro Aktie <span id="prc"></span></label><input class="inp" id="pr" inputmode="decimal" placeholder="z. B. 241.10" value="${esc(has(t.price)?t.price:"")}"></div>
+    </div>
+    <div class="yuh">
+      <div class="field"><label for="am">Von Yuh abgebucht (CHF)</label><input class="inp" id="am" inputmode="decimal" placeholder="aus Yuh" value="${esc(has(t.amount) && !t.est ? t.amount : "")}"></div>
+      <p class="hint" id="amh"></p>
+    </div>
+    <div class="field"><label for="dt">Datum</label><input class="inp" id="dt" type="date" value="${esc(t.date||todayISO())}"></div>
+    <div class="actions">${isNew ? `<button class="btn" type="button" data-act="close">Abbrechen</button>` : `<button class="btn danger" type="button" id="dl">Löschen</button>`}<button class="btn primary" type="submit">Speichern</button></div>
+  </form>`, sh => {
+    const curOf = () => { const v = (sh.querySelector("input[name=pos]:checked")||{}).value; if(v === "__new") return sh.querySelector("#np-cur").value; const p = S.positions.find(x => x.id === v); return p ? p.currency : "CHF"; };
+    const upd = () => {
+      const v = (sh.querySelector("input[name=pos]:checked")||{}).value;
+      sh.querySelector("#newpos").hidden = v !== "__new";
+      const cur = curOf(); sh.querySelector("#prc").textContent = "(" + cur + ")";
+      const s = parseNum(sh.querySelector("#sh").value), p = parseNum(sh.querySelector("#pr").value);
+      const a = parseNum(sh.querySelector("#am").value), h = sh.querySelector("#amh");
+      sh.querySelector("#am").placeholder = s > 0 && p > 0 ? "≈ " + f2.format(s * p * fx(cur)) : "aus Yuh";
+      if(a > 0 && s > 0 && p > 0 && cur !== "CHF") h.innerHTML = `Daraus ergibt sich: 1 ${cur} = <b>${esc(f4.format(a / (s * p)))}</b> CHF (inkl. Yuh-Gebühren).`;
+      else if(a > 0) h.textContent = "Genau. So stimmt deine Rendite auf den Rappen.";
+      else h.textContent = cur === "CHF" ? "Steht in Yuh bei der Transaktion. Leer lassen = Anzahl × Preis." : `Steht in Yuh bei der Transaktion. Leer lassen = geschätzt mit 1 ${cur} = ${f2.format(fx(cur))} CHF.`;
+    };
+    sh.addEventListener("change", upd); sh.addEventListener("input", upd); upd();
+    sh.querySelector("#f").addEventListener("submit", async e => {
+      e.preventDefault();
+      let pid = (sh.querySelector("input[name=pos]:checked")||{}).value;
+      const cur = curOf();
+      const shares = parseNum(sh.querySelector("#sh").value), price = parseNum(sh.querySelector("#pr").value);
+      let amount = parseNum(sh.querySelector("#am").value);
+      const est = !(amount > 0);
+      if(est && shares > 0 && price > 0) amount = +(shares * price * fx(cur)).toFixed(2);
+      if(!pid){ toast("Wähl eine Position."); return; }
+      if(!(amount > 0)){ toast("Gib den Betrag in CHF oder Anzahl und Preis ein."); return; }
+      try{
+        if(pid === "__new"){
+          const name = sh.querySelector("#np-name").value.trim(); if(!name){ toast("Gib der neuen Position einen Namen."); return; }
+          const used = new Set(S.positions.map(p => +p.color)); let col = 0; while(used.has(col) && col < 7) col++;
+          const p = {id:uid(), name, short:"", currency:cur, price: price > 0 ? price : null, color:col}; await put("positions", p); pid = p.id;
+        }
+        await put("transactions", {id:t.id, positionId:pid, side:sh.querySelector("input[name=side]:checked").value, date:sh.querySelector("#dt").value || todayISO(),
+          shares: isNaN(shares) ? null : shares, price: isNaN(price) ? null : price, amount, est: est || undefined, createdAt: t.createdAt || Date.now()});
+        { const pp = S.positions.find(x => x.id === pid); if(pp && !has(pp.price) && price > 0) await put("positions", {...pp, price}); }
+        closeSheet(); toast(S.settings.snapshots && S.settings.snapshots.some(x => x.month === monthKey()) ? "Gespeichert. Denk ans Monats-Update." : "Gespeichert");
+      }catch(err){}
+    });
+    const dl = sh.querySelector("#dl"); if(dl) dl.onclick = () => confirmSheet("Kauf löschen?", "Der Eintrag wird endgültig gelöscht.", async () => { await del("transactions", t.id); toast("Gelöscht"); });
+  });
+}
+
+/* ---------- chart of one position ---------- */
+const CH_RANGES = [["1d","1T"],["5d","1W"],["1mo","1M"],["6mo","6M"],["1y","1J"],["5y","5J"]];
+const CH_CACHE = {};
+// TradingView symbol for the "open in TradingView" link
+function tvSymbol(p){
+  const s = String(p.symbol || ""), [base, suf] = s.split(".");
+  const bySuf = {SW:"SIX", DE:"XETR", F:"FWB", L:"LSE", AS:"EURONEXT", PA:"EURONEXT", BR:"EURONEXT", MI:"MIL", MC:"BME", TO:"TSX", V:"TSXV", HK:"HKEX", T:"TSE", ST:"OMXSTO", CO:"OMXCOP", OL:"OSL", VI:"VIE", AX:"ASX"};
+  const byEx = {NMS:"NASDAQ", NGM:"NASDAQ", NCM:"NASDAQ", NAS:"NASDAQ", NYQ:"NYSE", NYS:"NYSE", PCX:"AMEX", ASE:"AMEX", BTS:"AMEX"};
+  if(/=X$/.test(s)) return "FX_IDC:" + s.replace("=X","");
+  if(/-USD$/.test(s)) return "CRYPTO:" + s.replace("-","");
+  if(suf && bySuf[suf]) return bySuf[suf] + ":" + base;
+  if(!suf && byEx[p.exchCode]) return byEx[p.exchCode] + ":" + base;
+  return base;
+}
+function chartShell(p){
+  return `<div class="pc" id="pc">
+    <div class="pc-top" id="pc-top"><span class="px">–</span></div>
+    <div class="pc-plot" id="pc-plot"><div class="pc-msg">Chart lädt…</div></div>
+    <div class="pc-ranges" role="group" aria-label="Zeitraum">${CH_RANGES.map(([v,l]) => `<button type="button" data-range="${v}" aria-pressed="${(S.chartRange||"6mo") === v}">${l}</button>`).join("")}</div>
+    <div class="pc-leg" id="pc-leg"></div>
+    <div class="pc-links"><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSymbol(p))}" target="_blank" rel="noopener">In TradingView öffnen ↗</a></div>
+  </div>`;
+}
+function mountChart(sh, p, row){
+  const box = sh.querySelector("#pc"); if(!box) return;
+  const plot = box.querySelector("#pc-plot"), top = box.querySelector("#pc-top"), leg = box.querySelector("#pc-leg");
+  let range = S.chartRange || "6mo", seq = 0;
+  box.querySelectorAll("[data-range]").forEach(b => b.onclick = () => {
+    range = S.chartRange = b.dataset.range;
+    box.querySelectorAll("[data-range]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    load();
+  });
+  async function load(){
+    const my = ++seq, key = p.symbol + "|" + range, hit = CH_CACHE[key];
+    const fresh = hit && Date.now() - hit.at < (range === "1d" ? 60000 : range === "5d" ? 300000 : 1800000);
+    if(!fresh) plot.innerHTML = `<div class="pc-msg">Chart lädt…</div>`;
+    let d = fresh ? hit.d : null;
+    if(!d){
+      try{ d = await Live.chart(p.symbol, range); CH_CACHE[key] = {d, at:Date.now()}; }
+      catch(e){ if(my !== seq) return; plot.innerHTML = `<div class="pc-msg">${e.code === "missing" ? "Die Kurs-Funktion in Supabase fehlt noch." : e.code === "signedout" ? "Melde dich an, dann siehst du den Chart." : "Chart gerade nicht verfügbar. Versuch es später nochmals."}</div>`; return; }
+    }
+    if(my !== seq || !document.contains(plot)) return;
+    draw(d);
+  }
+  function draw(d){
+    if(!d || !d.c || d.c.length < 2){ plot.innerHTML = `<div class="pc-msg">Für diesen Zeitraum gibt es keine Kursdaten.</div>`; top.innerHTML = `<span class="px">–</span>`; leg.innerHTML = ""; return; }
+    const [ccy, f] = (() => { const n = Live.norm(d.currency || p.currency, 1); return [n[0], n[1]]; })();
+    const T = d.t, C = d.c.map(v => v * f);
+    const q = Live.quote(p.symbol); const last = q && q.price > 0 ? Live.norm(q.currency || d.currency, q.price)[1] : C[C.length-1];
+    const base = range === "1d" && d.prev > 0 ? d.prev * f : C[0];
+    const chg = last - base, chgPct = base > 0 ? chg / base * 100 : 0, up = chg >= 0, col = up ? "var(--up)" : "var(--down)";
+    // your average buy price and your buys, converted into the chart's currency
+    const toChart = v => { if(v === null || !(v > 0)) return null; if(ccy === p.currency) return v; const a = fx(p.currency), b = fx(ccy); return a && b ? v * a / b : null; };
+    const avg = toChart(row ? row.avg : null);
+    const t0 = T[0], t1 = T[T.length-1];
+    const buys = S.tx.filter(t => t.positionId === p.id && t.side !== "sell" && +t.price > 0).map(t => {
+      const [y,m,dd] = String(t.date).split("-").map(Number); return {t:new Date(y, m-1, dd, 17).getTime(), v:toChart(+t.price), date:t.date};
+    }).filter(b => b.v !== null && b.t >= t0 - 86400000 && b.t <= t1 + 86400000);
+    let lo = Math.min(...C), hi = Math.max(...C);
+    const mid = (lo + hi) / 2, near = v => v !== null && Math.abs(v - mid) / mid < 0.45;
+    const showAvg = near(avg);
+    if(showAvg){ lo = Math.min(lo, avg); hi = Math.max(hi, avg); }
+    buys.forEach(b => { if(near(b.v)){ lo = Math.min(lo, b.v); hi = Math.max(hi, b.v); } });
+    const padv = (hi - lo) * 0.12 || hi * 0.02 || 1; lo -= padv; hi += padv;
+    const W = 1000, H = 400, X = t => (t - t0) / ((t1 - t0) || 1) * W, Y = v => H - (v - lo) / (hi - lo) * H;
+    const line = C.map((v,i) => (i ? "L" : "M") + X(T[i]).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const gid = "pcg" + Math.random().toString(36).slice(2,7);
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:${col};stop-opacity:.22"/><stop offset="1" style="stop-color:${col};stop-opacity:0"/></linearGradient></defs>
+        <path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#${gid})"/>
+        <path d="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+      ${showAvg ? `<div class="pc-avg" style="top:${(Y(avg)/H*100).toFixed(2)}%"><span>Ø ${esc(f2.format(avg))}</span></div>` : ""}
+      ${buys.filter(b => b.v >= lo && b.v <= hi).map(b => `<span class="pc-buy" style="left:${(X(b.t)/W*100).toFixed(2)}%;top:${(Y(b.v)/H*100).toFixed(2)}%" title="Kauf ${esc(fmtDate(b.date))}"></span>`).join("")}
+      <div class="pc-cur" hidden><i></i></div><div class="pc-tip" hidden></div>`;
+    const rl = CH_RANGES.find(x => x[0] === range)[1];
+    top.innerHTML = `<span class="px">${esc(f2.format(last))} <small style="font-size:14px;color:var(--muted);font-family:var(--body)">${esc(ccy)}</small></span>
+      <span class="ch ${up ? "up" : "down"}">${esc(money(chg))} · ${sign(chgPct)}${f1.format(Math.abs(chgPct))} %</span>
+      <span class="meta">${esc(p.symbol)}${q && q.exchange ? " · " + esc(q.exchange) : ""} · Veränderung ${range === "1d" ? "seit gestern" : rl}${q && q.time ? " · Stand " + esc(hhmm(q.time)) : ""}</span>`;
+    const avgOut = avg !== null && !showAvg;
+    leg.innerHTML = (avg !== null ? `<span><i class="l1"></i>Dein Ø-Kaufpreis ${esc(f2.format(avg))} ${esc(ccy)}${avgOut ? " (ausserhalb des Charts)" : ""}</span>` : "")
+      + (buys.length ? `<span><i class="l2"></i>Deine Käufe (${buys.length})</span>` : "")
+      + (ccy !== p.currency ? `<span>Kurs in ${esc(ccy)}, deine Käufe umgerechnet</span>` : "");
+    const cur = plot.querySelector(".pc-cur"), tip = plot.querySelector(".pc-tip");
+    const intraday = range === "1d" || range === "5d";
+    const move = e => {
+      const r = plot.getBoundingClientRect(), x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const tt = t0 + x * (t1 - t0); let i = 0; while(i < T.length - 1 && T[i+1] <= tt) i++;
+      if(i < T.length - 1 && tt - T[i] > T[i+1] - tt) i++;
+      const px_ = X(T[i]) / W * 100; cur.hidden = false; cur.style.left = px_ + "%"; cur.querySelector("i").style.top = (Y(C[i]) / H * 100) + "%";
+      const dt = new Date(T[i]);
+      tip.hidden = false; tip.textContent = (intraday ? dt.toLocaleString("de-CH",{weekday:"short",hour:"2-digit",minute:"2-digit"}) : dt.toLocaleDateString("de-CH",{day:"numeric",month:"short",year:"numeric"})) + " · " + f2.format(C[i]) + " " + ccy;
+      if(px_ > 55){ tip.style.left = "auto"; tip.style.right = (100 - px_) + "%"; tip.style.marginRight = "8px"; } else { tip.style.right = "auto"; tip.style.left = px_ + "%"; tip.style.marginLeft = "8px"; }
+    };
+    plot.onpointermove = move; plot.onpointerdown = move;
+    plot.onpointerleave = () => { cur.hidden = true; tip.hidden = true; };
+  }
+  load();
+}
+
+function posSheet(id, focus){
+  const c = calc(); const r = c.rows.find(x => x.p.id === id); if(!r) return;
+  const p = r.p; const pos = {[p.id]:p};
+  const buys = S.tx.filter(t => t.positionId === id).sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  const live = isLive(p);
+  openSheet(`<h3>${esc(p.name)}</h3>
+    ${p.symbol && !S.demo ? chartShell(p) : ""}
+    <div class="kv">
+      <div>Wert<b>CHF ${esc(f2.format(r.value))}</b></div>
+      <div>Rendite<b class="${cls(r.pl)}">${r.priced ? esc(money(r.pl)) + " (" + sign(r.plPct) + f1.format(Math.abs(r.plPct)) + " %)" : "–"}</b></div>
+      <div>Anzahl Aktien<b>${esc(f4.format(r.shares))}</b></div>
+      <div>Ø Kaufpreis<b>${r.avg !== null ? esc(f2.format(r.avg) + " " + p.currency) : "–"}</b></div>
+      <div>Einbezahlt<b>CHF ${esc(f2.format(r.net))}</b></div>
+      <div>Anteil am Portfolio<b>${f1.format(r.weight)} %</b></div>
+      ${r.day !== null ? `<div>Heute<b class="${cls(r.day)}">${esc(money(r.day))} CHF (${sign(r.dayPct)}${f1.format(Math.abs(r.dayPct))} %)</b></div>` : ""}
+      ${live ? `<div>Live-Kurs<b><span class="lv"></span>${esc(f2.format(px(p)))} ${esc(p.currency)}</b></div>` : ""}
+    </div>
+    <form id="pf" novalidate>
+      <div class="tkr">
+        <div class="field"><label for="pt">Ticker für Live-Kurs</label><input class="inp" id="pt" value="${esc(p.symbol||"")}" placeholder="z. B. AAPL" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+        <button class="btn" type="button" id="pts" style="height:46px">Suchen</button>
+      </div>
+      <p class="hint" id="pth" style="margin:6px 0 4px">${p.symbol ? (p.symbolName ? esc(p.symbolName) + (p.exch ? " · " + esc(p.exch) : "") : "") + (p.symbol && Live.failed(p.symbol) ? ' <span style="color:var(--down)">· kein Kurs gefunden, Ticker prüfen</span>' : "") : "Tipp auf <b>Suchen</b> und wähl die Börse, an der du bei Yuh gekauft hast (z. B. SIX für CHF, NASDAQ für USD)."}</p>
+      <div id="psr" class="sres"></div>
+      <div class="pair" style="margin-top:10px">
+        <div class="field"><label for="pn">Name</label><input class="inp" id="pn" value="${esc(p.name)}"></div>
+        <div class="field"><label for="ps">Kürzel</label><input class="inp" id="ps" value="${esc(p.short||"")}" placeholder="z. B. AAPL" autocapitalize="characters"></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="pk">Kurs manuell (${esc(p.currency)})</label><input class="inp" id="pk" inputmode="decimal" value="${esc(has(p.price)?p.price:"")}" placeholder="falls kein Live-Kurs"></div>
+        <div class="field"><label for="pcur">Währung deiner Käufe</label><select class="inp" id="pcur">${["CHF","USD","EUR","GBP"].map(x => `<option ${x===p.currency?"selected":""}>${x}</option>`).join("")}</select></div>
+      </div>
+      <div class="actions"><button class="btn danger" type="button" id="pd">Löschen</button><button class="btn primary" type="submit">Speichern</button></div>
+    </form>
+    <div class="card-head" style="margin:22px 0 4px"><h2 style="font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">${buys.length} Käufe</h2></div>
+    ${buys.map(t => buyRow(t,pos)).join("") || '<p class="empty">Keine Käufe.</p>'}`, sh => {
+    if(p.symbol && !S.demo) mountChart(sh, p, r);
+    let meta = {symbolName:p.symbolName, exch:p.exch, exchCode:p.exchCode};
+    const tin = sh.querySelector("#pt"), hint = sh.querySelector("#pth"), res = sh.querySelector("#psr");
+    tin.addEventListener("input", () => { meta = {}; });
+    const doSearch = async () => {
+      if(demoGuard()) return;
+      const text = tin.value.trim() || sh.querySelector("#pn").value.trim() || p.name;
+      res.innerHTML = `<p class="note" style="margin:0">Suche „${esc(text)}“…</p>`;
+      try{
+        const list = await Live.search(text);
+        res.innerHTML = list.length ? list.map((x,i) => `<button type="button" data-i="${i}"><b>${esc(x.name)}</b><span class="sy">${esc(x.symbol)}</span><small>${esc(x.exchange)}${x.type ? " · " + esc(x.type) : ""}</small></button>`).join("")
+          : `<p class="note" style="margin:0">Nichts gefunden. Versuch den Namen (z. B. „Apple“) oder den Ticker.</p>`;
+        res.querySelectorAll("button[data-i]").forEach(b => b.onclick = async () => {
+          const x = list[+b.dataset.i]; tin.value = x.symbol; meta = {symbolName:x.name, exch:x.exchange, exchCode:x.exchangeCode}; res.innerHTML = "";
+          hint.innerHTML = `${esc(x.name)} · ${esc(x.exchange)} · Kurs wird geprüft…`;
+          try{ const q = await Live.quoteOf(x.symbol);
+            if(q){ const [cc, v] = Live.norm(q.currency || "", q.price); const pc = sh.querySelector("#pcur").value;
+              hint.innerHTML = `${esc(x.name)} · ${esc(x.exchange)} · <b>${esc(f2.format(v))} ${esc(cc)}</b>${cc && cc !== pc ? ` <span style="color:var(--muted)">(wird in ${esc(pc)} umgerechnet)</span>` : ""}`; }
+            else hint.innerHTML = `${esc(x.name)} · ${esc(x.exchange)} · <span style="color:var(--down)">kein aktueller Kurs gefunden</span>`;
+          }catch(e){ hint.innerHTML = `${esc(x.name)} · ${esc(x.exchange)}`; }
+        });
+      }catch(e){ res.innerHTML = `<p class="note" style="margin:0;color:var(--down)">${e.code === "missing" ? "Die Kurs-Funktion in Supabase fehlt noch." : e.code === "signedout" ? "Melde dich zuerst an." : "Suche gerade nicht möglich. Versuch es später nochmals."}</p>`; }
+    };
+    sh.querySelector("#pts").onclick = doSearch;
+    tin.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); doSearch(); } });
+    if(focus === "ticker") setTimeout(() => { tin.focus(); if(!tin.value) doSearch(); }, 250);
+    sh.querySelector("#pf").addEventListener("submit", async e => {
+      e.preventDefault(); if(demoGuard()) return;
+      const name = sh.querySelector("#pn").value.trim(); if(!name){ toast("Name fehlt."); return; }
+      const pr = parseNum(sh.querySelector("#pk").value);
+      const symbol = tin.value.trim().toUpperCase();
+      const np = {...p, name, short:sh.querySelector("#ps").value.trim().toUpperCase(), price: isNaN(pr) ? null : pr, currency:sh.querySelector("#pcur").value, symbol: symbol || undefined,
+        symbolName: symbol ? (meta.symbolName || (symbol === p.symbol ? p.symbolName : undefined)) : undefined, exch: symbol ? (meta.exch || (symbol === p.symbol ? p.exch : undefined)) : undefined, exchCode: symbol ? (meta.exchCode || (symbol === p.symbol ? p.exchCode : undefined)) : undefined};
+      Object.keys(np).forEach(k => np[k] === undefined && delete np[k]);
+      if(!np.short && symbol) np.short = symbol.split(".")[0].slice(0,5);
+      try{
+        await put("positions", np); closeSheet(); toast("Gespeichert");
+        if(symbol !== (p.symbol || "")) Live.refresh(true);
+        const next = calc().rows.find(x => x.shares > 0 && !x.p.symbol && x.p.id !== np.id);
+        if(symbol && !p.symbol && next) setTimeout(() => toast(`Nächste: ${next.p.name}. Tipp oben auf „Ticker setzen“.`), 2700);
+      }catch(err){}
+    });
+    sh.querySelector("#pd").onclick = () => { if(demoGuard()) return; confirmSheet(`${esc(p.name)} löschen?`, buys.length ? `Die Position und ihre ${buys.length} Käufe werden endgültig gelöscht.` : "Die Position wird gelöscht.", async () => {
+      await inBatches(buys.map(b => b.id), x => del("transactions", x), 8); await del("positions", p.id); toast("Gelöscht"); }); };
+  });
+}
+
+/* ---------- account (login for sync and live prices) ---------- */
+function accountSheet(){
+  if(!Cloud.ready){ toast("Sync ist nicht eingerichtet (config.js)."); return; }
+  const u = Cloud.user();
+  if(u){
+    openSheet(`<h3>Konto & Sync</h3>
+      <p style="margin:0 0 6px;color:var(--muted)">Angemeldet als <b style="color:var(--ink)">${esc(u.email || "")}</b>. Dein Portfolio ist auf Handy und Computer gleich, die Kurse kommen live.</p>
+      <p class="note" style="margin:0 0 16px">Derselbe Login wie beim Trade Journal.</p>
+      <div class="actions"><button class="btn" type="button" id="so">Abmelden</button><button class="btn primary" type="button" id="sn">Jetzt synchronisieren</button></div>`, sh => {
+      sh.querySelector("#sn").onclick = async () => { closeSheet(); if(Cloud.dirty()) await Cloud.push(); else await Cloud.check(true); await Live.refresh(true); toast("Aktuell"); };
+      sh.querySelector("#so").onclick = async () => { await Cloud.signOut(); closeSheet(); toast("Abgemeldet. Die Daten bleiben auf diesem Gerät."); };
+    });
+    return;
+  }
+  openSheet(`<h3>Anmelden</h3>
+    <p class="hint" style="margin:-6px 0 16px">Mit demselben Konto wie beim Trade Journal. Danach ist dein Portfolio auf allen Geräten gleich, und die Kurse kommen live.</p>
+    <form id="lf" novalidate>
+      <div class="field"><label for="le">E-Mail</label><input class="inp" id="le" type="email" autocomplete="email" autocapitalize="off" inputmode="email"></div>
+      <div class="field"><label for="lp">Passwort</label><input class="inp" id="lp" type="password" autocomplete="current-password"></div>
+      <p class="hint" id="lm" aria-live="polite"></p>
+      <div class="actions"><button class="btn" type="button" data-act="close">Später</button><button class="btn primary" type="submit" id="lg">Anmelden</button></div>
+    </form>`, sh => {
+    sh.querySelector("#lf").addEventListener("submit", async e => {
+      e.preventDefault();
+      const em = sh.querySelector("#le").value.trim(), pw = sh.querySelector("#lp").value, m = sh.querySelector("#lm"), b = sh.querySelector("#lg");
+      if(!em || !pw){ m.style.color = "var(--down)"; m.textContent = "E-Mail und Passwort eingeben."; return; }
+      b.disabled = true; m.style.color = ""; m.textContent = "Anmelden…";
+      try{ const r = await Cloud.signIn(em, pw); closeSheet(); toast(r === "ok" ? "Angemeldet · synchronisiert" : "Angemeldet, Cloud gerade nicht erreichbar"); }
+      catch(err){ b.disabled = false; m.style.color = "var(--down)"; m.textContent = /invalid login/i.test(String(err && err.message)) ? "E-Mail oder Passwort falsch." : String(err && err.message || err); }
+    });
+    setTimeout(() => sh.querySelector("#le").focus(), 250);
+  });
+}
+
+function newPosSheet(){
+  if(demoGuard()) return;
+  openSheet(`<h3>Neue Position</h3><form id="nf" novalidate>
+    <div class="pair"><div class="field"><label for="nn">Name</label><input class="inp" id="nn" placeholder="z. B. Microsoft"></div>
+    <div class="field"><label for="nc">Währung</label><select class="inp" id="nc"><option>CHF</option><option selected>USD</option><option>EUR</option></select></div></div>
+    <div class="actions"><button class="btn primary" type="submit">Anlegen</button></div></form>`, sh => {
+    sh.querySelector("#nf").addEventListener("submit", async e => {
+      e.preventDefault(); const name = sh.querySelector("#nn").value.trim(); if(!name){ toast("Name fehlt."); return; }
+      const used = new Set(S.positions.map(p => +p.color)); let col = 0; while(used.has(col) && col < 7) col++;
+      try{ await put("positions", {id:uid(), name, short:"", currency:sh.querySelector("#nc").value, price:null, color:col}); closeSheet(); toast("Position angelegt"); }catch(err){}
+    });
+  });
+}
+
+function pricesSheet(){
+  if(!S.positions.length){ toast("Trag zuerst einen Kauf ein."); return; }
+  const ps = calc().rows.map(r => r.p);
+  const curs = [...new Set(ps.map(p => p.currency).filter(c => c !== "CHF"))];
+  const cur = monthKey(), prev = prevMonth(cur);
+  const def = cur;
+  const done = new Set((S.settings.snapshots||[]).map(s => s.month));
+  openSheet(`<h3>Monats-Update</h3>
+    <p class="hint" style="margin:-6px 0 16px">${ps.some(isLive) ? `Kurse und Wechselkurse sind <b>live vorausgefüllt</b> (Stand ${esc(hhmm(Live.at()))}). Prüf sie kurz und speichere.` : "Trag nach deiner Investition die aktuellen Kurse aus Yuh ein."} Die App rechnet dann aus, ob du diesen Monat im Plus oder Minus bist.</p>
+    <form id="kf" novalidate>
+      ${ps.map(p => `<div class="field"><label for="k-${esc(p.id)}">${esc(p.name)} (${esc(p.currency)})</label><input class="inp" id="k-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="decimal" value="${esc(isLive(p) ? +Live.price(p).toFixed(4) : has(p.price) ? p.price : "")}" placeholder="Kurs pro Aktie"></div>`).join("")}
+      ${curs.length ? `<div class="pair">${curs.map(c => `<div class="field"><label for="fx-${c}">1 ${c} in CHF</label><input class="inp" id="fx-${c}" data-fx="${c}" inputmode="decimal" value="${esc(Live.fxRate(c) ? +Live.fxRate(c).toFixed(4) : (S.settings.fx||{})[c] ?? "")}" placeholder="z. B. 0.80"></div>`).join("")}</div>` : ""}
+      <label class="check"><input type="checkbox" id="snap" checked> Monat abschliessen:
+        <select class="inp" id="snapm" style="height:36px;width:auto;padding:0 8px;font-size:14px"><option value="${cur}" ${def===cur?"selected":""}>${esc(monthLong(cur))}${done.has(cur)?" (überschreiben)":""}</option><option value="${prev}" ${def===prev?"selected":""}>${esc(monthLong(prev))}${done.has(prev)?" (überschreiben)":""}</option></select></label>
+      <div class="field"><label for="kn">Notiz zum Monat (optional)</label><input class="inp" id="kn" maxlength="500" value="${esc(noteOf(def))}" placeholder="z. B. Nvidia neu gekauft, Markt nervös"></div>
+      <p class="hint" id="snaph" ${def===cur?"hidden":""}>Für einen vergangenen Monat: Trag oben die Kurse vom Monatsende ein. Käufe nach dem Monatsende zählen nicht mit.</p>
+      <div class="actions"><button class="btn primary" type="submit">Speichern</button></div>
+    </form>`, sh => {
+    sh.querySelector("#snapm").addEventListener("change", ev => { sh.querySelector("#snaph").hidden = ev.target.value === cur; sh.querySelector("#kn").value = noteOf(ev.target.value); });
+    sh.querySelector("#kf").addEventListener("submit", async e => {
+      e.preventDefault(); if(demoGuard()) return;
+      try{
+        const fxNew = {...(S.settings.fx||{})};
+        sh.querySelectorAll("[data-fx]").forEach(i => { const v = parseNum(i.value); if(v > 0) fxNew[i.dataset.fx] = v; });
+        S.settings.fx = fxNew;
+        const changed = [];
+        sh.querySelectorAll("[data-id]").forEach(i => { const p = S.positions.find(x => x.id === i.dataset.id); const v = parseNum(i.value); const nv = isNaN(v) ? null : v; if(p && nv !== (has(p.price) ? +p.price : null)) changed.push({...p, price:nv}); });
+        for(const p of changed){ await put("positions", p); const i = S.positions.findIndex(x => x.id === p.id); if(i >= 0) S.positions[i] = p; }
+        let snaps = [...(S.settings.snapshots||[])]; let saved = null;
+        if(sh.querySelector("#snap").checked){
+          const m = sh.querySelector("#snapm").value; const isCur = m === monthKey(); const [yy,mm] = m.split("-").map(Number); const endDay = yy + "-" + pad(mm) + "-" + pad(new Date(yy, mm, 0).getDate()); const c = calc(isCur ? null : endDay, true);
+          snaps = snaps.filter(s => s.month !== m); snaps.push({month:m, value:+c.value.toFixed(2), invested:+c.invested.toFixed(2), date: isCur ? todayISO() : endDay, prices:Object.fromEntries(S.positions.map(p => [p.id, has(p.price) ? +p.price : null])), fx:{...fxNew}}); saved = m;
+        }
+        const notes = {...(S.settings.notes||{})}; const nv = sh.querySelector("#kn").value.trim(); const nm = sh.querySelector("#snapm").value;
+        if(nv) notes[nm] = nv; else delete notes[nm];
+        await saveSettings({fx:fxNew, snapshots:snaps, notes});
+        closeSheet(); if(saved) resultSheet(saved); else toast("Kurse gespeichert");
+      }catch(err){}
+    });
+  });
+}
+
+function returnSheet(){
+  const c = calc(); const rows = [...c.rows].sort((a,b) => b.pl - a.pl);
+  const max = Math.max(1, ...rows.map(r => Math.abs(r.pl)));
+  openSheet(`<h3>Rendite</h3>
+    <div class="res ${cls(c.pl)}" style="font-size:60px">${esc(money(c.pl))} <small>CHF</small></div>
+    <p style="margin:0 0 16px;font-weight:600" class="${cls(c.pl)}">${sign(c.plPct)}${f1.format(Math.abs(c.plPct))} % auf CHF ${esc(f2.format(c.invested))} einbezahlt</p>
+    ${rows.map(r => `<button class="buy" type="button" data-act="pos" data-id="${esc(r.p.id)}" style="grid-template-columns:auto 1fr auto">
+      <span class="dot" style="background:${pc(r.p.color)}"></span>
+      <span class="t">${esc(r.p.name)}<small>Wert ${esc(f2.format(r.value))} · einbezahlt ${esc(f2.format(r.net))}</small><span class="bar2"><i style="width:${Math.abs(r.pl)/max*100}%;background:${r.pl >= 0 ? "var(--up)" : "var(--down)"}"></i></span></span>
+      <span class="a ${cls(r.pl)}">${r.priced ? esc(money(r.pl)) : "–"}<small class="${cls(r.pl)}">${r.priced ? sign(r.plPct) + f1.format(Math.abs(r.plPct)) + " %" : "Kurs fehlt"}</small></span></button>`).join("")}`);
+}
+function monthSheet(m){
+  const c = calc(); const r = c.months.find(x => x.month === m);
+  if(!r){ pricesSheet(); return; }
+  openSheet(`<p class="lbl" style="margin:0 0 2px">${esc(monthLong(m))}</p>
+    <div class="res ${cls(r.gain)}" style="font-size:60px">${esc(money(r.gain))} <small>CHF</small></div>
+    <p style="margin:0 0 4px;font-weight:600" class="${cls(r.gain)}">${r.gain >= 0 ? "Gewinn" : "Verlust"} · ${sign(r.pct)}${f1.format(Math.abs(r.pct))} %</p>
+    <p class="period">Zeitraum ${esc(periodText(r))}: so viel hat sich dein Geld in dieser Zeit verändert, ohne deine Einzahlungen.</p>
+    <div class="notebox"><label class="lbl" for="mn">Notiz zu ${esc(monthLong(m).split(" ")[0])}</label><textarea class="inp" id="mn" maxlength="500" placeholder="z. B. Tesla nach den Quartalszahlen eingebrochen">${esc(noteOf(m))}</textarea>
+      <div class="row"><span id="mns">Was ist in diesem Monat passiert?</span><button class="btn primary" type="button" id="mnb" style="height:36px">Notiz speichern</button></div></div>
+    ${monthDetail(m, c).replace(/<p style="margin:4px 0 10px;font-style:italic[^]*?<\/p>/, "")}
+    <div class="actions" style="margin-top:14px"><button class="btn danger" type="button" id="ds">Abschluss löschen</button></div>`, sh => {
+    sh.querySelector("#mnb").onclick = async () => { if(demoGuard()) return; await saveNote(m, sh.querySelector("#mn").value); sh.querySelector("#mns").textContent = "Gespeichert"; toast("Notiz gespeichert"); };
+    sh.querySelector("#ds").onclick = () => { if(demoGuard()) return; confirmSheet(`Abschluss ${esc(monthLong(m))} löschen?`, "Nur der Monatsabschluss wird gelöscht, deine Käufe bleiben. Du kannst den Monat danach neu abschliessen.", async () => {
+      await saveSettings({snapshots:(S.settings.snapshots||[]).filter(x => x.month !== m)}); toast("Abschluss gelöscht"); }); };
+  });
+}
+
+async function saveNote(m, text){
+  const notes = {...(S.settings.notes||{})}; const t = String(text||"").trim();
+  if(t) notes[m] = t; else delete notes[m];
+  await saveSettings({notes});
+}
+
+function yearPos(y){
+  const acc = {};
+  calc().months.filter(m => m.month.startsWith(y + "-")).forEach(mm => posPerf(mm.month).forEach(x => {
+    if(x.gain === null) return; const a = acc[x.p.id] ||= {p:x.p, gain:0, vE:null}; a.gain += x.gain; a.vE = x.vE; }));
+  return Object.values(acc).map(a => { const base = a.vE !== null ? a.vE - a.gain : 0; return {...a, pct: base > 0 ? a.gain / base * 100 : 0}; }).sort((a,b) => b.gain - a.gain);
+}
+function reviewSheet(y){
+  const c = calc();
+  const ms = c.months.filter(m => m.month.startsWith(y + "-"));
+  if(!ms.length){ toast("Für " + y + " gibt es noch keinen Monatsabschluss."); return; }
+  const before = c.months.filter(m => m.month < y + "-01").slice(-1)[0];
+  const startV = before ? before.value : 0, endV = ms[ms.length-1].value;
+  const gain = ms.reduce((a,m) => a + m.gain, 0), dep = ms.reduce((a,m) => a + m.dep, 0);
+  const pct = (startV + dep) > 0 ? gain / (startV + dep) * 100 : 0;
+  const best = ms.reduce((a,b) => b.gain > a.gain ? b : a), worst = ms.reduce((a,b) => b.gain < a.gain ? b : a);
+  const plus = ms.filter(m => m.gain > 0.04).length;
+  const posL = yearPos(y), top = posL[0], flop = posL.length > 1 ? posL[posL.length-1] : null;
+  const pos = Object.fromEntries(S.positions.map(p => [p.id, p]));
+  const txY = S.tx.filter(t => String(t.date).startsWith(y + "-") && t.side !== "sell");
+  const bb = txY.map(t => ({t, r: buyPL(t, pos[t.positionId])})).filter(x => x.r).sort((a,b) => b.r.pct - a.r.pct)[0];
+  const peak = ms.reduce((a,b) => b.value > a.value ? b : a);
+  const invMonths = new Set(txY.map(t => String(t.date).slice(0,7))).size;
+  const notes = ms.filter(m => noteOf(m.month)).length;
+  let run = 0, longest = 0; ms.forEach(m => { run = m.gain > 0.04 ? run + 1 : 0; longest = Math.max(longest, run); });
+  const done = !(+y === new Date().getFullYear() && new Date().getMonth() < 11);
+  openSheet(`<div class="rv-hero"><div class="k">Jahresrückblick${done ? "" : " · bis jetzt"}</div><h3>Dein ${esc(y)}</h3>
+      <div class="big">${esc(money(gain))} <small>CHF</small></div>
+      <p>${gain >= 0 ? "Gewinn" : "Verlust"} im Jahr · ${sign(pct)}${f1.format(Math.abs(pct))} % · ohne deine Einzahlungen</p></div>
+    <div class="rv-grid">
+      <div class="rv-t wide"><span>Portfolio</span><b>CHF ${esc(f0.format(startV))} → ${esc(f0.format(endV))}</b><small>davon CHF ${esc(f0.format(dep))} selbst einbezahlt in ${invMonths} ${invMonths === 1 ? "Monat" : "Monaten"}</small></div>
+      ${top ? `<div class="rv-t ${top.gain >= 0 ? "g" : "r"}"><span>Top-Performer</span><b>${esc(top.p.name)}</b><small class="${cls(top.gain)}">${esc(money(top.gain))} · ${sign(top.pct)}${f1.format(Math.abs(top.pct))} %</small></div>` : ""}
+      ${flop ? `<div class="rv-t ${flop.gain >= 0 ? "g" : "r"}"><span>Schwächste Position</span><b>${esc(flop.p.name)}</b><small class="${cls(flop.gain)}">${esc(money(flop.gain))} · ${sign(flop.pct)}${f1.format(Math.abs(flop.pct))} %</small></div>` : ""}
+      <div class="rv-t g"><span>Bester Monat</span><b>${esc(monthLong(best.month).split(" ")[0])}</b><small class="${cls(best.gain)}">${esc(money(best.gain))} · ${sign(best.pct)}${f1.format(Math.abs(best.pct))} %</small></div>
+      <div class="rv-t ${worst.gain < 0 ? "r" : "g"}"><span>Schwächster Monat</span><b>${esc(monthLong(worst.month).split(" ")[0])}</b><small class="${cls(worst.gain)}">${esc(money(worst.gain))} · ${sign(worst.pct)}${f1.format(Math.abs(worst.pct))} %</small></div>
+      <div class="rv-t"><span>Monate im Plus</span><b>${plus} von ${ms.length}</b><small>längste Serie: ${longest} ${longest === 1 ? "Monat" : "Monate"}</small></div>
+      <div class="rv-t"><span>Höchster Stand</span><b>CHF ${esc(f0.format(peak.value))}</b><small>${esc(monthLong(peak.month).split(" ")[0])}</small></div>
+      ${bb ? `<div class="rv-t ${bb.r.pl >= 0 ? "g" : "r"}"><span>Bester Kauf</span><b>${esc(pos[bb.t.positionId].name)}</b><small>${esc(fmtDate(bb.t.date))} · <span class="${cls(bb.r.pct)}">${sign(bb.r.pct)}${f1.format(Math.abs(bb.r.pct))} %</span></small></div>` : ""}
+      <div class="rv-t"><span>Käufe</span><b>${txY.length}</b><small>${notes ? notes + " Monats-" + (notes === 1 ? "Notiz" : "Notizen") : "keine Notizen"}</small></div>
+    </div>
+    ${posL.length ? perfList(posL, "Alle Positionen " + esc(y)).replace("<h4>", '<h4 style="margin:4px 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">') : ""}
+    <p class="note">Gewinn = was dein Geld im Jahr gemacht hat, ohne das, was du selbst einbezahlt hast.</p>`);
+}
+
+function helpSheet(){
+  openSheet(`<h3>Anleitung</h3><div class="help">
+    <details open><summary>Jeden Monat, 2 Schritte</summary><ol>
+      <li><b>Kauf eintragen</b> (blauer Knopf unten): Position, Anzahl Aktien, Preis pro Aktie und was Yuh in CHF abgebucht hat.</li>
+      <li><b>Monats-Update</b> (oben): Kurse und Dollarkurs sind mit Live-Ticker schon ausgefüllt. «Monat abschliessen» angehakt lassen, speichern. Die App zeigt dir sofort Plus oder Minus des Monats.</li></ol>
+      <p>Optional beim Update: eine Notiz, was im Monat passiert ist.</p></details>
+    <details><summary>Oben: deine Zahlen</summary><ul>
+      <li><b>Portfoliowert:</b> Anzahl Aktien × aktueller Kurs, in CHF.</li>
+      <li><b>Rendite total:</b> Wert minus alles Einbezahlte. Antippen = Rendite pro Position.</li>
+      <li><b>Letzter Monat:</b> Ergebnis des letzten Abschlusses. Antippen = Details.</li>
+      <li><b>Einbezahlt:</b> Summe aller Käufe. Antippen = zu den Käufen.</li>
+      <li><b>Nächstes Ziel</b> und <b>Abzeichen</b> (Serien, Rekordwert) aktualisieren sich von selbst.</li></ul></details>
+    <details><summary>Wertentwicklung (Linie)</summary><ul>
+      <li><b>Wert:</b> blaue Linie = dein Geld, grau gestrichelt = einbezahlt. Blau über Grau heisst Plus.</li>
+      <li><b>Gewinn:</b> nur dein Plus/Minus. Grün über der Nulllinie, rot darunter.</li>
+      <li><b>1 Jahr / Alles</b> wählt den Zeitraum. Linie antippen zeigt den Monat.</li>
+      <li>Jeder Punkt ist ein Monatsabschluss. «Jetzt» ist der Stand seit dem letzten Abschluss.</li></ul></details>
+    <details><summary>Jahr und Jahresrückblick</summary><ul>
+      <li>Balken und Kacheln: grün = Gewinn, rot = Verlust, kräftiger = mehr. Antippen = Monatsdetails.</li>
+      <li><b>Positionen im Jahr:</b> wer im Jahr am meisten gebracht hat (TOP) und wer am wenigsten (FLOP).</li>
+      <li><b>Jahresrückblick:</b> alles Wichtige des Jahres auf einer Seite. Im Dezember und Januar erscheint oben ein Hinweis.</li></ul></details>
+    <details><summary>Wie ein Monat gerechnet wird</summary>
+      <p>Ein Monat misst die Zeit von deinem letzten Update bis zu diesem. Investierst du am 26. August und machst das nächste Update am 25. September, zählt die Zeit dazwischen zum September. Deine Einzahlungen werden herausgerechnet, du siehst nur, was der Markt gemacht hat. Der genaue Zeitraum steht bei jedem Monat.</p></details>
+    <details><summary>Aufteilung und Ø-Kaufpreis</summary><ul>
+      <li>Kreis oder Namen antippen: Wert, Rendite, Stück, Ø-Kaufpreis und Kurs dieser Position.</li>
+      <li><b>Kurs vs. Ø-Kaufpreis:</b> Strich = dein Ø, Punkt = Kurs heute, Fläche = Spanne deiner Käufe. Grün = über Ø (im Plus), rot = unter Ø (ein Nachkauf senkt deinen Ø).</li></ul></details>
+    <details><summary>Monate, Notizen, Fehler korrigieren</summary><ul>
+      <li>Monat antippen: wer performt hat (TOP/FLOP), Käufe im Monat, Notiz schreiben.</li>
+      <li>Falsch abgeschlossen? Monat öffnen → «Abschluss löschen» → neu abschliessen. Käufe bleiben.</li>
+      <li>Falscher Kauf? In der Liste antippen → ändern oder löschen.</li></ul></details>
+    <details><summary>Käufe und der Yuh-Betrag</summary><ul>
+      <li>Jeder Kauf zeigt in Grün/Rot, wie er heute dasteht. Oben: bester und schlechtester Kauf.</li>
+      <li>Trag bei Aktien in USD immer den <b>CHF-Betrag aus Yuh</b> ein. Dann stimmt die Rendite inklusive Wechselkurs und Gebühren.</li>
+      <li><span class="est">≈</span> heisst: Betrag geschätzt. Antippen und Yuh-Betrag nachtragen.</li>
+      <li><b>Aus Excel einfügen</b> / <b>Für Excel kopieren</b> für deine Tabellen.</li></ul></details>
+    <details><summary>Vergangenen Monat nachtragen</summary><ol>
+      <li>Die Käufe mit dem richtigen Datum eintragen.</li>
+      <li>Monats-Update → beim Abschluss den Vormonat wählen → die Kurse vom Monatsende eintragen.</li></ol>
+      <p>Spätere Käufe zählen dabei nicht mit.</p></details>
+    <details><summary>Live-Kurse und Charts</summary><ul>
+      <li>Pro Position einmal den <b>Ticker</b> setzen: Position antippen → <b>Suchen</b> → die Börse wählen, an der du gekauft hast.</li>
+      <li>Danach rechnen Wert, Rendite und «Heute» mit dem aktuellen Kurs und dem aktuellen Wechselkurs. Grüner Punkt = Live-Kurs.</li>
+      <li>An manchen Börsen sind die Kurse etwa 15 Minuten verzögert.</li>
+      <li>Position antippen zeigt den <b>Chart</b> mit deinen Käufen (Punkte) und deinem Ø-Kaufpreis (gestrichelt).</li>
+      <li>Ohne Ticker oder ohne Internet zählt der zuletzt eingetragene Kurs.</li></ul></details>
+    <details><summary>Deine Daten, Sync und Backup</summary><ul>
+      <li>Angemeldet ist dein Portfolio auf Handy und Computer gleich. Oben siehst du, ob alles synchronisiert ist.</li>
+      <li>Ab und zu: <b>Backup → Als Datei speichern</b> oder <b>Backup kopieren</b>, als eigene Kopie.</li>
+      <li>Backup laden ersetzt die Daten überall durch das Backup.</li></ul></details>
+    <details><summary>Als App öffnen</summary><ul>
+      <li><b>iPhone:</b> Link in Safari öffnen → Teilen → Zum Home-Bildschirm.</li>
+      <li><b>Android:</b> In Chrome öffnen → Menü ⋮ → App installieren.</li>
+      <li><b>Computer:</b> In Chrome oder Edge öffnen → Installieren-Symbol in der Adressleiste.</li></ul></details>
+  </div>`);
+}
+
+function resultSheet(m){
+  const c = calc(); const r = c.months.find(x => x.month === m); if(!r){ toast("Gespeichert"); return; }
+  openSheet(`<p class="lbl" style="margin:0 0 2px">${esc(monthLong(m))} abgeschlossen</p>
+    <div class="res ${cls(r.gain)}">${esc(money(r.gain))} <small>CHF</small></div>
+    <p style="margin:0 0 18px;font-weight:600" class="${cls(r.gain)}">${r.gain >= 0 ? "Gewinn" : "Verlust"} diesen Monat · ${sign(r.pct)}${f1.format(Math.abs(r.pct))} %</p>
+    <div class="kv">
+      <div>Portfoliowert<b>CHF ${esc(f2.format(r.value))}</b></div>
+      <div>Rendite total<b class="${cls(c.pl)}">${esc(money(c.pl))} (${sign(c.plPct)}${f1.format(Math.abs(c.plPct))} %)</b></div>
+      <div>Diesen Monat einbezahlt<b>CHF ${esc(f2.format(r.dep))}</b></div>
+      <div>Total einbezahlt<b>CHF ${esc(f2.format(r.invested))}</b></div>
+    </div>
+    <div class="actions"><button class="btn primary" type="button" id="ok">Fertig</button></div>`, sh => { sh.querySelector("#ok").onclick = closeSheet; });
+}
+
+function confirmSheet(title, text, ok){
+  openSheet(`<h3>${title}</h3><p style="margin:0 0 18px;color:var(--muted)">${esc(text)}</p>
+    <div class="actions"><button class="btn" type="button" id="n">Abbrechen</button><button class="btn primary" type="button" id="y" style="background:var(--down);border-color:var(--down)">Löschen</button></div>`, sh => {
+    sh.querySelector("#n").onclick = closeSheet;
+    sh.querySelector("#y").onclick = async ev => { ev.currentTarget.disabled = true; try{ await ok(); closeSheet(); }catch(e){ ev.currentTarget.disabled = false; } };
+  });
+}
+
+/* ---------- excel ---------- */
+const HEAD = {date:/^(datum|date|tag)/i, pos:/^(position|titel|name|aktie|etf|wertpapier|ticker|symbol)/i, shares:/^(anzahl|anteile|stück|stueck|stk|shares|menge)/i, price:/^(preis|kurs|price|einstand)/i, amount:/^(betrag|total|summe|chf|investiert|amount|bezahlt)/i, side:/^(typ|art|type)/i};
+function parseImport(text){
+  const lines = text.replace(/\r/g,"").split("\n").filter(l => l.trim()); if(!lines.length) return {rows:[], skipped:0, newNames:[]};
+  const d = lines[0].includes("\t") ? "\t" : lines[0].includes(";") ? ";" : ",";
+  const split = l => l.split(d).map(x => x.trim().replace(/^"|"$/g,""));
+  let cols = {date:0,pos:1,shares:2,price:3,amount:4,side:-1}, start = 0;
+  const h = split(lines[0]);
+  if(!parseDate(h[0]) && h.some(x => /[a-zäöü]/i.test(x))){
+    start = 1; const f = {}; h.forEach((n,i) => { for(const k in HEAD) if(f[k] === undefined && HEAD[k].test(n)){ f[k] = i; break; } });
+    if(Object.keys(f).length >= 2) cols = {date:-1,pos:-1,shares:-1,price:-1,amount:-1,side:-1,...f};
+  }
+  const find = n => { const l = n.toLowerCase(); return S.positions.find(p => p.name.toLowerCase() === l || (p.short && p.short.toLowerCase() === l)) || S.positions.find(p => l.includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(l)); };
+  const rows = [], newNames = new Set(); let skipped = 0;
+  for(let i = start; i < lines.length; i++){
+    const c = split(lines[i]); const g = k => cols[k] >= 0 ? (c[cols[k]] ?? "") : "";
+    const name = g("pos"); const sh = parseNum(g("shares")), pr = parseNum(g("price")); let am = parseNum(g("amount"));
+    let side = /verk|sell/i.test(g("side")) ? "sell" : "buy";
+    if(am < 0){ side = "sell"; am = -am; }
+    const p = name ? find(name) : null;
+    if(!(am > 0) && sh > 0 && pr > 0) am = +(Math.abs(sh) * pr * fx(p ? p.currency : "USD")).toFixed(2);
+    if(!name || !(am > 0)){ skipped++; continue; }
+    if(!p) newNames.add(name);
+    rows.push({date:parseDate(g("date")) || todayISO(), name, pid:p ? p.id : null, side, shares:isNaN(sh) ? null : Math.abs(sh), price:isNaN(pr) ? null : pr, amount:am});
+  }
+  return {rows, skipped, newNames:[...newNames]};
+}
+function importSheet(){
+  if(demoGuard()) return;
+  openSheet(`<h3>Aus Excel einfügen</h3>
+    <p class="hint" style="margin:-6px 0 14px">Zeilen in Excel markieren, kopieren, hier einfügen. Am besten mit Kopfzeile: <b>Datum, Position, Anzahl, Preis, Betrag CHF</b>.</p>
+    <div class="field"><label for="it">Zeilen</label><textarea class="inp" id="it" placeholder="Datum&#9;Position&#9;Anzahl&#9;Preis&#9;Betrag&#10;25.12.2025&#9;MSCI World&#9;6.78&#9;118.00&#9;800"></textarea></div>
+    <div id="ip"></div>
+    <div class="actions"><button class="btn" type="button" id="ic">Abbrechen</button><button class="btn primary" type="button" id="ig" disabled>Importieren</button></div>`, sh => {
+    let parsed = null; const ta = sh.querySelector("#it"), ip = sh.querySelector("#ip"), go = sh.querySelector("#ig");
+    ta.addEventListener("input", () => {
+      parsed = parseImport(ta.value); const r = parsed.rows;
+      if(!ta.value.trim()){ ip.innerHTML = ""; go.disabled = true; return; }
+      ip.innerHTML = r.length ? `<div class="preview"><table><thead><tr><th>Datum</th><th>Position</th><th>Anzahl</th><th>Preis</th><th>CHF</th></tr></thead><tbody>${r.slice(0,40).map(x => `<tr><td>${esc(fmtDate(x.date))}</td><td>${esc(x.name)}${x.pid?"":" (neu)"}${x.side==="sell"?" · Verkauf":""}</td><td>${x.shares!==null?esc(f4.format(x.shares)):""}</td><td>${x.price!==null?esc(f2.format(x.price)):""}</td><td>${esc(f2.format(x.amount))}</td></tr>`).join("")}</tbody></table></div>
+        <p class="note" style="margin:-4px 0 12px">${r.length} Zeilen erkannt.${parsed.skipped ? ` ${parsed.skipped} ohne Position oder Betrag übersprungen.` : ""}${parsed.newNames.length ? ` Neu: ${esc(parsed.newNames.join(", "))}.` : ""}</p>` : `<p class="note" style="margin:0 0 12px">Nichts erkannt. Prüf, dass Position und Betrag (oder Anzahl und Preis) drin sind.</p>`;
+      go.disabled = !r.length; go.textContent = r.length ? r.length + " importieren" : "Importieren";
+    });
+    sh.querySelector("#ic").onclick = closeSheet;
+    go.onclick = async () => {
+      go.disabled = true; go.textContent = "Importiere…";
+      try{
+        const made = {}; const used = new Set(S.positions.map(p => +p.color)); let col = 0;
+        for(const n of parsed.newNames){ while(used.has(col) && col < 7) col++; used.add(col); const p = {id:uid(), name:n, short:"", currency:/msci|etf|world|smi/i.test(n) ? "CHF" : "USD", price:null, color:col}; await put("positions", p); made[n] = p.id; }
+        const now = Date.now();
+        await inBatches(parsed.rows.map((x,i) => ({id:uid()+i, positionId:x.pid || made[x.name], side:x.side, date:x.date, shares:x.shares, price:x.price, amount:x.amount, createdAt:now+i})), t => put("transactions", t), 8);
+        closeSheet(); toast(parsed.rows.length + " Käufe importiert");
+      }catch(e){ go.disabled = false; go.textContent = "Nochmals versuchen"; }
+    };
+  });
+}
+async function exportTx(){
+  const pos = Object.fromEntries(S.positions.map(p => [p.id, p])); const v = x => has(x) ? String(x) : "";
+  const lines = [["Datum","Position","Typ","Anzahl","Preis","Währung","Betrag CHF"].join("\t")];
+  [...S.tx].sort((a,b) => String(a.date).localeCompare(String(b.date))).forEach(t => { const p = pos[t.positionId] || {}; const [y,m,d] = (t.date||"").split("-");
+    lines.push([d ? `${d}.${m}.${y}` : "", p.name||"", t.side==="sell"?"Verkauf":"Kauf", v(t.shares), v(t.price), p.currency||"", v(t.amount)].join("\t")); });
+  try{ await navigator.clipboard.writeText(lines.join("\n")); toast("Kopiert. In Excel einfach einfügen."); }
+  catch(e){ openSheet(`<h3>Kopieren</h3><p class="hint" style="margin:-6px 0 12px">Markier den Text und kopier ihn.</p><textarea class="inp" id="et" readonly>${esc(lines.join("\n"))}</textarea>`, sh => { const t = sh.querySelector("#et"); t.focus(); t.select(); }); }
+}
+
+/* ---------- backup (move data between phone and laptop) ---------- */
+function backupSheet(){
+  const framed = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+  const last = (() => { try{ return localStorage.getItem(LS + "-lastbackup"); }catch(e){ return null; } })();
+  const empty = S.demo || (!S.positions.length && !S.tx.length);
+  const json = () => JSON.stringify({app:"marko-portfolio", version:2, saved:new Date().toISOString(), positions:S.positions, tx:S.tx, settings:S.settings});
+  const mark = () => { try{ localStorage.setItem(LS + "-lastbackup", todayISO()); }catch(e){} };
+  openSheet(`<h3>Backup</h3>
+    <p class="hint" style="margin:-6px 0 16px">${Cloud.user() ? "Dein Portfolio wird automatisch zwischen deinen Geräten synchronisiert. Ein Backup ist deine eigene Sicherheitskopie." : "Deine Daten sind gerade nur auf diesem Gerät. Melde dich an (oben), dann synchronisieren sie sich."}${last ? ` Letztes Backup: ${esc(fmtDate(last))}.` : ""}</p>
+    <div class="actions" style="flex-direction:column">
+      <button class="btn primary" type="button" id="bc" ${empty ? "disabled" : ""}>Backup kopieren</button>
+      ${framed ? "" : `<button class="btn" type="button" id="bx" ${empty ? "disabled" : ""}>Als Datei speichern</button>`}
+    </div>
+    <div class="field" style="margin-top:18px"><label for="bt">Backup laden: hier einfügen</label><textarea class="inp" id="bt" placeholder='{"app":"marko-portfolio", …}'></textarea></div>
+    <div class="actions"><label class="btn" for="bf" style="height:48px;flex:1">Datei wählen</label><input type="file" id="bf" accept=".json,.txt,application/json,text/plain" class="sr"><button class="btn primary" type="button" id="bl" disabled>Laden</button></div>
+    <p class="note">Beim Laden werden deine Daten durch das Backup ersetzt${Cloud.user() ? ", auf allen Geräten" : ""}.</p>`, sh => {
+    const load = text => {
+      try{
+        const d = JSON.parse(text);
+        if(d.app !== "marko-portfolio" || !Array.isArray(d.positions) || !Array.isArray(d.tx)) throw new Error("format");
+        S.demo = false; S.positions = d.positions; S.tx = d.tx; S.settings = {fx:{USD:0.80, EUR:0.93}, snapshots:[], ...(d.settings||{})};
+        saveLocal(); closeSheet(); schedule(); Live.refresh(true); toast(d.tx.length + " Käufe geladen");
+      }catch(err){ toast("Das ist kein gültiges Backup aus dieser App."); }
+    };
+    sh.querySelector("#bc").onclick = async () => {
+      try{ await navigator.clipboard.writeText(json()); mark(); closeSheet(); toast("Backup kopiert. Füg es z. B. in eine Notiz ein."); }
+      catch(e){ const t = sh.querySelector("#bt"); t.value = json(); t.focus(); t.select(); mark(); toast("Markiert. Jetzt kopieren und z. B. in eine Notiz einfügen."); }
+    };
+    const bx = sh.querySelector("#bx");
+    if(bx) bx.onclick = () => {
+      const url = URL.createObjectURL(new Blob([json()], {type:"application/json"}));
+      const a = document.createElement("a"); a.href = url; a.download = "portfolio-backup-" + todayISO() + ".json";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      mark(); closeSheet(); toast("Backup gespeichert");
+    };
+    const bt = sh.querySelector("#bt"), bl = sh.querySelector("#bl");
+    bt.addEventListener("input", () => { bl.disabled = !bt.value.trim(); });
+    bl.onclick = () => load(bt.value);
+    sh.querySelector("#bf").onchange = async e => { const f = e.target.files && e.target.files[0]; if(f) load(await f.text()); };
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const a = el.dataset.act;
+  if(a === "bg"){ if(e.target === el) closeSheet(); return; }
+  if(a === "new-buy") buySheet(null);
+  else if(a === "edit-buy"){ const t = S.tx.find(x => x.id === el.dataset.id); if(t) buySheet(t); }
+  else if(a === "pos") posSheet(el.dataset.id, el.dataset.focus);
+  else if(a === "account") accountSheet();
+  else if(a === "new-pos") newPosSheet();
+  else if(a === "prices") pricesSheet();
+  else if(a === "import") importSheet();
+  else if(a === "export") exportTx();
+  else if(a === "toggle-all"){ S.showAll = !S.showAll; render(); }
+  else if(a === "close") closeSheet();
+  else if(a === "lmode"){ S.lineMode = el.dataset.v; S.anim = true; render(); }
+  else if(a === "range"){ S.range = el.dataset.v; S.anim = true; render(); }
+  else if(a === "year"){ S.year = el.dataset.v; render(); }
+  else if(a === "review") reviewSheet(el.dataset.y);
+  else if(a === "help") helpSheet();
+  else if(a === "sel"){ S.selPos = S.selPos === el.dataset.id ? null : el.dataset.id; render(); }
+  else if(a === "month"){ S.openMonth = S.openMonth === el.dataset.m ? null : el.dataset.m; render(); }
+  else if(a === "ret-sheet") returnSheet();
+  else if(a === "month-sheet"){ if(el.dataset.m) monthSheet(el.dataset.m); else pricesSheet(); }
+  else if(a === "go-buys"){ const b = document.getElementById("buys"); if(b) b.scrollIntoView({behavior:"smooth", block:"start"}); }
+  else if(a === "end-demo") endDemoAsk();
+  else if(a === "backup") backupSheet();
+});
+document.addEventListener("pointermove", e => { if(e.target.closest && e.target.closest("#lc")) lineHover(e); });
+document.addEventListener("pointerdown", e => { if(e.target.closest && e.target.closest("#lc")) lineHover(e); });
+document.addEventListener("pointerout", e => { const pl = document.getElementById("lc"); if(pl && !pl.contains(e.relatedTarget)) lineLeave(); });
+let lastW = window.innerWidth;
+window.addEventListener("resize", () => { if(Math.abs(window.innerWidth - lastW) > 40){ lastW = window.innerWidth; schedule(); } });
+let tt = 0;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+
+boot();
+})();
+</script>
+</body>
+</html>
