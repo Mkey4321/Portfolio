@@ -1540,12 +1540,36 @@ function pricesSheet(){
   });
 }
 
+// Where the return comes from: price moves (how Yuh shows it), fees, and the dollar rate.
+// For CHF positions the fees are exact (amount paid − shares × price). For USD positions,
+// fees and the exchange rate at purchase are both inside the CHF amount, so they are shown together.
+function plBreakdown(c){
+  if(S.demo) return "";
+  let price = 0, feesChf = 0, usdRest = 0, hasUsd = false, ok = false;
+  c.rows.forEach(r => {
+    if(!r.priced || r.avg === null || !(r.shares > 0)) return;
+    ok = true;
+    const move = r.shares * (r.price - r.avg) * fx(r.p.currency);
+    price += move;
+    if(r.p.currency === "CHF") feesChf += r.pl - move; else { usdRest += r.pl - move; hasUsd = true; }
+  });
+  if(!ok) return "";
+  const line = (k, v, sub) => `<div>${k}<b class="${cls(v)}">${esc(money(v))} CHF</b>${sub ? `<small style="display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px">${sub}</small>` : ""}</div>`;
+  return `<div class="kv" style="margin:0 0 6px">
+      ${line("Kursentwicklung", price, "so zeigt es Yuh")}
+      ${line("Gebühren", feesChf, "bei deinen CHF-Käufen")}
+      ${hasUsd ? line("Gebühren & Dollarkurs", usdRest, "bei deinen USD-Käufen") : ""}
+      ${line("Deine Rendite", c.pl, "nach allen Kosten, in CHF")}
+    </div>
+    <p class="note" style="margin:0 0 16px">Die Rendite der App ist dein echtes Ergebnis in Franken: Gebühren und Wechselkurs sind schon abgezogen. Darum weicht sie von der Anzeige in Yuh ab.</p>`;
+}
 function returnSheet(){
   const c = calc(); const rows = [...c.rows].sort((a,b) => b.pl - a.pl);
   const max = Math.max(1, ...rows.map(r => Math.abs(r.pl)));
   openSheet(`<h3>Rendite</h3>
     <div class="res ${cls(c.pl)}" style="font-size:60px">${esc(money(c.pl))} <small>CHF</small></div>
     <p style="margin:0 0 16px;font-weight:600" class="${cls(c.pl)}">${sign(c.plPct)}${f1.format(Math.abs(c.plPct))} % auf CHF ${esc(f2.format(c.invested))} einbezahlt</p>
+    ${plBreakdown(c)}
     ${rows.map(r => `<button class="buy" type="button" data-act="pos" data-id="${esc(r.p.id)}" style="grid-template-columns:auto 1fr auto">
       <span class="dot" style="background:${pc(r.p.color)}"></span>
       <span class="t">${esc(r.p.name)}<small>Wert ${esc(f2.format(r.value))} · einbezahlt ${esc(f2.format(r.net))}</small><span class="bar2"><i style="width:${Math.abs(r.pl)/max*100}%;background:${r.pl >= 0 ? "var(--up)" : "var(--down)"}"></i></span></span>
