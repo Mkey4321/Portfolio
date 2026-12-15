@@ -691,7 +691,7 @@ async function boot(){
   schedule();
   Live.start();
   if(st === "signedout") setTimeout(() => accountSheet(), 400);
-  if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => {});
   void had;
 }
 
