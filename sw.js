@@ -1,6 +1,6 @@
 /* Portfolio – offline support. Only this app's own files are cached;
    requests to Supabase (your data) always go to the network. */
-const CACHE = 'portfolio-v2';
+const CACHE = 'portfolio-v4';
 const SHELL = ['./', 'index.html', 'config.js', 'supabase.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
