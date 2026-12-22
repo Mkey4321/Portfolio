@@ -586,7 +586,7 @@ svg line.gl{stroke:rgba(255,255,255,.05);stroke-dasharray:3 5}svg line.gl.zero{s
 
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi{padding:16px 18px}
 .kpi .l{display:block;font-size:11.5px;color:var(--mu)}
 .kpi .v{display:block;font-size:22px;font-weight:650;letter-spacing:-.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -607,7 +607,7 @@ svg line.gl{stroke:rgba(255,255,255,.05);stroke-dasharray:3 5}svg line.gl.zero{s
 .hd .h1 small{font-weight:400;color:var(--mu);font-size:11.5px;margin-left:6px}
 .hd .h2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px;font-size:11px;color:var(--mu)}
 .hd .h2 b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-top:2px;white-space:nowrap}
-.hd p{margin:9px 0 0;font-size:12px;color:#E9DCC0;font-style:italic}
+.hd p{margin:9px 0 0;font-size:12px;color:#E9DCC0;font-style:italic}.hd p.dv{color:var(--mu);font-style:normal}
 /* small fields that show details when tapped */
 [data-info]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s,box-shadow .2s}
 .infoline{min-height:36px;display:flex;align-items:center;font-size:12.5px;color:var(--mu);line-height:1.4;margin:2px 0 12px}.infoline b{color:var(--ink);font-weight:600}
@@ -643,7 +643,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
 .ba{text-align:right}.ba b{font-weight:650;display:block}.ba small{display:block;font-size:11.5px;margin-top:2px}
 .why{margin-top:6px;padding:7px 10px;border-radius:9px;background:rgba(246,194,107,.07);border:1px solid rgba(246,194,107,.2);color:#E9DCC0;font-size:11.5px;font-style:italic;white-space:normal}
 .tg{font-style:normal;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-left:5px;vertical-align:1px;white-space:nowrap}
-.tg.big{background:rgba(124,92,255,.18);color:var(--v3)}.tg.new{background:rgba(246,194,107,.15);color:#F6C26B}.tg.sell{background:rgba(242,104,127,.15);color:#F78DA0}
+.by .tg.big{font-size:10px;letter-spacing:0;line-height:inherit}.tg.big{background:rgba(124,92,255,.18);color:var(--v3)}.tg.new{background:rgba(246,194,107,.15);color:#F6C26B}.tg.dv{background:rgba(52,211,153,.14);color:var(--m2)}.tg.sell{background:rgba(242,104,127,.15);color:#F78DA0}
 .mgrp + .mgrp{margin-top:14px}
 .mgh{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);padding:6px 6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .mgh em{font-style:italic;color:#E9DCC0}.mgh b{color:var(--ink);font-weight:600}
@@ -669,6 +669,12 @@ table.pt{width:100%;border-collapse:collapse;font-size:13px}
 .hh{font-size:11px;color:var(--mu);display:grid;place-items:center;font-weight:600}
 .cc{height:42px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff}
 .cc.hot{box-shadow:0 0 12px rgba(242,104,127,.4)}
+.pv{display:flex;flex-direction:column;gap:8px}
+.pvr{display:grid;grid-template-columns:minmax(0,1fr) 96px 62px;gap:10px;align-items:center;font-size:13.5px}.pvr .n{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvr .n i{width:9px;height:9px;border-radius:3px;flex:none}.pvr .n small{color:var(--mu)}
+.pvr .inp{height:40px;text-align:right;margin:0}.pvr .w{text-align:right;line-height:1.25}.pvr .w b{display:block;font-weight:650}.pvr .w small{color:var(--mu);font-size:11.5px}
+.pvb{margin:16px 0 4px}#pvo{margin-bottom:18px}.pvb small{display:block;color:var(--mu);font-size:11.5px;margin-bottom:5px}.pvb .stack{height:14px}
+.vsr{display:grid;grid-template-columns:96px minmax(0,1fr) 84px;align-items:center;gap:12px;font-size:12.5px;padding:3px 0;border-radius:8px}.vsr > span:first-child{color:#C9C4E6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vsr b{text-align:right;font-weight:600;white-space:nowrap}
+.vsl{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.has-i .vsr[data-info]:not(.sel){opacity:.4}
 .rng{display:flex;flex-direction:column;gap:16px}
 .rt{display:flex;justify-content:space-between;font-size:12.5px;color:#C9C4E6}.rt b{font-weight:600}.rt.s{font-size:10.5px;color:var(--mu2);margin-top:5px}
 .rl{position:relative;height:8px;border-radius:6px;background:linear-gradient(90deg,rgba(242,104,127,.18),rgba(52,211,153,.18));margin-top:7px}
@@ -750,7 +756,7 @@ form.inline{display:flex;gap:8px;margin-top:10px}form.inline .inp{flex:1;min-wid
   .tb{gap:8px}
   .card{padding:16px;border-radius:18px}
   .big{font-size:36px;letter-spacing:-1.2px}.big span{font-size:20px}
-  .kpis,.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpis,.kpis.k3,.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi{padding:13px 14px}.kpi .v{font-size:19px}
   .heat2{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}.heat2 .cell{height:30px;font-size:8.5px;border-radius:6px}
   .cr{grid-template-columns:78px minmax(0,1fr) 58px 32px;gap:8px}
@@ -759,7 +765,7 @@ form.inline{display:flex;gap:8px;margin-top:10px}form.inline .inp{flex:1;min-wid
   .ring-box svg{width:240px;height:240px}.ring-mid{max-width:148px}.ring-mid b{font-size:26px}
   .hd .h2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stack{height:20px}
-  .pt td{padding:10px 5px}.pt th{padding:0 5px 8px}
+  .pt td{padding:10px 5px}.pt th{padding:0 5px 8px}.pt.tax td:last-child,.pt.tax th:last-child{padding-right:0}
   #tour .tc{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 12px)}
 }
 @media (prefers-reduced-motion:reduce){.pulse,.drawin,.rs.sel .ro,.live-pill i,.tk-live i{animation:none!important}.drawin{stroke-dashoffset:0}}
@@ -1055,9 +1061,11 @@ const fx = cur => cur === "CHF" ? 1 : (S.demo ? null : Live.fxRate(cur)) || fxMa
 // current price of a position in its own currency: live if available, otherwise the last one you entered
 const px = p => { const l = S.demo ? null : Live.price(p); return l !== null ? l : (has(p.price) ? +p.price : null); };
 const isLive = p => !S.demo && Live.price(p) !== null;
+// dividends live in the settings (not in the list of buys): {id, positionId, date, amount = CHF credited, gross = CHF before withholding tax, cur, orig, origGross}
+const divs = () => { const ids = new Set(S.positions.map(p => p.id)); return (S.settings.divs || []).filter(d => d && ids.has(d.positionId) && +d.amount > 0); };
 function calc(until, manual){
   const P = manual ? (p => has(p.price) ? +p.price : null) : px, F = manual ? fxManual : fx;
-  const rows = S.positions.map(p => ({p, shares:0, buyShares:0, buyCost:0, bought:0, sold:0, net:0, value:0, priced:false, pl:0, plPct:0, count:0, day:null}));
+  const rows = S.positions.map(p => ({p, shares:0, buyShares:0, buyCost:0, bought:0, sold:0, net:0, div:0, value:0, priced:false, pl:0, plPct:0, count:0, day:null}));
   const by = Object.fromEntries(rows.map(r => [r.p.id, r]));
   let first = null;
   for(const t of S.tx){
@@ -1068,7 +1076,8 @@ function calc(until, manual){
     else { r.shares += sh; r.bought += amt; if(sh > 0 && +t.price > 0){ r.buyShares += sh; r.buyCost += sh * (+t.price); } }
     r.count++; if(t.date && (!first || t.date < first)) first = t.date;
   }
-  let invested = 0, value = 0, unpriced = 0;
+  let invested = 0, value = 0, unpriced = 0, div = 0;
+  if(!manual) for(const d of divs()) if((!until || String(d.date) <= until) && by[d.positionId]){ by[d.positionId].div += +d.amount; div += +d.amount; }
   for(const r of rows){
     r.net = r.bought - r.sold;
     r.avg = r.buyShares > 0 ? r.buyCost / r.buyShares : null;
@@ -1077,13 +1086,13 @@ function calc(until, manual){
     r.value = r.priced ? r.shares * price * F(r.p.currency) : Math.max(0, r.net);
     if(!manual && !until && r.priced && isLive(r.p)){ const pv = Live.prev(r.p); if(pv !== null){ r.day = r.value - r.shares * pv * (Live.fxPrev(r.p.currency) || F(r.p.currency)); r.dayPct = r.value - r.day > 0 ? r.day / (r.value - r.day) * 100 : 0; } }
     if(!r.priced && r.net > 0) unpriced++;
-    r.pl = r.priced ? r.value - r.net : 0;
+    r.pl = r.priced ? r.value - r.net + r.div : 0;
     r.plPct = r.priced && r.net > 0 ? r.pl / r.net * 100 : 0;
     invested += r.net; value += r.value;
   }
   rows.sort((a,b) => b.value - a.value);
   rows.forEach(r => r.weight = value > 0 ? r.value / value * 100 : 0);
-  const pl = value - invested, plPct = invested > 0 ? pl / invested * 100 : 0;
+  const pl = value - invested + div, plPct = invested > 0 ? pl / invested * 100 : 0;
   const dayRows = rows.filter(r => r.day !== null), day = dayRows.length ? dayRows.reduce((a,r) => a + r.day, 0) : null;
   const dayPct = day !== null && value - day > 0 ? day / (value - day) * 100 : 0;
   const liveN = rows.filter(r => r.shares > 0 && isLive(r.p)).length, needTicker = rows.filter(r => r.shares > 0 && !r.p.symbol).length;
@@ -1099,7 +1108,7 @@ function calc(until, manual){
   const pts = months.map(m => ({key:m.month, label:monthShort(m.month), long:monthLong(m.month), value:m.value, invested:m.invested}));
   if(!last || Math.abs(value - last.value) > 0.005 || Math.abs(invested - last.invested) > 0.005)
     pts.push({key:"now", label:"Jetzt", long:"Jetzt (noch nicht abgeschlossen)", value, invested, live:true});
-  return {rows, invested, value, pl, plPct, unpriced, first, months, last, pending, pts, day, dayPct, liveN, needTicker};
+  return {rows, invested, value, div, pl, plPct, unpriced, first, months, last, pending, pts, day, dayPct, liveN, needTicker};
 }
 
 /* ---------- render ---------- */
@@ -1570,7 +1579,7 @@ function buySheet(t){
     <div id="newpos" ${newOnly ? "" : "hidden"}><div class="pair">
       <div class="field"><label for="np-name">Name</label><input class="inp" id="np-name" placeholder="z. B. MSCI World"></div>
       <div class="field"><label for="np-cur">Währung der Aktie</label><select class="inp" id="np-cur"><option>CHF</option><option selected>USD</option><option>EUR</option></select></div></div></div>
-    <div class="field"><span class="lbl">Art</span><div class="pick"><label><input type="radio" name="side" value="buy" ${t.side!=="sell"?"checked":""}>Kauf</label><label><input type="radio" name="side" value="sell" ${t.side==="sell"?"checked":""}>Verkauf</label></div></div>
+    <div class="field"><span class="lbl">Art</span><div class="pick"><label><input type="radio" name="side" value="buy" ${t.side!=="sell"?"checked":""}>Kauf</label><label><input type="radio" name="side" value="sell" ${t.side==="sell"?"checked":""}>Verkauf</label>${isNew && ps.length ? `<label><input type="radio" name="side" value="div">Dividende</label>` : ""}</div>${isNew && ps.length ? `<button type="button" class="lnk" data-act="v-preview" style="padding:8px 0 0">Zuerst Vorschau ansehen →</button>` : ""}</div>
     <div class="pair">
       <div class="field"><label for="sh">Anzahl Aktien</label><input class="inp" id="sh" inputmode="decimal" placeholder="z. B. 0.4213" value="${esc(has(t.shares)?t.shares:"")}"></div>
       <div class="field"><label for="pr">Preis pro Aktie <span id="prc"></span></label><input class="inp" id="pr" inputmode="decimal" placeholder="z. B. 241.10" value="${esc(has(t.price)?t.price:"")}"></div>
@@ -1585,7 +1594,9 @@ function buySheet(t){
   </form>`, sh => {
     const curOf = () => { const v = (sh.querySelector("input[name=pos]:checked")||{}).value; if(v === "__new") return sh.querySelector("#np-cur").value; const p = S.positions.find(x => x.id === v); return p ? p.currency : "CHF"; };
     const upd = () => {
+      if(!sh.isConnected) return;
       const v = (sh.querySelector("input[name=pos]:checked")||{}).value;
+      if((sh.querySelector("input[name=side]:checked")||{}).value === "div"){ divSheet(null, v === "__new" ? null : v); return; }
       sh.querySelector("#newpos").hidden = v !== "__new";
       const cur = curOf(); sh.querySelector("#prc").textContent = "(" + cur + ")";
       const s = parseNum(sh.querySelector("#sh").value), p = parseNum(sh.querySelector("#pr").value);
@@ -1619,6 +1630,80 @@ function buySheet(t){
       }catch(err){}
     });
     const dl = sh.querySelector("#dl"); if(dl) dl.onclick = () => confirmSheet("Kauf löschen?", "Der Eintrag wird endgültig gelöscht.", async () => { await del("transactions", t.id); toast("Gelöscht"); });
+  });
+}
+
+// exchange rate to CHF on a day: closing rate if the history is loaded, otherwise today's rate
+function fxOn(cur, date){
+  if(cur === "CHF") return 1; const h = Hist.get(cur + "CHF=X"); let v = null;
+  if(h && h.t){ const t = Date.parse(date + "T23:59:59"); for(let i = 0; i < h.t.length && h.t[i] <= t; i++) v = h.c[i]; }
+  return v > 0 && date < todayISO() ? v : fx(cur);
+}
+function divSheet(d, pid){
+  if(demoGuard()) return;
+  const isNew = !d, ps = [...S.positions].sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  if(!ps.length){ toast("Trag zuerst einen Kauf ein."); return; }
+  d = d || {id:uid(), positionId: pid || (ps.find(p => !isETF(p)) || ps[0]).id, date:todayISO()};
+  const cur0 = d.cur || "CHF";
+  openSheet(`<h3>${isNew ? "Dividende eintragen" : "Dividende bearbeiten"}</h3>
+  <form id="df" novalidate>
+    <div class="field"><span class="lbl">Position</span><div class="pick">${ps.map(p => `<label><input type="radio" name="pos" value="${esc(p.id)}" ${p.id===d.positionId?"checked":""}><span class="dot" style="background:${pc(p.color)}"></span>${esc(p.name)}</label>`).join("")}</div></div>
+    ${isNew ? `<div class="field"><span class="lbl">Art</span><div class="pick"><label><input type="radio" name="side" value="buy">Kauf / Verkauf</label><label><input type="radio" name="side" value="div" checked>Dividende</label></div></div>` : ""}
+    <div class="pair">
+      <div class="field"><label for="da">Gutgeschrieben in Yuh</label><input class="inp" id="da" inputmode="decimal" placeholder="z. B. 3.45" value="${esc(has(d.orig) ? d.orig : has(d.amount) ? d.amount : "")}"></div>
+      <div class="field"><label for="dc">Währung</label><select class="inp" id="dc">${["CHF","USD","EUR"].map(x => `<option ${x===cur0?"selected":""}>${x}</option>`).join("")}</select></div>
+    </div>
+    <div class="field"><label for="dg">Brutto, vor Quellensteuer <span style="color:var(--muted);font-weight:400">(optional)</span></label><input class="inp" id="dg" inputmode="decimal" placeholder="nur für die Steuerliste" value="${esc(has(d.origGross) ? d.origGross : has(d.gross) ? d.gross : "")}"></div>
+    <div class="field"><label for="dd">Datum</label><input class="inp" id="dd" type="date" value="${esc(d.date||todayISO())}"></div>
+    <p class="hint" id="dh"></p>
+    <div class="actions">${isNew ? `<button class="btn" type="button" data-act="close">Abbrechen</button>` : `<button class="btn danger" type="button" id="dx">Löschen</button>`}<button class="btn primary" type="submit">Speichern</button></div>
+  </form>`, sh => {
+    const g = id => sh.querySelector(id), chosen = () => (sh.querySelector("input[name=pos]:checked")||{}).value;
+    const rate = () => fxOn(g("#dc").value, g("#dd").value || todayISO());
+    const upd = () => {
+      if(!sh.isConnected) return;
+      if((sh.querySelector("input[name=side]:checked")||{}).value === "buy"){ buySheet(null); return; }
+      const a = parseNum(g("#da").value), c = g("#dc").value;
+      g("#dh").innerHTML = a > 0 && c !== "CHF" ? `Das sind <b>${esc(f2.format(a * rate()))} CHF</b> (1 ${c} = ${esc(f4.format(rate()))} CHF an diesem Tag).` : "Die Dividende zählt zu deinem Gewinn. Wenn du sie wieder investierst, trägst du den Kauf wie gewohnt ein.";
+    };
+    sh.addEventListener("change", upd); sh.addEventListener("input", upd); upd();
+    g("#df").addEventListener("submit", async e => {
+      e.preventDefault(); const a = parseNum(g("#da").value), gr = parseNum(g("#dg").value), c = g("#dc").value, r = rate();
+      if(!(a > 0)){ toast("Gib den gutgeschriebenen Betrag ein."); return; }
+      if(gr > 0 && gr < a){ toast("Brutto muss gleich hoch oder höher sein als der gutgeschriebene Betrag."); return; }
+      const x = {id:d.id, positionId:chosen(), date:g("#dd").value || todayISO(), amount:+(a * r).toFixed(2), createdAt:d.createdAt || Date.now()};
+      if(gr > 0) x.gross = +(gr * r).toFixed(2);
+      if(c !== "CHF"){ x.cur = c; x.orig = a; if(gr > 0) x.origGross = gr; }
+      await saveSettings({divs:[...(S.settings.divs || []).filter(y => y.id !== d.id), x]}); closeSheet(); toast("Dividende gespeichert");
+    });
+    const dx = g("#dx"); if(dx) dx.onclick = () => confirmSheet("Dividende löschen?", "Der Eintrag wird endgültig gelöscht.", async () => { await saveSettings({divs:(S.settings.divs || []).filter(y => y.id !== d.id)}); toast("Gelöscht"); });
+  });
+}
+
+/* ---------- preview: what would the next buys change? (nothing is saved) ---------- */
+function previewSheet(){
+  const c = calc(), rows = c.rows.filter(r => r.value > 0 || r.shares > 0); if(!rows.length){ toast("Trag zuerst einen Kauf ein."); return; }
+  const lastM = S.tx.filter(t => t.side !== "sell").reduce((a, t) => String(t.date).slice(0, 7) > a ? String(t.date).slice(0, 7) : a, "");
+  const pre = id => S.tx.filter(t => t.positionId === id && t.side !== "sell" && String(t.date).startsWith(lastM)).reduce((a, t) => a + (+t.amount || 0), 0);
+  const NEW = {p:{id:"__n", name:"Neue Aktie", currency:"USD", color:7}, value:0, weight:0};
+  openSheet(`<h3>Kauf-Vorschau</h3>
+    <p class="hint" style="margin:-6px 0 14px">Was würde dein nächster Kauf verändern? Vorausgefüllt mit deinen Käufen vom ${MLONG[+lastM.slice(5) - 1]}. Es wird nichts gespeichert.</p>
+    <div class="pv">${rows.concat(NEW).map(r => `<div class="pvr"><span class="n"><i style="background:${colOf(r.p)}"></i>${esc(r.p.name)}${r === NEW ? " <small>in USD</small>" : ""}</span><input class="inp" inputmode="decimal" data-pv="${esc(r.p.id)}" aria-label="Betrag ${esc(r.p.name)} in CHF" placeholder="0" value="${r !== NEW && pre(r.p.id) ? Math.round(pre(r.p.id)) : ""}"><span class="w" data-w="${esc(r.p.id)}"></span></div>`).join("")}</div>
+    <div id="pvo"></div>
+    <div class="actions"><button class="btn" type="button" id="pvz">Beträge leeren</button><button class="btn primary" type="button" data-act="new-buy">Kauf eintragen</button></div>`, sh => {
+    const usdOf = L => L.reduce((a, r) => { const q = r.p.symbol ? (Hist.qcur(r.p.symbol) || r.p.currency) : r.p.currency; return a + (q === "USD" ? r.weight : 0); }, 0), etfOf = L => L.reduce((a, r) => a + (isETF(r.p) ? r.weight : 0), 0);
+    const weigh = L => { const t = L.reduce((a, r) => a + r.value, 0) || 1; return L.map(r => ({p:r.p, value:r.value, weight:r.value / t * 100})); };
+    const upd = () => {
+      const add = id => { const v = parseNum(sh.querySelector(`[data-pv="${id}"]`).value); return v > 0 ? v : 0; };
+      const A = weigh(rows), B = weigh(rows.concat(NEW).map(r => ({p:r.p, value:r.value + add(r.p.id)}))), sum = rows.concat(NEW).reduce((a, r) => a + add(r.p.id), 0);
+      B.forEach(b => { const a = A.find(x => x.p.id === b.p.id), d = b.weight - (a ? a.weight : 0); sh.querySelector(`[data-w="${b.p.id}"]`).innerHTML = b.weight < .005 ? "" : `<b>${f1.format(b.weight)}%</b><small class="${Math.abs(d) < .05 ? "" : d > 0 ? "lav" : ""}">${Math.abs(d) < .05 ? "gleich" : (d > 0 ? "+" : "−") + f1.format(Math.abs(d))}</small>`; });
+      const la = lookThrough({rows:A}).rows[0], lb = lookThrough({rows:B}).rows[0], line = (l, a, b) => `<div><span>${l}</span><b>${a} → ${b}</b></div>`;
+      const bar = L => `<div class="stack">${L.filter(r => r.weight > .005).map(r => `<span style="flex:${r.weight.toFixed(2)};background:${colOf(r.p)}"></span>`).join("")}</div>`;
+      sh.querySelector("#pvo").innerHTML = `<div class="pvb"><small>Heute</small>${bar(A)}<small>Nach dem Kauf</small>${bar(B)}</div>
+        <div class="lst">${line("Investiert im Depot", amt(fA(c.value)), amt(fA(c.value + sum)) + " CHF")}${line("ETF-Anteil", f1.format(etfOf(A)) + "%", f1.format(etfOf(B)) + "%")}${line("In Dollar", f1.format(usdOf(A)) + "%", f1.format(usdOf(B)) + "%")}${la && lb ? line(`Grösste Firma <small>mit Anteil im ETF</small>`, `${esc(la.n)} ${f1.format(la.d + la.e)}%`, `${la.n === lb.n ? "" : esc(lb.n) + " "}${f1.format(lb.d + lb.e)}%`) : ""}</div>`;
+    };
+    sh.querySelectorAll("[data-pv]").forEach(i => i.addEventListener("input", upd)); upd();
+    sh.querySelector("#pvz").onclick = () => { sh.querySelectorAll("[data-pv]").forEach(i => i.value = ""); upd(); };
   });
 }
 
@@ -1734,6 +1819,8 @@ function posSheet(id, focus){
       <div>Anzahl Aktien<b>${esc(f4.format(r.shares))}</b></div>
       <div>Ø Kaufpreis<b>${r.avg !== null ? esc(f2.format(r.avg) + " " + p.currency) : "–"}</b></div>
       <div>Einbezahlt<b>CHF ${esc(f2.format(r.net))}</b></div>
+      ${r.div ? `<div>Dividenden<b class="up">CHF ${esc(f2.format(r.div))}</b></div>` : ""}
+      ${(() => { const se = series(c), v = se && vsBench(c, se), x = v && v.find(q => q.p.id === id); return x ? `<div>Gegen MSCI World<b class="${upc(x.diff)}">${fS(x.diff)} CHF</b></div>` : ""; })()}
       <div>Anteil am Portfolio<b>${f1.format(r.weight)} %</b></div>
       ${r.day !== null ? `<div>Heute<b class="${cls(r.day)}">${esc(money(r.day))} CHF (${sign(r.dayPct)}${f1.format(Math.abs(r.dayPct))} %)</b></div>` : ""}
       ${live ? `<div>Live-Kurs<b><span class="lv"></span>${esc(f2.format(px(p)))} ${esc(p.currency)}</b></div>` : ""}
@@ -1756,7 +1843,7 @@ function posSheet(id, focus){
       <div class="actions"><button class="btn danger" type="button" id="pd">Löschen</button><button class="btn primary" type="submit">Speichern</button></div>
     </form>
     <div class="card-head" style="margin:22px 0 4px"><h2 style="font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">${buys.length} Käufe</h2></div>
-    ${buys.map(t => buyRow(t,pos)).join("") || '<p class="empty">Keine Käufe.</p>'}`, sh => {
+    ${buys.map(t => buyRow(t,pos)).join("") || '<p class="empty">Keine Käufe.</p>'}${r.div ? `<div class="buys2" style="margin-top:12px">${divs().filter(d => d.positionId === id).sort((a, b) => String(b.date).localeCompare(String(a.date))).map(divItem).join("")}</div>` : ""}`, sh => {
     if(p.symbol && !S.demo) mountChart(sh, p, r);
     let meta = {symbolName:p.symbolName, exch:p.exch, exchCode:p.exchCode};
     const tin = sh.querySelector("#pt"), hint = sh.querySelector("#pth"), res = sh.querySelector("#psr");
@@ -1800,7 +1887,7 @@ function posSheet(id, focus){
       }catch(err){}
     });
     sh.querySelector("#pd").onclick = () => { if(demoGuard()) return; confirmSheet(`${esc(p.name)} löschen?`, buys.length ? `Die Position und ihre ${buys.length} Käufe werden endgültig gelöscht.` : "Die Position wird gelöscht.", async () => {
-      await inBatches(buys.map(b => b.id), x => del("transactions", x), 8); await del("positions", p.id); toast("Gelöscht"); }); };
+      await inBatches(buys.map(b => b.id), x => del("transactions", x), 8); if((S.settings.divs || []).some(d => d.positionId === p.id)) await saveSettings({divs:S.settings.divs.filter(d => d.positionId !== p.id)}); await del("positions", p.id); toast("Gelöscht"); }); };
   });
 }
 
@@ -1905,7 +1992,7 @@ function plBreakdown(c){
     ok = true;
     const move = r.shares * (r.price - r.avg) * fx(r.p.currency);
     price += move;
-    if(r.p.currency === "CHF") feesChf += r.pl - move; else { usdRest += r.pl - move; hasUsd = true; }
+    if(r.p.currency === "CHF") feesChf += r.pl - r.div - move; else { usdRest += r.pl - r.div - move; hasUsd = true; }
   });
   if(!ok) return "";
   const line = (k, v, sub) => `<div>${k}<b class="${cls(v)}">${esc(money(v))} CHF</b>${sub ? `<small style="display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px">${sub}</small>` : ""}</div>`;
@@ -2090,8 +2177,8 @@ function parseImport(text){
   for(let i = start; i < lines.length; i++){
     const c = split(lines[i]); const g = k => cols[k] >= 0 ? (c[cols[k]] ?? "") : "";
     const name = g("pos"); const sh = parseNum(g("shares")), pr = parseNum(g("price")); let am = parseNum(g("amount"));
-    let side = /verk|sell/i.test(g("side")) ? "sell" : "buy";
-    if(am < 0){ side = "sell"; am = -am; }
+    let side = /divid/i.test(g("side")) ? "div" : /verk|sell/i.test(g("side")) ? "sell" : "buy";
+    if(am < 0){ if(side !== "div") side = "sell"; am = -am; }
     const p = name ? find(name) : null;
     if(!(am > 0) && sh > 0 && pr > 0) am = +(Math.abs(sh) * pr * fx(p ? p.currency : "USD")).toFixed(2);
     if(!name || !(am > 0)){ skipped++; continue; }
@@ -2111,7 +2198,7 @@ function importSheet(){
     ta.addEventListener("input", () => {
       parsed = parseImport(ta.value); const r = parsed.rows;
       if(!ta.value.trim()){ ip.innerHTML = ""; go.disabled = true; return; }
-      ip.innerHTML = r.length ? `<div class="preview"><table><thead><tr><th>Datum</th><th>Position</th><th>Anzahl</th><th>Preis</th><th>CHF</th></tr></thead><tbody>${r.slice(0,40).map(x => `<tr><td>${esc(fmtDate(x.date))}</td><td>${esc(x.name)}${x.pid?"":" (neu)"}${x.side==="sell"?" · Verkauf":""}</td><td>${x.shares!==null?esc(f4.format(x.shares)):""}</td><td>${x.price!==null?esc(f2.format(x.price)):""}</td><td>${esc(f2.format(x.amount))}</td></tr>`).join("")}</tbody></table></div>
+      ip.innerHTML = r.length ? `<div class="preview"><table><thead><tr><th>Datum</th><th>Position</th><th>Anzahl</th><th>Preis</th><th>CHF</th></tr></thead><tbody>${r.slice(0,40).map(x => `<tr><td>${esc(fmtDate(x.date))}</td><td>${esc(x.name)}${x.pid?"":" (neu)"}${x.side==="sell"?" · Verkauf":x.side==="div"?" · Dividende":""}</td><td>${x.shares!==null?esc(f4.format(x.shares)):""}</td><td>${x.price!==null?esc(f2.format(x.price)):""}</td><td>${esc(f2.format(x.amount))}</td></tr>`).join("")}</tbody></table></div>
         <p class="note" style="margin:-4px 0 12px">${r.length} Zeilen erkannt.${parsed.skipped ? ` ${parsed.skipped} ohne Position oder Betrag übersprungen.` : ""}${parsed.newNames.length ? ` Neu: ${esc(parsed.newNames.join(", "))}.` : ""}</p>` : `<p class="note" style="margin:0 0 12px">Nichts erkannt. Prüf, dass Position und Betrag (oder Anzahl und Preis) drin sind.</p>`;
       go.disabled = !r.length; go.textContent = r.length ? r.length + " importieren" : "Importieren";
     });
@@ -2122,8 +2209,10 @@ function importSheet(){
         const made = {}; const used = new Set(S.positions.map(p => +p.color)); let col = 0;
         for(const n of parsed.newNames){ while(used.has(col) && col < 7) col++; used.add(col); const p = {id:uid(), name:n, short:"", currency:/msci|etf|world|smi/i.test(n) ? "CHF" : "USD", price:null, color:col}; await put("positions", p); made[n] = p.id; }
         const now = Date.now();
-        await inBatches(parsed.rows.map((x,i) => ({id:uid()+i, positionId:x.pid || made[x.name], side:x.side, date:x.date, shares:x.shares, price:x.price, amount:x.amount, createdAt:now+i})), t => put("transactions", t), 8);
-        closeSheet(); toast(parsed.rows.length + " Käufe importiert");
+        const dv = parsed.rows.filter(x => x.side === "div").map((x,i) => ({id:uid()+"d"+i, positionId:x.pid || made[x.name], date:x.date, amount:x.amount, createdAt:now+i}));
+        if(dv.length) await saveSettings({divs:[...(S.settings.divs || []), ...dv]});
+        await inBatches(parsed.rows.filter(x => x.side !== "div").map((x,i) => ({id:uid()+i, positionId:x.pid || made[x.name], side:x.side, date:x.date, shares:x.shares, price:x.price, amount:x.amount, createdAt:now+i})), t => put("transactions", t), 8);
+        closeSheet(); toast(parsed.rows.length + (dv.length ? " Einträge importiert" : " Käufe importiert"));
       }catch(e){ go.disabled = false; go.textContent = "Nochmals versuchen"; }
     };
   });
@@ -2133,6 +2222,7 @@ async function exportTx(){
   const lines = [["Datum","Position","Typ","Anzahl","Preis","Währung","Betrag CHF"].join("\t")];
   [...S.tx].sort((a,b) => String(a.date).localeCompare(String(b.date))).forEach(t => { const p = pos[t.positionId] || {}; const [y,m,d] = (t.date||"").split("-");
     lines.push([d ? `${d}.${m}.${y}` : "", p.name||"", t.side==="sell"?"Verkauf":"Kauf", v(t.shares), v(t.price), p.currency||"", v(t.amount)].join("\t")); });
+  divs().sort((a,b) => String(a.date).localeCompare(String(b.date))).forEach(x => { const [y,m,d] = x.date.split("-"); lines.push([`${d}.${m}.${y}`, (pos[x.positionId] || {}).name || "", "Dividende", "", "", "CHF", v(x.amount)].join("\t")); });
   try{ await navigator.clipboard.writeText(lines.join("\n")); toast("Kopiert. In Excel einfach einfügen."); }
   catch(e){ openSheet(`<h3>Kopieren</h3><p class="hint" style="margin:-6px 0 12px">Markier den Text und kopier ihn.</p><textarea class="inp" id="et" readonly>${esc(lines.join("\n"))}</textarea>`, sh => { const t = sh.querySelector("#et"); t.focus(); t.select(); }); }
 }
@@ -2193,6 +2283,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const amt = h => `<span class="amt">${h}</span>`;
 const fA = v => f0.format(Math.round(v));                       // 12’480
 const fS = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + f0.format(Math.abs(Math.round(v))); // +1’930
+const fD = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + (Math.abs(v) < 100 ? f2 : f0).format(Math.abs(v));   // small amounts such as dividends: +3.45
 const fP = (v, d = 1) => v === null || v === undefined || !isFinite(v) ? "–" : Math.abs(v) < (d === 2 ? .005 : .05) ? (d === 2 ? "0.00%" : "0.0%") : (v > 0 ? "+" : "−") + (d === 2 ? f2 : f1).format(Math.abs(v)) + "%";
 const upc = v => v > 0.0001 ? "up" : v < -0.0001 ? "down" : "";
 const MSHORT = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
@@ -2277,7 +2368,7 @@ const Hist = (() => {
 /* ---------- daily series: value, money paid in, time-weighted index, benchmark ---------- */
 let SE_KEY = "", SE = null;
 function series(c){
-  const key = [Hist.ver(), S.tx.length, S.positions.length, JSON.stringify(S.tx).length, JSON.stringify(S.positions).length, S.demo ? 1 : 0, Math.round(c.value * 100), todayISO(), S.settings.bench || ""].join("|");
+  const key = [Hist.ver(), JSON.stringify(S.tx), JSON.stringify(S.positions), JSON.stringify(S.settings.divs || []), S.demo ? 1 : 0, Math.round(c.value * 100), todayISO(), S.settings.bench || ""].join("|");
   if(key === SE_KEY) return SE;
   SE_KEY = key; SE = buildSeries(c); return SE;
 }
@@ -2310,6 +2401,7 @@ function buildSeries(c){
   const idxOf = date => { let lo = 0, hi = n - 1; if(date <= days[0]) return 0; if(date > days[n - 1]) return n - 1; while(lo < hi){ const m = (lo + hi) >> 1; if(days[m] >= date) hi = m; else lo = m + 1; } return lo; };
   const flows = new Array(n).fill(0), txIdx = {};
   txs.forEach(t => { const i = idxOf(String(t.date)); txIdx[t.id] = i; flows[i] += (t.side === "sell" ? -1 : 1) * (+t.amount || 0); });
+  const divF = new Array(n).fill(0), divCum = new Array(n); divs().forEach(d => { if(String(d.date) <= days[n - 1]) divF[idxOf(String(d.date))] += +d.amount; }); { let q = 0; for(let i = 0; i < n; i++){ q += divF[i]; divCum[i] = q; } }
   const value = new Array(n).fill(0), pos = {};
   const live = Object.fromEntries(c.rows.map(r => [r.p.id, r]));
   for(const p of S.positions){
@@ -2337,7 +2429,7 @@ function buildSeries(c){
   const invested = new Array(n); { let s = 0; for(let i = 0; i < n; i++){ s += flows[i]; invested[i] = s; } }
   const idx = new Array(n), rets = new Array(n).fill(0); idx[0] = flows[0] > 0 && value[0] > 0 ? clamp(value[0] / flows[0], .4, 2.5) : 1;
   for(let i = 1; i < n; i++){
-    const prev = value[i - 1]; let r = prev > 0 ? (value[i] - flows[i]) / prev - 1 : flows[i] > 0 ? value[i] / flows[i] - 1 : 0;
+    const prev = value[i - 1]; let r = prev > 0 ? (value[i] - flows[i] + divF[i]) / prev - 1 : flows[i] > 0 ? value[i] / flows[i] - 1 : 0;
     if(!isFinite(r)) r = 0; r = clamp(r, -0.6, 1.5); rets[i] = r; idx[i] = idx[i - 1] * (1 + r);
   }
   // benchmark: the same deposits, on the same days, into the comparison index
@@ -2357,8 +2449,8 @@ function buildSeries(c){
     if(!m || m.month !== k){ m = {month:k, i0:i, startV: i ? value[i - 1] : 0, startIdx: i ? idx[i - 1] : 1, bStart: bpx ? (i ? bpx[i - 1] : bpx[0]) : null, dep:0}; months.push(m); }
     m.dep += flows[i]; m.i1 = i;
   }
-  months.forEach(m => { m.value = value[m.i1]; m.invested = invested[m.i1]; m.gain = m.value - m.startV - m.dep; m.pct = (idx[m.i1] / m.startIdx - 1) * 100; m.bpct = bpx ? (bpx[m.i1] / m.bStart - 1) * 100 : null; m.done = m.month < monthKey(); });
-  return {days, n, value, invested, flows, idx, rets, bench, bpx, bsym, pos, txIdx, txs, months, fxAt, hasHist: Hist.has() && !S.demo};
+  months.forEach(m => { m.value = value[m.i1]; m.invested = invested[m.i1]; m.div = divCum[m.i1] - (m.i0 ? divCum[m.i0 - 1] : 0); m.gain = m.value - m.startV - m.dep + m.div; m.tot = m.value - m.invested + divCum[m.i1]; m.pct = (idx[m.i1] / m.startIdx - 1) * 100; m.bpct = bpx ? (bpx[m.i1] / m.bStart - 1) * 100 : null; m.done = m.month < monthKey(); });
+  return {days, n, value, invested, divCum, flows, idx, rets, bench, bpx, bsym, pos, txIdx, txs, months, fxAt, hasHist: Hist.has() && !S.demo};
 }
 
 /* ---------- key figures (for any cut-off day, so last year can be compared too) ---------- */
@@ -2377,12 +2469,12 @@ function metrics(se, L, c){
   }
   const curDD = 1 - idx[L] / peak, sincePeak = (Date.parse(days[L]) - Date.parse(days[peakI])) / DAY;
   const inv = se.invested[L], val = se.value[L];
-  const benchPts = se.bench && inv > 0 ? (val / inv - se.bench[L] / inv) * 100 : null;
+  const benchPts = se.bench && inv > 0 ? ((val + se.divCum[L]) / inv - se.bench[L] / inv) * 100 : null;
   // weights at that day
   const ws = S.positions.map(p => ({p, v: se.pos[p.id] ? se.pos[p.id].val[L] : 0})).filter(x => x.v > 0);
   const tot = ws.reduce((a, x) => a + x.v, 0) || 1; ws.forEach(x => x.w = x.v / tot * 100);
-  const singles = ws.filter(x => !isETF(x.p)).sort((a, b) => b.w - a.w);
-  const biggest = singles[0] || null;
+  const top = lookThrough({rows: ws.map(x => ({p:x.p, value:x.v, weight:x.w}))}).rows[0];
+  const biggest = top ? {n: top.n, w: top.d + top.e, both: top.d > .05 && top.e > .05} : null;
   let hh = 0; ws.forEach(x => { const w = x.w / 100; if(isETF(x.p)) hh += 50 * (w / 50) * (w / 50); else hh += w * w; });
   const eff = hh > 0 ? 1 / hh : 0;
   const chfShare = ws.reduce((a, x) => { const qc = x.p.symbol ? (Hist.qcur(x.p.symbol) || x.p.currency) : x.p.currency; return a + (qc === "CHF" ? x.w : 0); }, 0);
@@ -2399,10 +2491,10 @@ function radar(m){
   const ax = [
     ["Rendite", clamp(50 + ret * 2.5, 0, 100), `${fP(ret)} ${m.twrPa !== null ? "pro Jahr" : "seit Start"}`],
     ["Stabilität", m.vol === null ? 60 : clamp(100 - (m.vol - 10) * 3.3, 0, 100), m.vol === null ? "noch zu wenig Tage" : `Schwankung ${f1.format(m.vol)}% pro Jahr`],
-    ["Streuung", clamp(m.eff * 8, 0, 100), `wirkt wie ca. ${f0.format(Math.max(1, m.eff))} gleich grosse Positionen`],
+    ["Streuung", m.eff > 1 ? clamp(Math.log(m.eff) / Math.log(50) * 100, 0, 100) : 0, `wirkt wie ca. ${f0.format(Math.max(1, m.eff))} gleich grosse Positionen`],
     ["Kosten", m.costPct === null ? 70 : clamp(100 - m.costPct * 40, 0, 100), m.costPct === null ? "keine Kaufbeträge" : `${f2.format(m.costPct)}% pro Kauf an Gebühren & Dollarkurs`],
     ["Währungsschutz", clamp(m.chfShare, 0, 100), `${f0.format(m.chfShare)}% in Franken`],
-    ["Klumpenrisiko", m.biggest ? clamp(100 - (m.biggest.w - 5) * 3, 0, 100) : 100, m.biggest ? `grösste Einzelaktie ${esc(m.biggest.p.name)} mit ${f1.format(m.biggest.w)}%` : "keine Einzelaktien"],
+    ["Klumpenrisiko", m.biggest ? clamp(100 - (m.biggest.w - 5) * 3, 0, 100) : 100, m.biggest ? `grösste Firma ${esc(m.biggest.n)} mit ${f1.format(m.biggest.w)}%${m.biggest.both ? " (Anteil im ETF mitgezählt)" : ""}` : "keine einzelne Firma"],
     ["Erholung", m.maxDD < 3 ? 100 : clamp(100 - recDays * 0.8, 0, 100), m.maxDD < 3 ? "noch nie mehr als 3% gefallen" : `Rückgänge dauerten ca. ${f0.format(recDays)} Tage`],
     ["vs. MSCI World", m.benchPts === null ? 50 : clamp(50 + m.benchPts * 4, 0, 100), m.benchPts === null ? "Vergleich lädt noch" : `${m.benchPts >= 0 ? "+" : "−"}${f1.format(Math.abs(m.benchPts))} Punkte zum MSCI World`]
   ];
@@ -2654,7 +2746,7 @@ function rangeFrom(se, key){
 // profit in CHF between the start of a range and day "to"; deposits are not profit
 function rangeGain(se, rg, to = se.n - 1){
   const v0 = rg.whole ? 0 : se.value[rg.from], i0 = rg.whole ? 0 : se.invested[rg.from], dep = se.invested[to] - i0;
-  const gain = se.value[to] - v0 - dep, base = v0 + Math.max(0, dep);
+  const gain = se.value[to] - v0 - dep + se.divCum[to] - (rg.whole ? 0 : se.divCum[rg.from]), base = v0 + Math.max(0, dep);
   return {gain, dep, pct: base > 0 ? gain / base * 100 : 0};
 }
 function drawHero(c, se){
@@ -2729,12 +2821,12 @@ function ringPaint(){
   el.classList.toggle("has", !!r);
   el.querySelectorAll(".rs,.rleg button").forEach(e => { const on = !!r && e.dataset.id === r.p.id; e.classList.toggle("sel", on); if(e.tagName === "BUTTON") e.setAttribute("aria-pressed", on); });
   const s = r && el.querySelector(".rs.sel"); if(s) s.parentNode.insertBefore(s, s.parentNode.querySelector("circle"));   // glow lies on top of its neighbours
-  mid.innerHTML = r ? `<small class="nm"><i style="background:${colOf(r.p)}"></i>${esc(r.p.name)}</small><b>${f1.format(r.weight)}%</b><span class="amt">CHF ${fA(r.value)}</span><em>eingezahlt <span class="amt">${fA(r.net)}</span>${r.priced ? `<br><span class="${upc(r.pl)}"><span class="amt">${fS(r.pl)} CHF</span> · ${fP(r.plPct)}</span>` : ""}</em>`
-    : `<small>Gewinn</small><b class="${upc(c.pl)} amt">CHF ${fS(c.pl).replace("+", "")}</b><span class="${upc(c.pl)}">${fP(c.plPct)} auf <span class="amt">${fA(c.invested)}</span></span>${pl ? `<em>davon Kosten & Dollarkurs<br><span class="amt ${upc(pl.costs)}">${fS(pl.costs)} CHF</span></em>` : ""}`;
+  mid.innerHTML = r ? `<small class="nm"><i style="background:${colOf(r.p)}"></i>${esc(r.p.name)}</small><b>${f1.format(r.weight)}%</b><span class="amt">CHF ${fA(r.value)}</span><em>eingezahlt <span class="amt">${fA(r.net)}</span>${r.priced ? `<br><span class="${upc(r.pl)}"><span class="amt">${fS(r.pl)} CHF</span> · ${fP(r.plPct)}</span>` : ""}${r.div ? `<br>mit Dividenden <span class="amt">${fD(r.div)}</span>` : ""}</em>`
+    : `<small>Gewinn</small><b class="${upc(c.pl)} amt">CHF ${fS(c.pl).replace("+", "")}</b><span class="${upc(c.pl)}">${fP(c.plPct)} auf <span class="amt">${fA(c.invested)}</span></span>${pl ? `<em>davon Kosten & Dollarkurs<br><span class="amt ${upc(pl.costs)}">${fS(pl.costs)} CHF</span></em>` : ""}${c.div ? `<em>Dividenden <span class="amt up">${fD(c.div)} CHF</span></em>` : ""}`;
 }
 function plSplit(c){
   let price = 0, chf = 0, usd = 0, ok = false;
-  c.rows.forEach(r => { if(!r.priced || r.avg === null || !(r.shares > 0)) return; ok = true; const move = r.shares * (r.price - r.avg) * fx(r.p.currency); price += move; if(r.p.currency === "CHF") chf += r.pl - move; else usd += r.pl - move; });
+  c.rows.forEach(r => { if(!r.priced || r.avg === null || !(r.shares > 0)) return; ok = true; const move = r.shares * (r.price - r.avg) * fx(r.p.currency); price += move; if(r.p.currency === "CHF") chf += r.pl - r.div - move; else usd += r.pl - r.div - move; });
   return ok ? {price, chf, usd, costs: chf + usd} : null;
 }
 
@@ -2845,9 +2937,9 @@ function heatCard(se){
     if(!m){ h += `<div class="cell empty ${k > ck ? "future" : ""}"></div>`; continue; }
     const a = Math.min(1, Math.abs(m.pct) / 6), pos = m.pct >= 0, note = noteOf(k);
     h += `<div class="cell ${k === ck ? "now" : ""}" data-k="${cells.length}" style="--g:${pos ? "rgba(52,211,153,.75)" : "rgba(242,104,127,.75)"};background:${pos ? `rgba(52,211,153,${(.1 + .42 * a).toFixed(2)})` : `rgba(242,104,127,${(.12 + .48 * a).toFixed(2)})`};color:${pos ? "#B5F5DA" : "#FFD0D8"}">${Math.abs(m.pct) < .05 ? "0.0" : (m.pct > 0 ? "+" : "−") + (Math.abs(m.pct) >= 9.95 ? f0 : f1).format(Math.abs(m.pct))}${note ? "<i></i>" : ""}</div>`; cells.push(m); } });
-  const detail = m => { const run = m.month === ck, tot = m.value - m.invested, note = noteOf(m.month);
+  const detail = m => { const run = m.month === ck, tot = m.tot, note = noteOf(m.month);
     return `<div class="h1"><span>${MLONG[+m.month.slice(5) - 1]} ${m.month.slice(0, 4)}${run ? "<small>läuft noch</small>" : ""}</span><b class="${upc(m.pct)}">${fP(m.pct)}</b></div>
-      <div class="h2"><div>Gewinn im Monat<b class="${upc(m.gain)} amt">${fS(m.gain)} CHF</b></div><div>Eingezahlt<b class="amt">${fA(m.dep)} CHF</b></div><div>${run ? "Wert heute" : "Wert Monatsende"}<b class="amt">${fA(m.value)} CHF</b></div>${m.bpct !== null ? `<div>MSCI World<b class="${upc(m.bpct)}">${fP(m.bpct)}</b></div>` : `<div>Gewinn seit Start<b class="${upc(tot)} amt">${fS(tot)} CHF</b></div>`}</div>${note ? `<p>„${esc(note)}“</p>` : ""}`; };
+      <div class="h2"><div>Gewinn im Monat<b class="${upc(m.gain)} amt">${fS(m.gain)} CHF</b></div><div>Eingezahlt<b class="amt">${fA(m.dep)} CHF</b></div><div>${run ? "Wert heute" : "Wert Monatsende"}<b class="amt">${fA(m.value)} CHF</b></div>${m.bpct !== null ? `<div>MSCI World<b class="${upc(m.bpct)}">${fP(m.bpct)}</b></div>` : `<div>Gewinn seit Start<b class="${upc(tot)} amt">${fS(tot)} CHF</b></div>`}</div>${m.div ? `<p class="dv">davon Dividenden <span class="amt">${fD(m.div)} CHF</span></p>` : ""}${note ? `<p>„${esc(note)}“</p>` : ""}`; };
   const stats = yy => { const my = se.months.filter(m => m.month.startsWith(yy)), best = my.slice().sort((a, b) => b.pct - a.pct)[0], worst = my.slice().sort((a, b) => a.pct - b.pct)[0], plus = my.filter(m => m.pct > 0.05).length;
     return `<div><span>Positive Monate ${yy}</span><b>${plus} von ${my.length}</b></div>
       ${best ? `<div><span>Stärkster Monat</span><b class="${upc(best.pct)}">${mName(best.month)} · ${fP(best.pct)}</b></div>` : ""}
@@ -2891,7 +2983,7 @@ function allocCard(c){
   const rows = c.rows.filter(r => r.value > 0);
   const etf = rows.filter(r => isETF(r.p)).reduce((a, r) => a + r.weight, 0);
   const usd = rows.reduce((a, r) => { const qc = r.p.symbol ? (Hist.qcur(r.p.symbol) || r.p.currency) : r.p.currency; return a + (qc === "USD" ? r.weight : 0); }, 0);
-  return `<div data-ibox="alloc"><div class="ch"><span class="ct">Verteilung</span><span class="cs">nach Wert</span></div>
+  return `<div data-ibox="alloc"><div class="ch"><span class="ct">Verteilung</span><button type="button" class="lnk" data-act="v-preview">Kauf-Vorschau →</button></div>
     <div class="stack" style="margin-bottom:6px">${rows.map(r => `<span style="flex:${r.weight.toFixed(2)};background:${colOf(r.p)};--c:${colOf(r.p)}" ${infoAttr(r.p.id, `<b>${esc(r.p.name)}</b> ${f1.format(r.weight)}% · <span class="amt">CHF ${fA(r.value)}</span>${r.priced ? ` · <span class="${upc(r.pl)}">${fP(r.plPct)}</span>` : ""}`)}></span>`).join("")}</div><div class="infoline" data-def="Farbe antippen zeigt Anteil und Wert."></div></div>
     <div class="lst"><div><span><i class="sw" style="background:#2DD4BF"></i>ETF</span><b>${f1.format(etf)}%</b></div><div><span><i class="sw" style="background:#7C5CFF"></i>Einzelaktien</span><b>${f1.format(100 - etf)}%</b></div>
     <div><span>Währung USD · CHF & andere</span><b>${f0.format(usd)}% · ${f0.format(100 - usd)}%</b></div></div>`;
@@ -2900,7 +2992,7 @@ function buyTags(t){
   const tags = [];
   const same = S.tx.filter(x => x.positionId === t.positionId && x.side !== "sell").sort((a, b) => String(a.date).localeCompare(String(b.date)) || (a.createdAt || 0) - (b.createdAt || 0));
   if(t.side !== "sell" && same[0] && same[0].id === t.id) tags.push(`<em class="tg new">neu im Depot</em>`);
-  const prev = S.tx.filter(x => x.side !== "sell" && x.id !== t.id && String(x.date) < String(t.date)).map(x => +x.amount || 0).filter(v => v > 0).slice(-12).sort((a, b) => a - b);
+  const prev = S.tx.filter(x => x.positionId === t.positionId && x.side !== "sell" && x.id !== t.id && String(x.date) < String(t.date)).map(x => +x.amount || 0).filter(v => v > 0).slice(-12).sort((a, b) => a - b);
   if(t.side !== "sell" && prev.length >= 3){ const med = prev[Math.floor(prev.length / 2)]; if(+t.amount > med * 1.5) tags.push(`<em class="tg big">grösser als sonst</em>`); }
   if(t.side === "sell") tags.push(`<em class="tg sell">Verkauf</em>`);
   return tags.join("");
@@ -2909,6 +3001,10 @@ function buyItem(t, full){
   const p = S.positions.find(x => x.id === t.positionId) || {name:"?", color:0};
   const pl = t.side !== "sell" && p.id ? buyPL(t, p) : null;
   return `<button type="button" class="by" data-act="edit-buy" data-id="${esc(t.id)}">${monoHTML(p, 32)}<div class="bt"><b>${esc(p.name)} ${buyTags(t)}</b><small>${fmtDate(t.date)}${has(t.shares) ? " · " + f4.format(+t.shares) + " Stk." : ""}${full && has(t.price) ? " zu " + curSym(p.currency) + " " + f2.format(+t.price) : ""}</small>${t.note ? `<div class="why">„${esc(t.note)}“</div>` : ""}</div><div class="ba"><b class="amt">CHF ${fA(+t.amount || 0)}</b>${full && pl ? `<small class="${upc(pl.pl)}">${fP(pl.pct)} seit Kauf</small>` : ""}</div></button>`;
+}
+function divItem(d){
+  const p = S.positions.find(x => x.id === d.positionId) || {name:"?", color:0};
+  return `<button type="button" class="by" data-act="v-div" data-id="${esc(d.id)}">${monoHTML(p, 32)}<div class="bt"><b>${esc(p.name)} <em class="tg dv">Dividende</em></b><small>${fmtDate(d.date)}${d.cur ? ` · ${f2.format(d.orig)} ${esc(d.cur)}` : ""}</small></div><div class="ba"><b class="amt up">+${f2.format(+d.amount)}</b><small>CHF</small></div></button>`;
 }
 function recentBuys(){
   const all = [...S.tx].sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
@@ -2925,7 +3021,8 @@ function viewDash(c, se){
 }
 
 /* ---------- ANALYSE ---------- */
-const LOOK = [["NVDA", "Nvidia", 5.4], ["AAPL", "Apple", 4.6], ["MSFT", "Microsoft", 4.2], ["AMZN", "Amazon", 2.8], ["GOOGL", "Alphabet", 2.7], ["META", "Meta", 1.9], ["AVGO", "Broadcom", 1.6], ["TSLA", "Tesla", 1.2], ["JPM", "JPMorgan", 0.9]];
+// share of the biggest companies in the MSCI World in % (MSCI factsheet, 30 Nov 2026; Alphabet = A + C)
+const LOOK = [["AAPL", "Apple", 5.99], ["NVDA", "Nvidia", 4.04], ["MSFT", "Microsoft", 3.96], ["GOOGL", "Alphabet", 3.57], ["AMZN", "Amazon", 2.89], ["AVGO", "Broadcom", 1.69], ["META", "Meta", 1.6], ["TSLA", "Tesla", 1.36], ["LLY", "Eli Lilly", 1.29]];
 function viewAna(c, se){
   const m = metrics(se), R = radar(m);
   const py = String(new Date().getFullYear() - 1), Lp = (() => { let k = -1; se.days.forEach((d, i) => { if(d <= py + "-12-31") k = i; }); return k; })();
@@ -2972,14 +3069,14 @@ function viewAna(c, se){
     <div class="card" data-tour="growth"><div class="ch"><div><span class="ct">Wachstum pro Monat</span><span class="cs">Was du eingezahlt hast vs. was der Markt dazugelegt hat</span></div><div class="chips">${ys.filter(y => se.months.some(x => x.month.startsWith(y))).map(y => `<button type="button" class="chip ${y === gy ? "on" : ""}" data-act="v-gy" data-v="${y}">${y}</button>`).join("")}</div></div>
       <div class="leg"><span><i style="background:#8F74FF"></i>Einzahlung</span><span><i style="background:#34D399"></i>Marktgewinn</span><span><i style="background:#F2687F"></i>Marktverlust</span></div>
       ${plotHTML("gr", 240, true, "Wachstum pro Monat")}
-      <div class="minis three" id="gr-minis"><div><span class="l">Eingezahlt ${gy}</span><b class="lav amt">${fA(dep)}</b></div><div><span class="l">Markt ${gy}</span><b class="${upc(mk)} amt">${fS(mk)}</b></div><div><span class="l">Anteil Markt am Wachstum</span><b>${f0.format(clamp(share, -999, 100))}%</b></div></div>
-      ${insight(dep > 0 ? `${gy}: Von <span class="amt">${fA(dep + mk)}</span> CHF Wachstum kamen <b>${f0.format(clamp(100 - share, 0, 100))}%</b> von deinen Einzahlungen und <b>${f0.format(clamp(share, 0, 100))}%</b> vom Markt.` : "")}</div>
+      <div class="minis three" id="gr-minis"><div><span class="l">Eingezahlt ${gy}</span><b class="lav amt">${fA(dep)}</b></div><div><span class="l">Markt ${gy}</span><b class="${upc(mk)} amt">${fS(mk)}</b></div><div><span class="l">Anteil Markt am Wachstum</span><b>${mk > 0 ? f0.format(clamp(share, 0, 100)) + "%" : "–"}</b></div></div>
+      ${insight(dep > 0 && mk < 0 ? `${gy}: Du hast <span class="amt">${fA(dep)}</span> CHF eingezahlt, der Markt hat davon <b class="down amt">${fA(-mk)} CHF</b> weggenommen.` : dep > 0 ? `${gy}: Von <span class="amt">${fA(dep + mk)}</span> CHF Wachstum kamen <b>${f0.format(clamp(100 - share, 0, 100))}%</b> von deinen Einzahlungen und <b>${f0.format(clamp(share, 0, 100))}%</b> vom Markt.` : "")}</div>
     <div class="card" data-tour="dd"><div class="ch"><div><span class="ct">Rückgang vom Höchststand</span><span class="cs">Wie tief es gefallen ist und wie lange die Erholung dauerte</span></div></div>
       ${plotHTML("dd", 190, false, "Rückgang vom Höchststand")}
       <div class="minis three"><div><span class="l">Max. Rückgang</span><b class="${m.maxDD > .05 ? "down" : ""}">${m.maxDD > .05 ? "−" + f1.format(m.maxDD) + "%" : "0%"}</b></div><div><span class="l">${m.maxRec !== null ? "Erholt nach" : m.curDD > 1 ? "Seit Höchststand" : "Erholt nach"}</span><b>${m.maxRec !== null ? f0.format(m.maxRec) + " Tagen" : m.curDD > 1 ? f0.format(m.sincePeak) + " Tagen" : "–"}</b></div><div><span class="l">Schwankung p.a.</span><b>${m.vol !== null ? f1.format(m.vol) + "%" : "–"}</b></div></div>
       ${insight(insDD)}</div></div>
   <div class="g g-3eq">
-    <div class="card" data-tour="look"><div class="ch"><div><span class="ct">Was du wirklich besitzt</span><span class="cs">Direkt + versteckt im MSCI World · ca.-Werte</span></div></div>
+    <div class="card" data-tour="look"><div class="ch"><div><span class="ct">Was du wirklich besitzt</span><span class="cs">Direkt + versteckt im MSCI World · Gewichte Stand Nov. 2026</span></div></div>
       ${lk.length ? `<div data-ibox="look"><div class="look">${lk.map(x => `<div class="lk" ${infoAttr(x.n, `<b>${esc(x.n)}</b> ${f1.format(x.d + x.e)}%: ${f1.format(x.d)}% direkt, ${f1.format(x.e)}% über den ETF · <span class="amt">ca. CHF ${fA((x.d + x.e) / 100 * c.value)}</span>`)}><span>${esc(x.n)}</span><span class="lb"><span style="width:${(x.d / lmax * 100).toFixed(1)}%;background:#7C5CFF"></span><span class="hid" style="width:${(x.e / lmax * 100).toFixed(1)}%"></span></span><b>${f1.format(x.d + x.e)}%</b></div>`).join("")}</div><div class="infoline" data-def="Firma antippen zeigt direkt und über den ETF."></div></div>
       <div class="leg"><span><i style="background:#7C5CFF"></i>direkt</span>${look.etfW > 0 ? `<span><i class="hid"></i>über MSCI World</span>` : ""}</div>` : `<p class="mu">Noch keine Positionen.</p>`}
       <div class="sep"></div><div class="lst"><div><span>Top 3 Firmen zusammen</span><b>${f1.format(lk.slice(0, 3).reduce((a, x) => a + x.d + x.e, 0))}%</b></div><div><span>Davon über den ETF</span><b>${f1.format(lk.slice(0, 3).reduce((a, x) => a + x.e, 0))}%</b></div></div>
@@ -2991,14 +3088,15 @@ function viewAna(c, se){
       ${insight(rng.length ? (under.length ? `${under.length === 1 ? "Nur" : ""} ${under.map(x => `<b>${esc(x.p.name)}</b> (${fP((x.now / x.buy - 1) * 100)})`).join(", ")} ${under.length === 1 ? "liegt" : "liegen"} unter deinem Kaufpreis.` : "Alle Positionen liegen über deinem Ø Kaufpreis.") : "")}</div>
   </div>
   <div class="g g-2eq">
-    <div class="card" data-tour="tax"><div class="ch"><div><span class="ct">Für die Steuererklärung</span><span class="cs">Wertschriftenverzeichnis · Stichtag 31.12.${ty}${ty >= String(new Date().getFullYear()) ? " · provisorisch" : ""}</span></div><div class="chips">${ys.filter(y => se.months.some(x => x.month.startsWith(y))).map(y => `<button type="button" class="chip ${y === ty ? "on" : ""}" data-act="v-ty" data-v="${y}">${y}</button>`).join("")}<button type="button" class="chip" data-act="v-taxcsv">CSV</button></div></div>
-      <table class="pt tax"><thead><tr><th>Titel</th><th>Stück</th><th>Kurs 31.12.</th><th>Steuerwert CHF</th></tr></thead><tbody>${tax.rows.map(r => `<tr><td><b>${esc(r.p.name)}</b><small>${esc(r.p.symbolName || r.p.symbol || "manueller Kurs")}</small></td><td class="mu">${f4.format(r.sh)}</td><td class="mu">${r.px !== null ? curSym(r.cur) + " " + f2.format(r.px) : "–"}</td><td class="strong amt">${fA(r.v)}</td></tr>`).join("")}<tr class="tot"><td><b>Total</b></td><td></td><td></td><td class="strong amt">${fA(tax.total)}</td></tr></tbody></table>
-      <p class="note2">Massgebend für die Steuer sind die Kurse der Eidg. Steuerverwaltung (ICTax). Die Werte hier sind eine Vorlage zum Abgleichen.</p></div>
+    ${vsCard(c, se)}
     <div class="card" data-tour="per"><div class="ch"><div><span class="ct">Rendite nach Zeitraum</span><span class="cs">Dein Depot (zeitgewichtet) gegen den MSCI World</span></div></div>
       ${plotHTML("per", 250, true, "Rendite nach Zeitraum")}
       <div class="leg"><span><i style="background:#34D399"></i>Dein Depot</span>${se.bpx ? `<span><i style="background:#5d587a"></i>MSCI World</span>` : ""}</div>
       ${insight(cmp ? `In <b>${beat} von ${cmp}</b> Zeiträumen vor dem MSCI World${m.benchPts !== null ? `, seit Start um <b class="${upc(m.benchPts)}">${f1.format(Math.abs(m.benchPts))} Punkte</b> ${m.benchPts >= 0 ? "vorne" : "hinten"}` : ""}.` : "")}</div>
-  </div>`;
+  </div>
+    <div class="card" data-tour="tax"><div class="ch"><div><span class="ct">Für die Steuererklärung</span><span class="cs">Wertschriftenverzeichnis · Stichtag 31.12.${ty}${ty >= String(new Date().getFullYear()) ? " · provisorisch" : ""}</span></div><div class="chips">${ys.filter(y => se.months.some(x => x.month.startsWith(y))).map(y => `<button type="button" class="chip ${y === ty ? "on" : ""}" data-act="v-ty" data-v="${y}">${y}</button>`).join("")}<button type="button" class="chip" data-act="v-taxcsv">CSV</button></div></div>
+      <table class="pt tax"><thead><tr><th>Titel</th><th>Stück</th><th class="hide-s">Kurs 31.12.</th><th>Steuerwert<span class="hide-s"> CHF</span></th><th><span class="hide-s">Dividenden</span><span class="show-s">Divid.</span></th></tr></thead><tbody>${tax.rows.map(r => `<tr><td><b>${esc(r.p.name)}</b><small>${esc(r.p.symbolName || r.p.symbol || "manueller Kurs")}</small></td><td class="mu">${f4.format(r.sh)}</td><td class="mu hide-s">${r.px !== null ? curSym(r.cur) + " " + f2.format(r.px) : "–"}</td><td class="strong amt">${fA(r.v)}</td><td class="amt ${r.d ? "" : "mu"}">${r.d ? f2.format(r.d) : "–"}</td></tr>`).join("")}<tr class="tot"><td><b>Total</b></td><td></td><td class="hide-s"></td><td class="strong amt">${fA(tax.total)}</td><td class="strong amt">${tax.inc ? f2.format(tax.inc) : "–"}</td></tr></tbody></table>
+      <p class="note2">Massgebend für die Steuer sind die Kurse der Eidg. Steuerverwaltung (ICTax). Die Werte hier sind eine Vorlage zum Abgleichen.${tax.net ? " <b>Dividenden:</b> Bei mindestens einer fehlt der Bruttobetrag, dort zählt der gutgeschriebene Betrag." : ""} Auch ETFs, die nichts ausbezahlen, können dort einen steuerbaren Ertrag haben. Den kennt die App nicht.</p></div>`;
 }
 function drawRadar(R, P, py){
   const svg = $("#radar-svg"); if(!svg) return;
@@ -3021,9 +3119,9 @@ function drawWaterfall(c, pl){
   const svg = $("#wf-svg"); if(!svg) return;
   const W = svg.clientWidth || 700, H = 280, pb = 34, pt = 28;
   const st = [["Eingezahlt", c.invested, "base", "#7C5CFF"]];
-  if(pl){ st.push(["Kursgewinne", pl.price, "d"]); if(Math.abs(pl.chf) > 0.5) st.push(["Gebühren CHF", pl.chf, "d"]); if(Math.abs(pl.usd) > 0.5) st.push(["Gebühren & Dollarkurs", pl.usd, "d"]); const rest = c.pl - pl.price - pl.chf - pl.usd; if(Math.abs(rest) > 0.5) st.push(["Ohne Kurs", rest, "d"]); }
+  if(pl){ st.push(["Kursgewinne", pl.price, "d"]); if(c.div > 0.5) st.push(["Dividenden", c.div, "d"]); if(Math.abs(pl.chf) > 0.5) st.push(["Gebühren CHF", pl.chf, "d"]); if(Math.abs(pl.usd) > 0.5) st.push(["Gebühren & Dollarkurs", pl.usd, "d"]); const rest = c.pl - (c.div > 0.5 ? c.div : 0) - pl.price - pl.chf - pl.usd; if(Math.abs(rest) > 0.5) st.push(["Ohne Kurs", rest, "d"]); }
   else st.push(["Gewinn", c.pl, "d"]);
-  st.push(["Wert heute", c.value, "base", "#2DD4BF"]);
+  st.push([c.div > 0.5 ? "Wert & Dividenden" : "Wert heute", c.value + (c.div > 0.5 ? c.div : 0), "base", "#2DD4BF"]);
   let run = 0; const levels = []; st.forEach(s => { if(s[2] === "base"){ levels.push(s[1]); run = s[1]; } else { levels.push(run); run += s[1]; levels.push(run); } });
   let mn = Math.min(...levels), mx = Math.max(...levels); const span = mx - mn || mx || 1; mn = Math.max(0, mn - span * .6); mx += span * .1;
   const Y = v => pt + (H - pb - pt) * (1 - (v - mn) / (mx - mn)), cw = (W - 10) / st.length, bw = Math.min(64, cw * .55);
@@ -3034,12 +3132,12 @@ function drawWaterfall(c, pl){
     g += `<rect class="bk" data-k="${i}" x="${x}" y="${top}" width="${bw}" height="${h}" rx="6" fill="${fill}"/>`;
     if(i < st.length - 1) g += `<line x1="${x + bw}" x2="${x + cw}" y1="${Y(run)}" y2="${Y(run)}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3"/>`;
     g += `<text x="${x + bw / 2}" y="${top - 9}" text-anchor="middle" font-size="${W < 520 ? 11.5 : 13}" font-weight="600" fill="${k === "base" ? "#fff" : v >= 0 ? "#6EE7B7" : "#F78DA0"}" class="amt">${k === "base" ? fA(v) : fS(v)}</text>`;
-    if(W < 520) t = ({"Eingezahlt":"Eingez.", "Kursgewinne":"Kurse", "Gebühren CHF":"Geb. CHF", "Gebühren & Dollarkurs":"Geb./$", "Ohne Kurs":"Ohne Kurs", "Wert heute":"Heute", "Gewinn":"Gewinn"})[t] || t;
+    if(W < 520) t = ({"Eingezahlt":"Eingez.", "Kursgewinne":"Kurse", "Dividenden":"Divid.", "Gebühren CHF":"Geb. CHF", "Gebühren & Dollarkurs":"Geb./$", "Ohne Kurs":"Ohne Kurs", "Wert heute":"Heute", "Wert & Dividenden":"Heute", "Gewinn":"Gewinn"})[t] || t;
     t.split(" & ").forEach((w, j, arr) => g += `<text x="${x + bw / 2}" y="${H - 18 + j * 13 - (arr.length - 1) * 6}" text-anchor="middle" class="ax">${esc(w)}${j < arr.length - 1 ? " &" : ""}</text>`);
   });
   g += `<line x1="0" x2="${W}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="rgba(255,255,255,.1)"/>`;
   svg.innerHTML = g;
-  const EXP = {"Eingezahlt":"So viel ist bei Yuh abgebucht worden.", "Kursgewinne":"Was die Kurse seit deinen Käufen gebracht haben.", "Gebühren CHF":"Gebühren bei deinen Käufen in Franken.", "Gebühren & Dollarkurs":"Gebühren und Wechselkurs bei deinen Käufen in Dollar.", "Ohne Kurs":"Positionen ohne aktuellen Kurs.", "Gewinn":"Dein Gewinn seit dem ersten Kauf.", "Wert heute":"So viel ist dein Depot jetzt wert."};
+  const EXP = {"Eingezahlt":"So viel ist bei Yuh abgebucht worden.", "Kursgewinne":"Was die Kurse seit deinen Käufen gebracht haben.", "Dividenden":"Was dir die Firmen ausbezahlt haben.", "Gebühren CHF":"Gebühren bei deinen Käufen in Franken.", "Gebühren & Dollarkurs":"Gebühren und Wechselkurs bei deinen Käufen in Dollar.", "Ohne Kurs":"Positionen ohne aktuellen Kurs.", "Gewinn":"Dein Gewinn seit dem ersten Kauf.", "Wert heute":"So viel ist dein Depot jetzt wert.", "Wert & Dividenden":"Depot heute plus alle erhaltenen Dividenden."};
   CH.wf = {n: st.length, snap:true, pb, X: k => 5 + cw * (k + .5), band: k => [5 + cw * k, 5 + cw * (k + 1)], pick: x => clamp(Math.floor((x - 5) / cw), 0, st.length - 1), key: k => st[k][0],
     tip: k => `<b><span class="amt" style="display:inline;color:inherit;font-size:inherit">${st[k][2] === "base" ? fA(st[k][1]) : fS(st[k][1])} CHF</span></b><span>${esc(st[k][0])}</span>` + (k && c.invested > 0 ? tipRow("im Vergleich zur Einzahlung", fP((st[k][2] === "base" ? st[k][1] - c.invested : st[k][1]) / c.invested * 100), "", upc(st[k][2] === "base" ? st[k][1] - c.invested : st[k][1])) : "") + `<span>${EXP[st[k][0]] || ""}</span>`};
 }
@@ -3060,8 +3158,8 @@ function drawGrowth(se, y){
   CH.gr = {n: had.length, snap:true, pb, X: k => x0(k) + cw / 2, band: k => [x0(k), x0(k) + cw], pick: x => nearest(had.length, k => x0(k) + cw / 2, x), key: k => had[k].month,
     on: k => { if(!box) return; if(k === null){ box.innerHTML = def; return; } const m = had[k], n = MSHORT[mi(m)], sum = m.dep + Math.max(0, m.gain);
       box.innerHTML = `<div><span class="l">Eingezahlt ${n}</span><b class="lav amt">${fA(m.dep)}</b></div><div><span class="l">Markt ${n}</span><b class="${upc(m.gain)} amt">${fS(m.gain)}</b></div><div><span class="l">Anteil Markt ${n}</span><b>${m.gain > 0 && sum > 0 ? f0.format(clamp(m.gain / sum * 100, 0, 100)) + "%" : "–"}</b></div>`; },
-    tip: k => { const m = had[k], tot = m.value - m.invested, run = m.month === ck;
-      return `<b>${MLONG[mi(m)]} ${y}${run ? " · läuft noch" : ""}</b>` + tipRow("Einzahlung", amt(fA(m.dep)) + " CHF", "#8F74FF") + tipRow(m.gain >= 0 ? "Marktgewinn" : "Marktverlust", amt(fS(m.gain)) + " CHF · " + fP(m.pct), m.gain >= 0 ? "#34D399" : "#F2687F", upc(m.gain))
+    tip: k => { const m = had[k], tot = m.tot, run = m.month === ck;
+      return `<b>${MLONG[mi(m)]} ${y}${run ? " · läuft noch" : ""}</b>` + tipRow("Einzahlung", amt(fA(m.dep)) + " CHF", "#8F74FF") + tipRow(m.gain >= 0 ? "Marktgewinn" : "Marktverlust", amt(fS(m.gain)) + " CHF · " + fP(m.pct), m.gain >= 0 ? "#34D399" : "#F2687F", upc(m.gain)) + (m.div ? tipRow("davon Dividenden", amt(fD(m.div)) + " CHF") : "")
         + `<div class="hr"></div>` + tipRow(run ? "Wert heute" : "Wert Ende Monat", amt(fA(m.value)) + " CHF") + tipRow(tot >= 0 ? "Insgesamt im Plus" : "Insgesamt im Minus", amt(fS(tot)) + " CHF", "", upc(tot)); }};
 }
 function drawDD(se, m){
@@ -3091,19 +3189,35 @@ function periodsData(se){
 }
 function drawPeriods(se){
   const svg = $("#per-svg"); if(!svg) return; const per = periodsData(se);
-  const W = svg.clientWidth || 600, H = 250, pb = 26, pt = 22;
+  const W = svg.clientWidth || 600, H = 250, pb = 30, pt = 30;
   const vals = [0]; per.forEach(p => { vals.push(p.a); if(p.b !== null) vals.push(p.b); });
-  let lo = Math.min(...vals), hi = Math.max(...vals); const sp = (hi - lo) || 5; lo = lo < 0 ? lo - sp * .12 : 0; hi = hi + sp * .12;
+  let lo = Math.min(...vals), hi = Math.max(...vals); const sp = (hi - lo) || 5; lo = lo < 0 ? lo - sp * .16 : 0; hi = hi + sp * .06;
   const Y = v => pt + (H - pt - pb) * (1 - (v - lo) / (hi - lo)), cw = W / Math.max(1, per.length), bw = Math.min(30, cw * .28);
+  const ly = v => v >= 0 ? Y(v) - 7 : Y(v) + 15, gap = p => p.b !== null && (p.a >= 0) === (p.b >= 0) && Math.abs(ly(p.a) - ly(p.b)) < 13 ? ly(p.b) + (p.a >= 0 ? -13 : 13) : ly(p.a);
   let g = `<defs>${GLOW("pgl")}</defs>`;
   per.forEach((p, i) => { const x = cw * i + cw / 2, two = p.b !== null; const xa = two ? x - bw - 2 : x - bw / 2;
-    g += `<g class="bk" data-k="${i}">`; g += `<rect x="${xa}" y="${Math.min(Y(p.a), Y(0))}" width="${bw}" height="${Math.max(2, Math.abs(Y(p.a) - Y(0)))}" rx="5" fill="${p.a >= 0 ? "#34D399" : "#F2687F"}" filter="url(#pgl)"/><text x="${xa + bw / 2}" y="${p.a >= 0 ? Y(p.a) - 7 : Y(p.a) + 15}" text-anchor="middle" fill="${p.a >= 0 ? "#6EE7B7" : "#F78DA0"}" font-size="11.5" font-weight="600">${fP(p.a).replace("%", "")}</text>`;
+    g += `<g class="bk" data-k="${i}">`; g += `<rect x="${xa}" y="${Math.min(Y(p.a), Y(0))}" width="${bw}" height="${Math.max(2, Math.abs(Y(p.a) - Y(0)))}" rx="5" fill="${p.a >= 0 ? "#34D399" : "#F2687F"}" filter="url(#pgl)"/><text x="${xa + bw / 2}" y="${gap(p)}" text-anchor="middle" fill="${p.a >= 0 ? "#6EE7B7" : "#F78DA0"}" font-size="11.5" font-weight="600">${fP(p.a).replace("%", "")}</text>`;
     if(two) g += `<rect x="${x + 2}" y="${Math.min(Y(p.b), Y(0))}" width="${bw}" height="${Math.max(2, Math.abs(Y(p.b) - Y(0)))}" rx="5" fill="#5d587a"/><text x="${x + 2 + bw / 2}" y="${p.b >= 0 ? Y(p.b) - 7 : Y(p.b) + 15}" text-anchor="middle" fill="#8C88A6" font-size="11">${fP(p.b).replace("%", "")}</text>`;
     g += `</g><text x="${x}" y="${H - 6}" class="ax" text-anchor="middle">${W < 420 ? p.l.replace(" Monate", " Mt.").replace(" Monat", " Mt.").replace("Seit Start", "Start") : p.l}</text>`; });
   g += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.14)"/>`;
   svg.innerHTML = g;
   CH.per = {n: per.length, snap:true, pb, X: k => cw * (k + .5), band: k => [cw * k, cw * (k + 1)], pick: x => clamp(Math.floor(x / cw), 0, per.length - 1), key: k => per[k].l,
     tip: k => { const p = per[k]; return `<b>${p.l}</b><span>seit ${dLong(p.d)}</span>` + tipRow("Dein Depot", fP(p.a), "#34D399", upc(p.a)) + (p.b !== null ? tipRow("MSCI World", fP(p.b), "#5d587a") + tipRow("Unterschied", (p.a >= p.b ? "+" : "−") + f1.format(Math.abs(p.a - p.b)) + " Pkt", "", upc(p.a - p.b)) : "") + `<div class="hr"></div>` + tipRow("Gewinn im Zeitraum", amt(fS(p.g.gain)) + " CHF", "", upc(p.g.gain)); }};
+}
+// what the same money, on the same days, would be worth in the comparison index
+function vsBench(c, se){
+  if(!se.bpx) return null; const last = se.bpx[se.n - 1];
+  return c.rows.filter(r => r.priced && se.pos[r.p.id] && r.p.symbol !== se.bsym && !isMSCIWorld(r.p)).map(r => {
+    let u = 0; se.txs.forEach(t => { if(t.positionId === r.p.id) u += (t.side === "sell" ? -1 : 1) * (+t.amount || 0) / se.bpx[se.txIdx[t.id]]; });
+    const b = u * last - r.net; return {p:r.p, pl:r.pl, b, diff:r.pl - b, net:r.net}; }).sort((x, y) => y.diff - x.diff);
+}
+function vsCard(c, se){
+  const v = vsBench(c, se), pct = (x, n) => n > 0 ? ` (${fP(x / n * 100)})` : "";
+  const head = `<div class="ch"><div><span class="ct">Deine Aktien gegen den MSCI World</span><span class="cs">Gleiches Geld, gleiche Tage: was hat jede Aktie mehr oder weniger gebracht?</span></div><span class="cs">CHF</span></div>`;
+  if(!v || !v.length) return `<div class="card" data-tour="vs">${head}<p class="mu">${v ? "Du hast noch keine Einzelaktien mit Kurs." : S.demo ? "Nur mit echten Kursen." : "Vergleich lädt noch."}</p></div>`;
+  const mx = Math.max(1, ...v.map(x => Math.abs(x.diff))), sum = v.reduce((a, x) => a + x.diff, 0), win = v.filter(x => x.diff > 0).length;
+  return `<div class="card" data-tour="vs">${head}<div data-ibox="vs"><div class="vsl">${v.map(x => `<div class="vsr" ${infoAttr(x.p.id, `<b>${esc(x.p.name)}</b> hat dir <span class="amt">${fS(x.pl)} CHF</span>${pct(x.pl, x.net)} gebracht. Im MSCI World wären es <span class="amt">${fS(x.b)} CHF</span>${pct(x.b, x.net)}.`)}><span>${esc(x.p.name)}</span><span class="cb"><span class="z" style="left:50%"></span><span class="bar" style="${x.diff >= 0 ? "left:50%" : "right:50%"};width:${(Math.abs(x.diff) / mx * 50).toFixed(1)}%;background:${x.diff >= 0 ? "#34D399" : "#F2687F"}"></span></span><b class="${upc(x.diff)} amt">${fS(x.diff)}</b></div>`).join("")}</div><div class="infoline" data-def="Aktie antippen zeigt beide Zahlen."></div></div>
+    ${insight(`${v.length === 1 ? "Deine Aktie liegt" : `<b>${win} von ${v.length}</b> Aktien sind besser als der Index. Zusammen liegen sie`} <b class="${upc(sum)} amt">${f0.format(Math.abs(sum))} CHF</b> ${sum >= 0 ? "vor" : "hinter"} dem MSCI World.`)}</div>`;
 }
 function lookThrough(c){
   const rows = c.rows.filter(r => r.value > 0); const map = {};
@@ -3135,18 +3249,19 @@ function rangeData(c){
 }
 function taxData(se, y){
   const end = y + "-12-31"; let L = -1; se.days.forEach((d, i) => { if(d <= end) L = i; });
-  const rows = []; let total = 0;
-  if(L >= 0) S.positions.forEach(p => { const P = se.pos[p.id]; if(!P || !(P.sh[L] > 1e-9)) return; const v = P.val[L];
+  const rows = []; let total = 0, inc = 0, net = false; const D = {};
+  divs().filter(d => String(d.date).startsWith(y)).forEach(d => { const v = +(d.gross || d.amount); D[d.positionId] = (D[d.positionId] || 0) + v; inc += v; if(!d.gross) net = true; });
+  if(L >= 0) S.positions.forEach(p => { const P = se.pos[p.id]; if(!P || !(P.sh[L] > 1e-9)){ if(D[p.id]) rows.push({p, sh:0, px:null, cur:p.currency, v:0, d:D[p.id]}); return; } const v = P.val[L];
     let pxv = null, cur = p.currency; const h = p.symbol && Hist.get(p.symbol);
     if(h){ let cv = null; const t = Date.parse(se.days[L] + "T23:59:59"); for(let i = 0; i < h.t.length && h.t[i] <= t; i++) cv = h.c[i]; if(cv !== null){ const nn = Live.norm(h.cur || p.currency, cv); cur = nn[0]; pxv = nn[1]; } }
     else if(P.sh[L] > 0) pxv = P.val[L] / P.sh[L] / se.fxAt(p.currency, L);
-    rows.push({p, sh:P.sh[L], px:pxv, cur, v}); total += v; });
-  return {rows: rows.sort((a, b) => b.v - a.v), total, date: L >= 0 ? se.days[L] : null};
+    rows.push({p, sh:P.sh[L], px:pxv, cur, v, d:D[p.id] || 0}); total += v; });
+  return {rows: rows.sort((a, b) => b.v - a.v), total, inc, net, date: L >= 0 ? se.days[L] : null};
 }
 function taxCSV(){
   const c = calc(), se = series(c); if(!se) return; const y = S.ty || String(new Date().getFullYear()); const t = taxData(se, y);
-  const lines = [["Titel", "Ticker", "Stück", "Kurs 31.12.", "Währung", "Steuerwert CHF"].join("\t")].concat(t.rows.map(r => [r.p.name, r.p.symbol || "", f4.format(r.sh), r.px !== null ? r.px.toFixed(2) : "", r.cur, r.v.toFixed(2)].join("\t")));
-  lines.push(["Total", "", "", "", "", t.total.toFixed(2)].join("\t"));
+  const lines = [["Titel", "Ticker", "Stück", "Kurs 31.12.", "Währung", "Steuerwert CHF", "Dividenden CHF"].join("\t")].concat(t.rows.map(r => [r.p.name, r.p.symbol || "", f4.format(r.sh), r.px !== null ? r.px.toFixed(2) : "", r.cur, r.v.toFixed(2), r.d ? r.d.toFixed(2) : ""].join("\t")));
+  lines.push(["Total", "", "", "", "", t.total.toFixed(2), t.inc.toFixed(2)].join("\t"));
   const url = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], {type:"text/tab-separated-values"})); const a = document.createElement("a"); a.href = url; a.download = `wertschriften-${y}.tsv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast("Liste heruntergeladen (öffnet in Excel)");
 }
@@ -3170,18 +3285,20 @@ function plBreakdownCard(c){
     <div class="lst lg"><div><span>Kursentwicklung <small>so zeigt es Yuh</small></span><b class="${upc(x.price)} amt">${fS(x.price)} CHF</b></div>
     <div><span>Gebühren <small>bei deinen CHF-Käufen</small></span><b class="${upc(x.chf)} amt">${fS(x.chf)} CHF</b></div>
     <div><span>Gebühren & Dollarkurs <small>bei deinen USD-Käufen</small></span><b class="${upc(x.usd)} amt">${fS(x.usd)} CHF</b></div>
+    ${c.div ? `<div><span>Dividenden <small>was dir gutgeschrieben wurde</small></span><b class="up amt">${fD(c.div)} CHF</b></div>` : ""}
     <div class="tot"><span>Deine Rendite <small>nach allen Kosten, in CHF</small></span><b class="${upc(c.pl)} amt">${fS(c.pl)} CHF</b></div></div>`;
 }
 
 /* ---------- KÄUFE ---------- */
 function viewBuys(c, se){
-  const all = [...S.tx].sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0));
-  const groups = []; all.forEach(t => { const k = String(t.date).slice(0, 7); let g = groups[groups.length - 1]; if(!g || g.k !== k){ g = {k, items:[], sum:0}; groups.push(g); } g.items.push(t); g.sum += (t.side === "sell" ? -1 : 1) * (+t.amount || 0); });
+  const DV = divs(), all = [...S.tx].sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0)), cyr = String(new Date().getFullYear());
+  const both = all.concat(DV.map(d => ({...d, isDiv:true}))).sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.createdAt || 0) - (a.createdAt || 0));
+  const groups = []; both.forEach(t => { const k = String(t.date).slice(0, 7); let g = groups[groups.length - 1]; if(!g || g.k !== k){ g = {k, items:[], sum:0}; groups.push(g); } g.items.push(t); if(!t.isDiv) g.sum += (t.side === "sell" ? -1 : 1) * (+t.amount || 0); });
   const notes = all.filter(t => t.note).length;
   const avg6 = (() => { const now = monthKey(); let s = 0, k = now; for(let i = 0; i < 6; i++){ k = prevMonth(k); s += S.tx.filter(t => String(t.date).startsWith(k)).reduce((a, t) => a + (t.side === "sell" ? -1 : 1) * (+t.amount || 0), 0); } return s / 6; })();
-  return `<div class="kpis k3"><div class="card kpi"><span class="l">Eingezahlt total</span><b class="v amt">${fA(c.invested)}</b><small>${all.length} Einträge</small></div><div class="card kpi"><span class="l">Ø pro Monat</span><b class="v amt">${fA(avg6)}</b><small>letzte 6 Monate</small></div><div class="card kpi"><span class="l">Mit Kaufgrund</span><b class="v">${notes}</b><small>Notizen bei Käufen</small></div></div>
-  <div class="card" data-tour="buylist"><div class="ch"><span class="ct">Alle Käufe</span><div class="row-btns"><button type="button" class="btn2" data-act="import">Aus Excel einfügen</button><button type="button" class="btn2" data-act="export">Export</button><button type="button" class="btn2 p" data-act="new-buy">${ic("plus", 15)}Kauf</button></div></div>
-    ${groups.map(g => `<div class="mgrp"><div class="mgh"><span>${MLONG[+g.k.slice(5) - 1]} ${g.k.slice(0, 4)}${noteOf(g.k) ? ` · <em>„${esc(noteOf(g.k))}“</em>` : ""}</span><b class="amt">CHF ${fA(g.sum)}</b></div><div class="buys2">${g.items.map(t => buyItem(t, true)).join("")}</div></div>`).join("")}
+  return `<div class="kpis k4"><div class="card kpi"><span class="l">Eingezahlt total</span><b class="v amt">${fA(c.invested)}</b><small>${all.length} Einträge</small></div><div class="card kpi"><span class="l">Ø pro Monat</span><b class="v amt">${fA(avg6)}</b><small>letzte 6 Monate</small></div><div class="card kpi"><span class="l">Mit Kaufgrund</span><b class="v">${notes}</b><small>Notizen bei Käufen</small></div><div class="card kpi"><span class="l">Dividenden</span><b class="v amt ${c.div ? "up" : ""}">${f2.format(c.div)}</b><small>davon ${cyr}: <span class="amt">${f2.format(DV.filter(d => String(d.date).startsWith(cyr)).reduce((a, d) => a + +d.amount, 0))}</span></small></div></div>
+  <div class="card" data-tour="buylist"><div class="ch"><span class="ct">Alle Käufe</span><div class="row-btns"><button type="button" class="btn2" data-act="import">Aus Excel einfügen</button><button type="button" class="btn2" data-act="export">Export</button><button type="button" class="btn2" data-act="v-preview">Vorschau</button><button type="button" class="btn2" data-act="v-div">${ic("plus", 15)}Dividende</button><button type="button" class="btn2 p" data-act="new-buy">${ic("plus", 15)}Kauf</button></div></div>
+    ${groups.map(g => `<div class="mgrp"><div class="mgh"><span>${MLONG[+g.k.slice(5) - 1]} ${g.k.slice(0, 4)}${noteOf(g.k) ? ` · <em>„${esc(noteOf(g.k))}“</em>` : ""}</span><b class="amt">${g.sum || !g.items.every(t => t.isDiv) ? "CHF " + fA(g.sum) : ""}</b></div><div class="buys2">${g.items.map(t => t.isDiv ? divItem(t) : buyItem(t, true)).join("")}</div></div>`).join("")}
   </div>`;
 }
 
@@ -3245,21 +3362,22 @@ const TOURS = {
     ["[data-tour=yoy]", "Jahresvergleich", "Jedes Jahr startet am 1. Januar bei 0%. So siehst du, welches Jahr bis zum gleichen Tag besser lief. Fahr mit dem Finger durch, dann siehst du jeden Tag im Plus oder Minus. Neue Jahre kommen automatisch dazu."],
     ["[data-tour=heat]", "Monats-Heatmap", "Jeder Monat ein Kästchen, je kräftiger die Farbe, desto grösser das Plus (grün) oder Minus (rosa). <b>Tipp auf einen Monat</b> für Gewinn, Einzahlung und Wert. Ein Punkt heisst: Notiz vom Monats-Update."],
     ["[data-tour=pos]", "Positionen", "Kurs, Veränderung heute, Wert in Franken, Gewichtung, Rendite und die letzten 30 Tage. Antippen öffnet Chart und Details. Das gelbe Zettel-Symbol = Kauf mit Notiz."],
-    ["[data-tour=alloc]", "Verteilung & letzte Käufe", "Wie viel in ETF und Einzelaktien steckt und in welcher Währung. Darunter deine letzten Käufe: <b>neu im Depot</b> und <b>grösser als sonst</b> setzt die App selbst."],
+    ["[data-tour=alloc]", "Verteilung & letzte Käufe", "Wie viel in ETF und Einzelaktien steckt und in welcher Währung. Mit <b>Kauf-Vorschau</b> siehst du, was dein nächster Kauf verändern würde. Darunter deine letzten Käufe: <b>neu im Depot</b> und <b>grösser als sonst</b> setzt die App selbst."],
     ["[data-tour=eye]", "Beträge ausblenden", "Versteckt alle Franken-Beträge, die Prozente bleiben. Praktisch, wenn du jemandem das Handy zeigst."]],
-  ana: [["[data-tour=radar]", "Depot-Radar", "Acht Eigenschaften deines Depots, je 0–100 (mehr ist besser). <b>Rendite</b>, <b>Stabilität</b> (wie stark es schwankt), <b>Streuung</b> (auf wie viele Firmen verteilt), <b>Kosten</b> (Gebühren & Dollarkurs pro Kauf), <b>Währungsschutz</b> (Anteil in Franken), <b>Klumpenrisiko</b> (grösste Einzelaktie), <b>Erholung</b> (wie schnell Rückgänge aufgeholt wurden) und <b>vs. MSCI World</b>. Die gestrichelte Linie ist Ende Vorjahr."],
+  ana: [["[data-tour=radar]", "Depot-Radar", "Acht Eigenschaften deines Depots, je 0–100 (mehr ist besser). <b>Rendite</b>, <b>Stabilität</b> (wie stark es schwankt), <b>Streuung</b> (100 = so breit wie ein Welt-ETF), <b>Kosten</b> (Gebühren & Dollarkurs pro Kauf), <b>Währungsschutz</b> (Anteil in Franken), <b>Klumpenrisiko</b> (deine grösste Firma, Anteil im ETF mitgezählt), <b>Erholung</b> (wie schnell Rückgänge aufgeholt wurden) und <b>vs. MSCI World</b>. Die gestrichelte Linie ist Ende Vorjahr."],
     ["[data-tour=wf]", "Woher kommt dein Geld?", "Vom eingezahlten Geld zum heutigen Wert: was die Kurse gebracht und was Gebühren und Dollarkurs gekostet haben. Darunter, wie viel jede Position zum Gewinn beigetragen hat."],
     ["[data-tour=growth]", "Wachstum pro Monat", "Violett = deine Einzahlung, grün/rosa = was der Markt im Monat dazugelegt oder weggenommen hat. Am Anfang wächst ein Depot fast nur durch Einzahlungen, mit den Jahren übernimmt der Markt. <b>Tipp auf einen Monat</b>, um ihn einzeln zu sehen."],
     ["[data-tour=dd]", "Rückgang vom Höchststand", "Wie weit das Depot jeweils unter seinem bisher höchsten Stand lag (Einzahlungen herausgerechnet). 0% = auf dem Höchststand. Fahr mit dem Finger durch für jeden Tag."],
     ["[data-tour=look]", "Was du wirklich besitzt", "Der MSCI World enthält selbst Nvidia, Apple und Co. Hier sind deine Einzelaktien und der ETF-Anteil zusammengezählt. Die ETF-Gewichte sind ungefähre Werte."],
     ["[data-tour=corr]", "Bewegen sich gleich", "Korrelation: 1.0 = bewegen sich immer gleich, 0 = unabhängig. Rot markiert = über 0.7, diese Positionen streuen dein Risiko kaum."],
     ["[data-tour=rng]", "Kurs vs. Kaufpreis", "Die Spanne der letzten 52 Wochen. ◆ ist dein Ø Kaufpreis, ● der Kurs heute. Grün = du liegst im Plus."],
-    ["[data-tour=tax]", "Steuererklärung", "Bestand und Wert jeder Position am 31.12., als Vorlage fürs Wertschriftenverzeichnis. Mit <b>CSV</b> lädst du die Liste für Excel herunter."],
+    ["[data-tour=vs]", "Aktien gegen den MSCI World", "Für jede Aktie rechnet die App: Was wäre, wenn das gleiche Geld an den gleichen Tagen in den MSCI World gegangen wäre? <b>Grün</b> = die Aktie war besser, <b>rosa</b> = der Index wäre besser gewesen. Antippen zeigt beide Zahlen."],
+    ["[data-tour=tax]", "Steuererklärung", "Bestand und Wert jeder Position am 31.12. und die Dividenden vom Jahr, als Vorlage fürs Wertschriftenverzeichnis. Mit <b>CSV</b> lädst du die Liste für Excel herunter."],
     ["[data-tour=per]", "Rendite nach Zeitraum", "Deine zeitgewichtete Rendite für verschiedene Zeiträume, daneben grau der MSCI World im gleichen Zeitraum."]],
   pos: [["[data-tour=ptable]", "Alle Positionen", "Stück, Ø Kaufpreis, Kurs, heute, Wert, Gewicht, Rendite und Gewinn in Franken. Antippen öffnet Chart, Ticker und alle Käufe."],
     ["[data-tour=alloc]", "Verteilung", "Wie dein Geld auf Positionen, ETF und Einzelaktien und auf Währungen verteilt ist."],
     ["[data-tour=rng]", "Kurs vs. Kaufpreis", "52-Wochen-Spanne, dein Ø Kaufpreis (◆) und der Kurs heute (●)."]],
-  buys: [["[data-tour=buylist]", "Alle Käufe", "Nach Monat gruppiert. <b>neu im Depot</b> und <b>grösser als sonst</b> setzt die App selbst, den Kaufgrund kannst du beim Erfassen optional eintragen. Antippen zum Bearbeiten."]],
+  buys: [["[data-tour=buylist]", "Alle Käufe", "Nach Monat gruppiert. <b>neu im Depot</b> und <b>grösser als sonst</b> setzt die App selbst, den Kaufgrund kannst du beim Erfassen optional eintragen. Antippen zum Bearbeiten. Mit <b>Dividende</b> trägst du ein, was dir eine Firma ausbezahlt hat, <b>Vorschau</b> zeigt, was dein nächster Kauf verändern würde."]],
   year: [["[data-tour=yoy]", "Jahresvergleich", "Jedes Jahr startet am 1. Januar bei 0%. Fahr mit dem Finger durch für jeden Tag. Mit den Knöpfen wählst du die Jahre, <b>pro Aktie</b> zeigt jede Position pro Jahr."],
     ["[data-tour=heat]", "Monats-Heatmap", "Rendite jedes Monats, ein Jahr pro Zeile. Tipp auf einen Monat für die Details."],
     ["[data-tour=mlist]", "Alle Monate", "Eingezahlt, was der Markt dazugelegt hat, Rendite und Wert am Monatsende."]],
@@ -3301,6 +3419,8 @@ document.addEventListener("click", e => {
   else if(a === "v-menu") document.body.classList.toggle("navopen");
   else if(a === "v-scrim") document.body.classList.remove("navopen");
   else if(a === "v-priv"){ S.priv = !S.priv; lsSet(LS + "-priv", S.priv ? "1" : "0"); S.anim = true; render(); toast(S.priv ? "Beträge ausgeblendet" : "Beträge sichtbar"); }
+  else if(a === "v-div"){ divSheet(divs().find(x => x.id === el.dataset.id) || null); }
+  else if(a === "v-preview") previewSheet();
   else if(a === "v-ring"){ const id = el.dataset.id || null; S.ringSel = S.ringSel === id ? null : id; ringPaint(); }
   else if(a === "v-tour") tourStart();
   else if(a === "v-hr"){ S.hr = el.dataset.v; lsSet(LS + "-hr", S.hr); S.anim = true; render(); }
